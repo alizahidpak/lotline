@@ -55,7 +55,7 @@
               "type": "text",
               "name": "t:names.heading",
               "settings": {
-                "text": "<h2>Join our email list</h2>",
+                "text": "<h2>Batch release notes</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -80,7 +80,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>Get exclusive deals and early access to new products.</p>",
+                "text": "<p>Lotline is a fictional demo store built for a developer portfolio. Products are not for sale.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -112,14 +112,14 @@
                 "border_style": "all",
                 "input_style": "custom",
                 "border_width": 1,
-                "border_radius": 100,
-                "input_background_color": "{{ settings.color_palette.color1 }}",
-                "input_border_color": "",
+                "border_radius": 2,
+                "input_background_color": "#1D2B2F",
+                "input_border_color": "#AEB8B5",
                 "input_type_preset": "paragraph",
                 "style_class": "button-secondary",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
+                "custom_button_background": "#FFFFFF",
+                "custom_button_text": "#1D2B2F",
+                "custom_button_border": "#FFFFFF",
                 "display_type": "text",
                 "label": "Sign up",
                 "integrated_button": false,
@@ -182,7 +182,7 @@
       "settings": {
         "section_width": "page-width",
         "gap": 40,
-        "background_color": "{{ settings.color_palette.color1 }}",
+        "background_color": "#1D2B2F",
         "padding-block-start": 36,
         "padding-block-end": 36
       }
@@ -208,11 +208,11 @@
         "social_icons": {
           "type": "social-links",
           "settings": {
-            "facebook_url": "https://www.facebook.com",
-            "instagram_url": "https://www.instagram.com",
-            "youtube_url": "https://www.youtube.com",
-            "tiktok_url": "https://www.tiktok.com",
-            "twitter_url": "https://www.twitter.com"
+            "facebook_url": "",
+            "instagram_url": "",
+            "youtube_url": "",
+            "tiktok_url": "",
+            "twitter_url": ""
           }
         }
       },
@@ -224,7 +224,7 @@
       "settings": {
         "section_width": "page-width",
         "gap": 24,
-        "background_color": "{{ settings.color_palette.color1 }}",
+        "background_color": "#1D2B2F",
         "divider_thickness": 1,
         "padding-block-start": 12,
         "padding-block-end": 16

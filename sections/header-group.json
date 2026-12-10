@@ -17,7 +17,7 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "Every bottle carries a public third-party lab report. Free shipping over $75.",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
@@ -92,8 +92,8 @@
         "section_width": "page-width",
         "section_height": "standard",
         "enable_sticky_header": "always",
-        "divider_width": 0,
-        "divider_size": "page-width",
+        "divider_width": 1,
+        "divider_size": "full-width",
         "border_width": 0,
         "enable_transparent_header_home": false,
         "enable_transparent_header_product": false,
