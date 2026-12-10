@@ -38,6 +38,7 @@
         "heading": "Magnesium glycinate, verified by lot",
         "subtitle": "200 mg elemental magnesium per 2-capsule serving from fully reacted magnesium bisglycinate chelate. No magnesium oxide, no synthetic dyes, public COA on every bottle.",
         "primary_cta_label": "Choose pack below",
+        "primary_cta_url": "#lotline-trust-bar",
         "secondary_cta_label": "View full catalog",
         "show_product_image": false,
         "padding_top": 24,
@@ -177,6 +178,18 @@
               },
               "block_order": []
             },
+            "landing_trust_strip": {
+              "type": "lotline-trust-strip",
+              "settings": {
+                "show_live_batch": true,
+                "point_1": "Independent ISO/IEC 17025 lab report for every batch",
+                "point_2": "",
+                "point_3": "30-day open-bottle return policy — pause or cancel subscriptions anytime",
+                "padding_top": 4,
+                "padding_bottom": 4
+              },
+              "blocks": {}
+            },
             "landing_faq": {
               "type": "lotline-faq",
               "settings": {
@@ -194,6 +207,7 @@
             "landing_pack_picker",
             "landing_purchase_options",
             "landing_buy_buttons",
+            "landing_trust_strip",
             "landing_faq"
           ]
         }
@@ -209,10 +223,102 @@
         "padding-block-start": 24,
         "padding-block-end": 48
       }
+    },
+    "landing_trust_bar": {
+      "type": "lotline-trust-bar",
+      "blocks": {
+        "metric_1": {
+          "type": "metric",
+          "settings": {
+            "value": "100%",
+            "label": "Batches third-party assayed",
+            "detail": "ISO/IEC 17025 accredited labs"
+          }
+        },
+        "metric_2": {
+          "type": "metric",
+          "settings": {
+            "value": "< 0.02 ppm",
+            "label": "Average lead assay",
+            "detail": "ICP-MS heavy-metal screening"
+          }
+        },
+        "metric_3": {
+          "type": "metric",
+          "settings": {
+            "value": "0",
+            "label": "Proprietary blends or dyes",
+            "detail": "Every active and excipient disclosed"
+          }
+        },
+        "metric_4": {
+          "type": "metric",
+          "settings": {
+            "value": "30-day",
+            "label": "Open-bottle guarantee",
+            "detail": "Full refund, no restocking fee"
+          }
+        }
+      },
+      "block_order": [
+        "metric_1",
+        "metric_2",
+        "metric_3",
+        "metric_4"
+      ],
+      "settings": {
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "landing_lab_story": {
+      "type": "lotline-lab-story",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "title": "Disclosed active form and dose",
+            "description": "Exact chemical form, elemental weight, and every capsule excipient are printed on the panel with zero proprietary blends."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "title": "Finished-lot ISO/IEC 17025 assay",
+            "description": "Sealed bottles from each finished production run are sent to an accredited third-party lab for identity, potency, heavy metals, and microbial screening."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "title": "Permanent public lot record",
+            "description": "Every bottle carries a batch code under the barcode that pulls up its signed Certificate of Analysis PDF, including archived past runs."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "kicker": "Analytical testing protocol",
+        "heading": "Every bottle tested before it leaves the facility",
+        "intro": "Raw material certificates are not enough. Each finished production lot is independently assayed for active potency, heavy metals, and microbial counts before its lot code goes live.",
+        "cta_label": "Inspect a sample lab report",
+        "cta_url": "/pages/batch/ll-24-0613",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
     "landing_hero",
-    "landing_buy_box"
+    "landing_trust_bar",
+    "landing_buy_box",
+    "landing_lab_story"
   ]
 }

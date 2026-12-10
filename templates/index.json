@@ -209,12 +209,20 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "lotline_card_meta": {
+              "type": "lotline-card-meta",
+              "settings": {
+                "show_lot_code": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_677WP3",
             "product_title_YXxMTj",
-            "price_JQzVV4"
+            "price_JQzVV4",
+            "lotline_card_meta"
           ]
         }
       },
@@ -227,7 +235,7 @@
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
-        "columns_gap": 8,
+        "columns_gap": 16,
         "rows_gap": 24,
         "icons_style": "arrow",
         "icons_shape": "none",
@@ -237,10 +245,102 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "lotline_trust_bar": {
+      "type": "lotline-trust-bar",
+      "blocks": {
+        "metric_1": {
+          "type": "metric",
+          "settings": {
+            "value": "100%",
+            "label": "Batches third-party assayed",
+            "detail": "ISO/IEC 17025 accredited labs"
+          }
+        },
+        "metric_2": {
+          "type": "metric",
+          "settings": {
+            "value": "< 0.02 ppm",
+            "label": "Average lead assay",
+            "detail": "ICP-MS heavy-metal screening"
+          }
+        },
+        "metric_3": {
+          "type": "metric",
+          "settings": {
+            "value": "0",
+            "label": "Proprietary blends or dyes",
+            "detail": "Every active and excipient disclosed"
+          }
+        },
+        "metric_4": {
+          "type": "metric",
+          "settings": {
+            "value": "30-day",
+            "label": "Open-bottle guarantee",
+            "detail": "Full refund, no restocking fee"
+          }
+        }
+      },
+      "block_order": [
+        "metric_1",
+        "metric_2",
+        "metric_3",
+        "metric_4"
+      ],
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "lotline_lab_story": {
+      "type": "lotline-lab-story",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "title": "Disclosed active form and dose",
+            "description": "Exact chemical form, elemental weight, and every capsule excipient are printed on the panel with zero proprietary blends."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "title": "Finished-lot ISO/IEC 17025 assay",
+            "description": "Sealed bottles from each finished production run are sent to an accredited third-party lab for identity, potency, heavy metals, and microbial screening."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "title": "Permanent public lot record",
+            "description": "Every bottle carries a batch code under the barcode that pulls up its signed Certificate of Analysis PDF, including archived past runs."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "kicker": "Analytical testing protocol",
+        "heading": "Every bottle tested before it leaves the facility",
+        "intro": "Raw material certificates are not enough. Each finished production lot is independently assayed for active potency, heavy metals, and microbial counts before its lot code goes live.",
+        "cta_label": "Inspect a sample lab report",
+        "cta_url": "/pages/batch/ll-24-0613",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
     "lotline_label_hero",
-    "product_list_fa6P9H"
+    "lotline_trust_bar",
+    "product_list_fa6P9H",
+    "lotline_lab_story"
   ]
 }

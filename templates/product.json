@@ -225,6 +225,18 @@
               },
               "block_order": []
             },
+            "lotline_trust_strip": {
+              "type": "lotline-trust-strip",
+              "settings": {
+                "show_live_batch": true,
+                "point_1": "Independent ISO/IEC 17025 lab report for every batch",
+                "point_2": "",
+                "point_3": "30-day open-bottle return policy — pause or cancel subscriptions anytime",
+                "padding_top": 4,
+                "padding_bottom": 4
+              },
+              "blocks": {}
+            },
             "text_aEtTtq": {
               "type": "text",
               "name": "t:names.product_description",
@@ -300,6 +312,7 @@
             "lotline_pack_picker",
             "lotline_purchase_options",
             "buy_buttons_eYQEYi",
+            "lotline_trust_strip",
             "text_aEtTtq",
             "lotline_facts_panel",
             "lotline_lot_lookup",
@@ -434,12 +447,20 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "lotline_card_meta": {
+              "type": "lotline-card-meta",
+              "settings": {
+                "show_lot_code": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_DNizbJ",
             "product_title_M7MJkb",
-            "price_gLWgA6"
+            "price_gLWgA6",
+            "lotline_card_meta"
           ]
         }
       },

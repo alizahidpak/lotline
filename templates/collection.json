@@ -194,6 +194,13 @@
               },
               "blocks": {}
             },
+            "lotline_card_meta": {
+              "type": "lotline-card-meta",
+              "settings": {
+                "show_lot_code": true
+              },
+              "blocks": {}
+            },
             "swatches": {
               "type": "swatches",
               "name": "t:names.swatches",
@@ -210,6 +217,7 @@
             "card-gallery",
             "product_title_4nY4eT",
             "price_EzJzMm",
+            "lotline_card_meta",
             "swatches"
           ]
         }
@@ -227,10 +235,58 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "lotline_trust_bar": {
+      "type": "lotline-trust-bar",
+      "blocks": {
+        "metric_1": {
+          "type": "metric",
+          "settings": {
+            "value": "100%",
+            "label": "Batches third-party assayed",
+            "detail": "ISO/IEC 17025 accredited labs"
+          }
+        },
+        "metric_2": {
+          "type": "metric",
+          "settings": {
+            "value": "< 0.02 ppm",
+            "label": "Average lead assay",
+            "detail": "ICP-MS heavy-metal screening"
+          }
+        },
+        "metric_3": {
+          "type": "metric",
+          "settings": {
+            "value": "0",
+            "label": "Proprietary blends or dyes",
+            "detail": "Every active and excipient disclosed"
+          }
+        },
+        "metric_4": {
+          "type": "metric",
+          "settings": {
+            "value": "30-day",
+            "label": "Open-bottle guarantee",
+            "detail": "Full refund, no restocking fee"
+          }
+        }
+      },
+      "block_order": [
+        "metric_1",
+        "metric_2",
+        "metric_3",
+        "metric_4"
+      ],
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
     }
   },
   "order": [
     "section",
-    "main"
+    "main",
+    "lotline_trust_bar"
   ]
 }
