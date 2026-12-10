@@ -121,10 +121,7 @@ export class QuickAddComponent extends Component {
 
     const currentUrl = this.productPageUrl;
 
-    if (this.dataset.usesSellingPlans === 'true') {
-      if (currentUrl) window.location.href = currentUrl;
-      return;
-    }
+    /* Lotline: allow quick-add modal for selling-plan products because lotline-purchase-options is a native theme block. */
 
     // Check if we have cached content for this URL
     let productGrid = this.#cachedContent.get(currentUrl);

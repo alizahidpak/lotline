@@ -27,3 +27,9 @@
 {% endstyle %}
 
 {{ 'lotline-base.css' | asset_url | stylesheet_tag }}
+
+{% if settings.quick_add or settings.mobile_quick_add %}
+  {% if template.name == 'collection' or template.name == 'index' or template.name == 'search' %}
+    <script src="{{ 'lotline-purchase-options.js' | asset_url }}" defer></script>
+  {% endif %}
+{% endif %}
