@@ -1,0 +1,42 @@
+{
+  "theme": "Horizon stock (v4.5.0)",
+  "themeId": "170483941601",
+  "store": "lotline-demo.myshopify.com",
+  "preset": "mobile",
+  "recordedAt": "2026-12-10",
+  "results": [
+    {
+      "page": "home",
+      "url": "https://lotline-demo.myshopify.com/?pb=0",
+      "performance": 98,
+      "accessibility": 98,
+      "bestPractices": 77,
+      "seo": 92,
+      "lcp": "2.3 s",
+      "cls": "0",
+      "tbt": "70 ms"
+    },
+    {
+      "page": "product",
+      "url": "https://lotline-demo.myshopify.com/products/magnesium-glycinate-capsules?pb=0",
+      "performance": 100,
+      "accessibility": 95,
+      "bestPractices": 77,
+      "seo": 100,
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "20 ms"
+    },
+    {
+      "page": "collection",
+      "url": "https://lotline-demo.myshopify.com/collections/all?pb=0",
+      "performance": 99,
+      "accessibility": 98,
+      "bestPractices": 77,
+      "seo": 92,
+      "lcp": "1.6 s",
+      "cls": "0",
+      "tbt": "30 ms"
+    }
+  ]
+}
