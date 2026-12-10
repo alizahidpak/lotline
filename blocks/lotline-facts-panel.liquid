@@ -7,8 +7,11 @@
 
 {% liquid
   assign product_resource = block.settings.product
-  if product_resource == blank
+  if product_resource == blank or product_resource.id == blank
     assign product_resource = closest.product
+  endif
+  if product_resource == blank or product_resource.id == blank
+    assign product_resource = product
   endif
   if request.visual_preview_mode and product_resource == blank
     assign product_resource = collections.all.products.first
@@ -21,8 +24,13 @@
   assign how_to_use = product_resource.metafields.lotline.how_to_use
 
   assign has_facts = false
-  if facts != blank and facts.size > 0
-    assign has_facts = true
+  if facts != blank
+    for row in facts
+      if row.name != blank
+        assign has_facts = true
+        break
+      endif
+    endfor
   endif
 %}
 
@@ -210,6 +218,11 @@
     text-align: left;
     border-block-end: 2px solid var(--lotline-ink, #1D2B2F);
     color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-facts__table thead th.lotline-facts__num {
+    text-align: right;
+    padding-inline-start: 0.75rem;
   }
 
   .lotline-facts__table tbody th,
