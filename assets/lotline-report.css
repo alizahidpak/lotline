@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Lotline Certificate of Analysis Report Card & Stamp Motion
+   Shared by sections/lotline-batch-report.liquid and blocks/lotline-lot-lookup.liquid
+   ========================================================================== */
+
+.lotline-report {
+  background-color: var(--lotline-surface, #FFFFFF);
+  border: 2px solid var(--lotline-ink, #1D2B2F);
+  border-block-start-width: 6px;
+  padding: 1.25rem;
+  color: var(--lotline-ink, #1D2B2F);
+}
+
+@media screen and (min-width: 750px) {
+  .lotline-report {
+    padding: 1.5rem 1.75rem;
+  }
+}
+
+.lotline-report__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 2px solid var(--lotline-ink, #1D2B2F);
+}
+
+.lotline-report__kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lotline-ink-muted, #4C5D62);
+}
+
+.lotline-report__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.85rem);
+  line-height: 1.08;
+}
+
+.lotline-report__stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.45rem 0.85rem;
+  border: 2.5px solid var(--lotline-cobalt, #2440C4);
+  background-color: var(--lotline-surface, #FFFFFF);
+  transform-origin: center;
+}
+
+.lotline-report__stamp-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--lotline-cobalt, #2440C4);
+  line-height: 1.2;
+}
+
+.lotline-report__stamp-code {
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.lotline-report__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--lotline-stock, #EEF1EF);
+  border-block-end: 1px solid var(--lotline-rule, #AEB8B5);
+}
+
+.lotline-report__meta-item dt {
+  font-size: 0.75rem;
+  color: var(--lotline-ink-muted, #4C5D62);
+  margin: 0 0 0.15rem;
+}
+
+.lotline-report__meta-item dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.lotline-report__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.lotline-report__table {
+  width: 100%;
+  border-collapse: collapse;
+  border-block-start: 4px solid var(--lotline-ink, #1D2B2F);
+  border-block-end: 3px solid var(--lotline-ink, #1D2B2F);
+}
+
+.lotline-report__table thead th {
+  padding: 0.6rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: left;
+  background-color: var(--lotline-stock, #EEF1EF);
+  border-block-end: 2px solid var(--lotline-ink, #1D2B2F);
+}
+
+.lotline-report__table thead th:first-child {
+  padding-inline-start: 0.6rem;
+}
+
+.lotline-report__col-status {
+  text-align: right;
+}
+
+.lotline-report__table tbody th,
+.lotline-report__table tbody td {
+  padding: 0.65rem 0.5rem;
+  border-block-end: 1px solid var(--lotline-rule, #AEB8B5);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.lotline-report__table tbody tr:last-child th,
+.lotline-report__table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.lotline-report__analyte {
+  text-align: left;
+  font-weight: 600;
+  padding-inline-start: 0.6rem;
+}
+
+.lotline-report__spec,
+.lotline-report__result {
+  white-space: nowrap;
+}
+
+.lotline-report__status {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lotline-fail-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  color: var(--lotline-error, #A62828);
+  border: 1.5px solid var(--lotline-error, #A62828);
+  background-color: var(--lotline-error-tint, #FCEEEE);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+@media screen and (max-width: 639px) {
+  .lotline-report__table thead {
+    display: none;
+  }
+
+  .lotline-report__table tbody,
+  .lotline-report__table tr,
+  .lotline-report__table th,
+  .lotline-report__table td {
+    display: block;
+    width: 100%;
+  }
+
+  .lotline-report__table tbody tr {
+    padding: 0.7rem 0;
+    border-block-end: 1px solid var(--lotline-rule, #AEB8B5);
+  }
+
+  .lotline-report__table tbody tr:last-child {
+    border-block-end: none;
+  }
+
+  .lotline-report__table tbody th,
+  .lotline-report__table tbody td {
+    border: 0;
+    padding: 0.2rem 0;
+    text-align: left;
+  }
+
+  .lotline-report__table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .lotline-report__table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+}
+
+.lotline-report__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: 1.25rem;
+}
+
+.lotline-report__pdf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--lotline-tap-min, 44px);
+  padding: 0.6rem 1.15rem;
+  background-color: var(--lotline-cobalt, #2440C4);
+  color: var(--lotline-surface, #FFFFFF);
+  text-decoration: none;
+  border-radius: var(--lotline-radius, 2px);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 120ms ease;
+}
+
+.lotline-report__pdf-button:hover {
+  background-color: var(--lotline-cobalt-hover, #1B33A3);
+  color: var(--lotline-surface, #FFFFFF);
+}
+
+.lotline-report__secondary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--lotline-tap-min, 44px);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Signature orchestrated moment: cobalt stamp settles (1.06 -> 1, ~250ms), then rows fill */
+@keyframes lotlineStampIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lotlineRowReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lotline-report.is-stamping .lotline-report__stamp {
+  animation: lotlineStampIn 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.lotline-report.is-stamping .lotline-report__row {
+  animation: lotlineRowReveal 200ms ease both;
+  animation-delay: calc(140ms + var(--row-index, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lotline-report.is-stamping .lotline-report__stamp,
+  .lotline-report.is-stamping .lotline-report__row {
+    animation: none;
+  }
+}

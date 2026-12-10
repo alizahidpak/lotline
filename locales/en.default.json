@@ -441,6 +441,38 @@
     "faq": {
       "heading": "Ingredient and testing FAQ",
       "editor_placeholder": "Link faq_item metaobjects in the product's lotline.faq metafield to display FAQs."
+    },
+    "batch_report": {
+      "aria_label": "Certificate of analysis for lot {{ code }}",
+      "kicker": "Certificate of analysis",
+      "lot_code_label": "Lot code",
+      "lab_name": "Independent lab",
+      "tested_on": "Tested date",
+      "manufactured_on": "Manufactured date",
+      "col_analyte": "Analyte",
+      "col_spec": "Specification",
+      "col_result": "Result",
+      "col_status": "Status",
+      "passed": "Passed",
+      "failed": "Failed",
+      "download_pdf": "Download lab report (PDF)",
+      "view_product": "View {{ title }}",
+      "permalink": "Open shareable report link",
+      "breadcrumb_label": "Lab report navigation",
+      "back_to_store": "Back to Lotline",
+      "not_found_title": "Lab report not found"
+    },
+    "lot_lookup": {
+      "heading": "Verify a bottle lot code",
+      "label": "Lot code printed under the barcode",
+      "placeholder": "LL-24-0613",
+      "submit": "Look up lot",
+      "loading": "Checking lab records...",
+      "sample_prefix": "Try a sample lot:",
+      "current_batch_label": "Current shipping lot:",
+      "malformed_help": "Lot codes look like LL-24-0613 and are printed under the barcode.",
+      "not_found_help": "No published report matched {{ code }}. Lot codes look like LL-24-0613 and are printed under the barcode.",
+      "network_error": "Unable to load that lab report right now. Try again in a moment."
     }
   }
 }

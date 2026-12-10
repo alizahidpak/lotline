@@ -1,0 +1,142 @@
+{% doc %}
+  Renders a Lotline Certificate of Analysis card for a `batch` metaobject.
+
+  @param {object} batch - The `batch` metaobject drop.
+  @param {boolean} [is_standalone] - True when rendered on its dedicated /pages/batch/{handle} page.
+{% enddoc %}
+
+{% if batch != blank %}
+  {% liquid
+    assign lot_code = batch.lot_code.value
+    assign linked_product = batch.product.value
+    assign manufactured_on = batch.manufactured_on.value
+    assign tested_on = batch.tested_on.value
+    assign lab_name = batch.lab_name.value
+    assign results = batch.results.value
+    assign report_pdf = batch.report_pdf.value
+    assign report_url = batch.system.url
+  %}
+
+  <article
+    class="lotline-report"
+    data-lotline-batch-card
+    data-lot-code="{{ lot_code | escape }}"
+    aria-label="{{ 'lotline.batch_report.aria_label' | t: code: lot_code }}"
+  >
+    <header class="lotline-report__header">
+      <div class="lotline-report__title-group">
+        <p class="lotline-report__kicker">{{ 'lotline.batch_report.kicker' | t }}</p>
+        {% if is_standalone %}
+          <h1 class="lotline-report__title">
+            {%- if linked_product != blank -%}
+              {{- linked_product.title | escape -}}
+            {%- else -%}
+              {{- lot_code | escape -}}
+            {%- endif -%}
+          </h1>
+        {% else %}
+          <h3 class="lotline-report__title">
+            {%- if linked_product != blank -%}
+              {{- linked_product.title | escape -}}
+            {%- else -%}
+              {{- lot_code | escape -}}
+            {%- endif -%}
+          </h3>
+        {% endif %}
+      </div>
+
+      <div class="lotline-report__stamp" data-lotline-stamp>
+        <span class="lotline-report__stamp-label">{{ 'lotline.batch_report.lot_code_label' | t }}</span>
+        <span class="lotline-report__stamp-code lotline-code">{{ lot_code | escape }}</span>
+      </div>
+    </header>
+
+    <dl class="lotline-report__meta">
+      {% if lab_name != blank %}
+        <div class="lotline-report__meta-item">
+          <dt>{{ 'lotline.batch_report.lab_name' | t }}</dt>
+          <dd>{{ lab_name | escape }}</dd>
+        </div>
+      {% endif %}
+
+      {% if tested_on != blank %}
+        <div class="lotline-report__meta-item">
+          <dt>{{ 'lotline.batch_report.tested_on' | t }}</dt>
+          <dd class="lotline-data-strong">{{ tested_on | date: '%Y-%m-%d' }}</dd>
+        </div>
+      {% endif %}
+
+      {% if manufactured_on != blank %}
+        <div class="lotline-report__meta-item">
+          <dt>{{ 'lotline.batch_report.manufactured_on' | t }}</dt>
+          <dd class="lotline-data-strong">{{ manufactured_on | date: '%Y-%m-%d' }}</dd>
+        </div>
+      {% endif %}
+    </dl>
+
+    {% if results != blank %}
+      <div class="lotline-report__table-wrap">
+        <table class="lotline-report__table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'lotline.batch_report.col_analyte' | t }}</th>
+              <th scope="col">{{ 'lotline.batch_report.col_spec' | t }}</th>
+              <th scope="col">{{ 'lotline.batch_report.col_result' | t }}</th>
+              <th scope="col" class="lotline-report__col-status">{{ 'lotline.batch_report.col_status' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for assay in results %}
+              <tr
+                class="lotline-report__row"
+                style="--row-index: {{ forloop.index0 }};"
+              >
+                <th scope="row" class="lotline-report__analyte">
+                  {{- assay.analyte.value | escape -}}
+                </th>
+                <td class="lotline-report__spec lotline-data" data-label="{{ 'lotline.batch_report.col_spec' | t }}">
+                  {{- assay.specification.value | escape -}}
+                </td>
+                <td class="lotline-report__result lotline-data-strong" data-label="{{ 'lotline.batch_report.col_result' | t }}">
+                  {{- assay.result.value | escape -}}
+                </td>
+                <td class="lotline-report__status" data-label="{{ 'lotline.batch_report.col_status' | t }}">
+                  {% if assay.passed.value %}
+                    <span class="lotline-pass-badge">{{ 'lotline.batch_report.passed' | t }}</span>
+                  {% else %}
+                    <span class="lotline-fail-badge">{{ 'lotline.batch_report.failed' | t }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    <div class="lotline-report__actions">
+      {% if report_pdf != blank and report_pdf.url != blank %}
+        <a
+          href="{{ report_pdf.url }}"
+          class="lotline-report__pdf-button"
+          target="_blank"
+          rel="noopener"
+        >
+          {{- 'lotline.batch_report.download_pdf' | t -}}
+        </a>
+      {% endif %}
+
+      {% if is_standalone %}
+        {% if linked_product != blank %}
+          <a href="{{ linked_product.url }}" class="lotline-link lotline-report__secondary-link">
+            {{- 'lotline.batch_report.view_product' | t: title: linked_product.title -}}
+          </a>
+        {% endif %}
+      {% elsif report_url != blank %}
+        <a href="{{ report_url }}" class="lotline-link lotline-report__secondary-link">
+          {{- 'lotline.batch_report.permalink' | t -}}
+        </a>
+      {% endif %}
+    </div>
+  </article>
+{% endif %}

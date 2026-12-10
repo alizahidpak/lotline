@@ -1292,6 +1292,14 @@
           "open_first": "Open first question by default"
         }
       }
+    },
+    "sections": {
+      "batch_report": {
+        "name": "Lotline batch lab report",
+        "settings": {
+          "show_back_link": "Show back to store link"
+        }
+      }
     }
   }
 }

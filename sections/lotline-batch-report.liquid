@@ -1,0 +1,99 @@
+{% comment %}
+  Lotline Batch Lab Report section.
+  Renders the full Certificate of Analysis page for a `batch` metaobject
+  (at /pages/batch/{handle}) and also serves as the Section Rendering API target
+  for inline lot lookup (?section_id=lotline-batch-report).
+{% endcomment %}
+
+{{ 'lotline-report.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign current_batch = metaobject
+  if current_batch == blank and request.design_mode
+    assign current_batch = shop.metaobjects.batch.values.first
+  endif
+%}
+
+<div
+  class="lotline-batch-page section section--page-width"
+  style="padding-block-start: {{ section.settings.padding_top }}px; padding-block-end: {{ section.settings.padding_bottom }}px;"
+>
+  {% if current_batch != blank %}
+    {% if section.settings.show_back_link %}
+      <nav class="lotline-batch-page__nav" aria-label="{{ 'lotline.batch_report.breadcrumb_label' | t }}">
+        <a href="{{ routes.root_url }}" class="lotline-link">
+          {{- 'lotline.batch_report.back_to_store' | t -}}
+        </a>
+      </nav>
+    {% endif %}
+
+    {% render 'lotline-batch-report-card', batch: current_batch, is_standalone: true %}
+  {% else %}
+    <div class="lotline-batch-page__empty">
+      <h1>{{ 'lotline.batch_report.not_found_title' | t }}</h1>
+      <p>{{ 'lotline.lot_lookup.not_found_help' | t }}</p>
+      <a href="{{ routes.root_url }}" class="lotline-link">
+        {{- 'lotline.batch_report.back_to_store' | t -}}
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .lotline-batch-page {
+    max-width: 56rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .lotline-batch-page__nav {
+    margin-block-end: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .lotline-batch-page__empty {
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 2px solid var(--lotline-ink, #1D2B2F);
+    padding: 1.5rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.sections.batch_report.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_back_link",
+      "label": "t:lotline.sections.batch_report.settings.show_back_link",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 96,
+      "step": 8,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.sections.batch_report.name"
+    }
+  ]
+}
+{% endschema %}

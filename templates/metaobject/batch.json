@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "lotline-batch-report": {
+      "type": "lotline-batch-report",
+      "settings": {
+        "show_back_link": true,
+        "padding_top": 40,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "lotline-batch-report"
+  ]
+}
