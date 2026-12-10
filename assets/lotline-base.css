@@ -169,15 +169,24 @@ a {
   line-height: 1.2;
 }
 
-/* Ensure WCAG AA contrast on dark petrol footer links (also exposes true bg to axe/Lighthouse) */
-footer {
+/* Ensure WCAG AA contrast on dark petrol page footer (never target nested section footers) */
+.page-wrapper > footer {
   background-color: var(--lotline-ink, #1D2B2F);
   color: var(--lotline-stock, #EEF1EF);
 }
 
-footer a,
-footer .footer-utilities__text {
+.page-wrapper > footer a,
+.page-wrapper > footer .footer-utilities__text {
   color: var(--lotline-stock, #EEF1EF);
+}
+
+/* Confident label wordmark styling for header brand text */
+.header-logo {
+  font-family: var(--lotline-font);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.025em;
 }
 
 /* Keep quick-add modals focused on pack picker, purchase options, and buy buttons */

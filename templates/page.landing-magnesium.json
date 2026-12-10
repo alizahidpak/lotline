@@ -50,7 +50,11 @@
         "media-gallery": {
           "type": "_featured-product-information-carousel",
           "static": true,
-          "settings": {},
+          "settings": {
+            "extend_media": false,
+            "media_fit": "contain",
+            "constrain_to_viewport": true
+          },
           "blocks": {}
         },
         "product-details": {
@@ -199,7 +203,7 @@
         "product": "magnesium-glycinate-capsules",
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
-        "equal_columns": false,
+        "equal_columns": true,
         "limit_details_width": false,
         "gap": 40,
         "padding-block-start": 24,
