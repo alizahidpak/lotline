@@ -1,0 +1,214 @@
+{
+  "sections": {
+    "landing_hero": {
+      "type": "lotline-label-hero",
+      "blocks": {
+        "hero-lot-lookup": {
+          "type": "lotline-lot-lookup",
+          "static": true,
+          "settings": {
+            "heading": "Inspect the lab report before you order",
+            "description": "Click the current shipping lot or an archive lot to inspect every measured analyte and download the COA PDF.",
+            "button_label": "Look up lot",
+            "show_sample_codes": true,
+            "sample_codes": "LL-24-0613, LL-24-0219",
+            "surface": "label",
+            "padding_top": 0,
+            "padding_bottom": 0
+          },
+          "blocks": {}
+        },
+        "hero-facts-panel": {
+          "type": "lotline-facts-panel",
+          "static": true,
+          "settings": {
+            "heading": "Supplement facts",
+            "show_other_ingredients": true,
+            "show_how_to_use": true,
+            "compact": true,
+            "padding_top": 0,
+            "padding_bottom": 0
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "product": "magnesium-glycinate-capsules",
+        "brand_mark": "Lotline",
+        "heading": "Magnesium glycinate, verified by lot",
+        "subtitle": "200 mg elemental magnesium per 2-capsule serving from fully reacted magnesium bisglycinate chelate. No magnesium oxide, no synthetic dyes, public COA on every bottle.",
+        "primary_cta_label": "Choose pack below",
+        "secondary_cta_label": "View full catalog",
+        "show_product_image": false,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "landing_buy_box": {
+      "type": "featured-product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_featured-product-information-carousel",
+          "static": true,
+          "settings": {},
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 24,
+            "sticky_details_desktop": false,
+            "background_media": "none",
+            "border": "none",
+            "padding-block-start": 16,
+            "padding-block-end": 16,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "landing_title": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>{{ closest.product.title }}</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "landing_price": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "landing_pack_picker": {
+              "type": "lotline-pack-picker",
+              "settings": {
+                "pack_option_name": "Pack",
+                "show_per_unit": true,
+                "show_savings": true,
+                "padding_top": 0,
+                "padding_bottom": 8
+              },
+              "blocks": {}
+            },
+            "landing_purchase_options": {
+              "type": "lotline-purchase-options",
+              "settings": {
+                "heading": "Purchase option",
+                "default_to_subscription": false,
+                "policy_note": "Pause, skip, or cancel anytime before your next delivery.",
+                "padding_top": 0,
+                "padding_bottom": 8
+              },
+              "blocks": {}
+            },
+            "landing_buy_buttons": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "show_pickup_availability": false,
+                "gift_card_form": false,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "landing_faq": {
+              "type": "lotline-faq",
+              "settings": {
+                "heading": "Formulation and testing questions",
+                "open_first": true,
+                "padding_top": 8,
+                "padding_bottom": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "landing_title",
+            "landing_price",
+            "landing_pack_picker",
+            "landing_purchase_options",
+            "landing_buy_buttons",
+            "landing_faq"
+          ]
+        }
+      },
+      "block_order": [],
+      "settings": {
+        "product": "magnesium-glycinate-capsules",
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 40,
+        "padding-block-start": 24,
+        "padding-block-end": 48
+      }
+    }
+  },
+  "order": [
+    "landing_hero",
+    "landing_buy_box"
+  ]
+}
