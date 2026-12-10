@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Lotline Design Tokens & Base Typography
+   World: product label & lab report — cool, mineral, precise.
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --lotline-stock: #EEF1EF;
+  --lotline-ink: #1D2B2F;
+  --lotline-ink-muted: #4C5D62;
+  --lotline-cobalt: #2440C4;
+  --lotline-cobalt-hover: #1B33A3;
+  --lotline-cobalt-tint: #E9EDFA;
+  --lotline-assay: #2F7A56;
+  --lotline-assay-tint: #E8F3ED;
+  --lotline-rule: #AEB8B5;
+  --lotline-rule-subtle: #D2D9D7;
+  --lotline-surface: #FFFFFF;
+  --lotline-error: #A62828;
+  --lotline-error-tint: #FCEEEE;
+
+  /* Typography — Archivo variable (wght 400..800, wdth 62.5%..125%) */
+  --lotline-font: 'Archivo', 'Archivo Fallback', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Override Horizon font stack so every component inherits Archivo */
+  --font-body--family: var(--lotline-font);
+  --font-subheading--family: var(--lotline-font);
+  --font-heading--family: var(--lotline-font);
+  --font-accent--family: var(--lotline-font);
+
+  /* Layout & rules */
+  --lotline-rule-heavy: 4px;
+  --lotline-rule-medium: 2px;
+  --lotline-rule-thin: 1px;
+  --lotline-radius: 2px;
+  --lotline-tap-min: 44px;
+  --lotline-measure: 70ch;
+}
+
+/* Base body & reading measure */
+body {
+  font-family: var(--lotline-font);
+  font-stretch: 100%;
+  font-variation-settings: 'wdth' 100;
+  font-weight: 400;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--lotline-ink);
+  background-color: var(--lotline-stock);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Label voice: Archivo Expanded 800, tight tracking, sentence case */
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3,
+.lotline-heading {
+  font-family: var(--lotline-font);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-transform: none;
+  color: var(--lotline-ink);
+}
+
+h4,
+h5,
+h6,
+.h4,
+.h5,
+.h6 {
+  font-family: var(--lotline-font);
+  font-weight: 700;
+  font-stretch: 100%;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+
+/* Data voice: Archivo Condensed 500 with tabular figures */
+.lotline-data {
+  font-family: var(--lotline-font);
+  font-weight: 500;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+  font-variant-numeric: tabular-nums;
+}
+
+.lotline-data-strong {
+  font-family: var(--lotline-font);
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links & primary actions */
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.lotline-link {
+  color: var(--lotline-cobalt);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+.lotline-link:hover {
+  color: var(--lotline-cobalt-hover);
+}
+
+/* Accessible visible keyboard focus across all custom and theme controls */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--lotline-cobalt);
+  outline-offset: 2px;
+}
+
+/* Product imagery sits on pure white surface, never gradients */
+.product-media__image,
+.product-media-container,
+.card-gallery {
+  background-color: var(--lotline-surface);
+}
+
+/* Enforce readable body measure in prose blocks */
+.rte p,
+.lotline-prose p {
+  max-width: var(--lotline-measure);
+}
+
+/* Minimum 44px touch target helper */
+.lotline-tap {
+  min-height: var(--lotline-tap-min);
+  min-width: var(--lotline-tap-min);
+}
+
+/* Cobalt lot code styling */
+.lotline-code {
+  font-family: var(--lotline-font);
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+  font-variant-numeric: tabular-nums;
+  color: var(--lotline-cobalt);
+  letter-spacing: 0.01em;
+}
+
+/* Assay pass badge — assay green used exclusively for passed test results */
+.lotline-pass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--lotline-assay);
+  border: 1.5px solid var(--lotline-assay);
+  background-color: var(--lotline-assay-tint);
+  padding: 0.15rem 0.5rem;
+  font-family: var(--lotline-font);
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

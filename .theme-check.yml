@@ -1,0 +1,7 @@
+# Lotline Theme Check configuration
+# Lotline is an English-only demo built on Shopify Horizon (which ships 80+ locale files).
+# Custom translations live exclusively under the "lotline" namespace in en.default.json and
+# en.default.schema.json so upstream Horizon merges stay conflict-free; Shopify falls back
+# to en.default.json automatically for any missing non-default locale key.
+MatchingTranslations:
+  enabled: false

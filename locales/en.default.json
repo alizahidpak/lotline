@@ -400,5 +400,12 @@
       "default_title": "Default Title",
       "sticky_add_to_cart": "Quick add to cart bar"
     }
+  },
+  "lotline": {
+    "disclaimer": "Lotline is a fictional demo store built for a developer portfolio. Products are not for sale.",
+    "shipping_meter": {
+      "remaining_html": "Add <strong>{{ amount }}</strong> for free shipping",
+      "unlocked": "Free shipping unlocked"
+    }
   }
 }

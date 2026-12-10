@@ -23,6 +23,8 @@
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-palette' -%}
+    {%- comment -%} Lotline: self-hosted Archivo variable font and design tokens {%- endcomment -%}
+    {%- render 'lotline-head' -%}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}

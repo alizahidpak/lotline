@@ -2117,5 +2117,24 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "t:lotline.settings_group_name",
+    "settings": [
+      {
+        "type": "number",
+        "id": "lotline_free_shipping_threshold",
+        "label": "t:lotline.settings.free_shipping_threshold_label",
+        "info": "t:lotline.settings.free_shipping_threshold_info",
+        "default": 75
+      },
+      {
+        "type": "text",
+        "id": "lotline_sample_lot_codes",
+        "label": "t:lotline.settings.sample_lot_codes_label",
+        "info": "t:lotline.settings.sample_lot_codes_info",
+        "default": "LL-24-0613, LL-24-0219"
+      }
+    ]
   }
 ]

@@ -1241,5 +1241,14 @@
     "when_will_order_arrive": "When will I get my order?",
     "where_are_products_made": "Where are your products manufactured?",
     "disclosures": "Disclosures"
+  },
+  "lotline": {
+    "settings_group_name": "Lotline",
+    "settings": {
+      "free_shipping_threshold_label": "Free shipping threshold",
+      "free_shipping_threshold_info": "Cart subtotal in store currency needed to unlock free shipping. Set to 0 to disable the cart shipping meter.",
+      "sample_lot_codes_label": "Default sample lot codes",
+      "sample_lot_codes_info": "Comma-separated sample lot codes shown as clickable hints in lot lookup blocks."
+    }
   }
 }

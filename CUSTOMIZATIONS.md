@@ -24,4 +24,7 @@ If a conflict occurs in any file listed below, accept upstream's changes first a
 
 | File | Why edited | How to re-apply after upstream merge |
 |---|---|---|
-| *(None yet — stock Horizon v4.5.0)* | — | — |
+| `layout/theme.liquid` | Preload self-hosted Archivo variable WOFF2 font and load `assets/lotline-base.css` design tokens. | Insert `{%- comment -%} Lotline: self-hosted Archivo variable font and design tokens {%- endcomment -%}` and `{%- render 'lotline-head' -%}` immediately after `{%- render 'color-palette' -%}` inside `<head>`. |
+| `config/settings_schema.json` | Expose merchant-configurable Lotline global settings (free shipping threshold, default sample lot codes). | Re-append the single `"t:lotline.settings_group_name"` settings group object to the end of the root JSON array. |
+| `locales/en.default.json` | Storefront translations for Lotline blocks, snippets, and lab reports. | Re-append the single top-level `"lotline"` object at the end of the JSON root. |
+| `locales/en.default.schema.json` | Theme editor schema labels for Lotline settings and blocks. | Re-append the single top-level `"lotline"` object at the end of the JSON root. |
