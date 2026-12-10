@@ -4,6 +4,8 @@
    ========================================================================== */
 
 .lotline-report {
+  container-name: lotline-report;
+  container-type: inline-size;
   background-color: var(--lotline-surface, #FFFFFF);
   border: 2px solid var(--lotline-ink, #1D2B2F);
   border-block-start-width: 6px;
@@ -154,7 +156,7 @@
   font-weight: 700;
 }
 
-@media screen and (max-width: 639px) {
+@container lotline-report (max-width: 540px) {
   .lotline-report__table thead {
     display: none;
   }
