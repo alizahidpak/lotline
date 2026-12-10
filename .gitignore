@@ -1,0 +1,6 @@
+.env
+.env.*
+.agents/mcp_config.json
+.shopify/
+node_modules/
+.DS_Store
