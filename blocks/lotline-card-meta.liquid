@@ -1,0 +1,75 @@
+{% doc %}
+  Lotline Product Card Meta block.
+  Renders the product's serving specification and active cobalt lot code right
+  inside Horizon product cards on home and collection grids.
+{% enddoc %}
+
+{% liquid
+  assign product_resource = closest.product
+  assign serving_size = product_resource.metafields.lotline.serving_size.value
+  assign servings = product_resource.metafields.lotline.servings_per_container.value
+  assign active_lot = product_resource.selected_or_first_available_variant.metafields.lotline.current_batch.value.lot_code.value
+%}
+
+{% if product_resource != blank %}
+  {% if serving_size != blank or servings != blank or active_lot != blank %}
+    <div class="lotline-card-meta" {{ block.shopify_attributes }}>
+      {% if serving_size != blank or servings != blank %}
+        <span class="lotline-card-meta__spec lotline-data">
+          {%- if serving_size != blank -%}{{ serving_size | escape }}{%- endif -%}
+          {%- if serving_size != blank and servings != blank -%} — {%- endif -%}
+          {%- if servings != blank -%}{{ 'lotline.card_meta.servings' | t: count: servings }}{%- endif -%}
+        </span>
+      {% endif %}
+      {% if block.settings.show_lot_code and active_lot != blank %}
+        <span class="lotline-card-meta__lot lotline-code">
+          {{- 'lotline.card_meta.lot_prefix' | t: code: active_lot -}}
+        </span>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endif %}
+
+{% stylesheet %}
+  .lotline-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    width: 100%;
+    padding-block-start: 0.25rem;
+    border-block-start: 1px solid var(--lotline-rule-subtle, #D2D9D7);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .lotline-card-meta__spec {
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-card-meta__lot {
+    font-size: 0.75rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.blocks.card_meta.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_lot_code",
+      "label": "t:lotline.blocks.card_meta.settings.show_lot_code",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.blocks.card_meta.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

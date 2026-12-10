@@ -1,0 +1,183 @@
+{% comment %}
+  Lotline Trust Metrics Band.
+  High-contrast petrol ink strip displaying four verifiable quality & testing
+  proof points immediately below the hero so first-time visitors grasp the
+  brand's rigor at a glance.
+{% endcomment %}
+
+<div
+  id="lotline-trust-bar"
+  class="lotline-trust-bar"
+  style="padding-block-start: {{ section.settings.padding_top }}px; padding-block-end: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="lotline-trust-bar__inner section section--page-width">
+    <ul class="lotline-trust-bar__grid" role="list">
+      {% for block in section.blocks %}
+        <li class="lotline-trust-bar__item" {{ block.shopify_attributes }}>
+          <span class="lotline-trust-bar__value lotline-data-strong">{{ block.settings.value | escape }}</span>
+          <span class="lotline-trust-bar__label">{{ block.settings.label | escape }}</span>
+          {% if block.settings.detail != blank %}
+            <span class="lotline-trust-bar__detail">{{ block.settings.detail | escape }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .lotline-trust-bar {
+    background-color: var(--lotline-ink, #1D2B2F);
+    color: var(--lotline-surface, #FFFFFF);
+    border-block: 1px solid var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-trust-bar__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media screen and (min-width: 900px) {
+    .lotline-trust-bar__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+  }
+
+  .lotline-trust-bar__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  @media screen and (min-width: 900px) {
+    .lotline-trust-bar__item {
+      padding-inline: 1.5rem;
+      border-inline-start: 1px solid rgb(238 241 239 / 0.18);
+    }
+
+    .lotline-trust-bar__item:first-child {
+      padding-inline-start: 0;
+      border-inline-start: none;
+    }
+  }
+
+  .lotline-trust-bar__value {
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.125rem);
+    line-height: 1.05;
+    color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-trust-bar__label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--lotline-stock, #EEF1EF);
+    line-height: 1.3;
+  }
+
+  .lotline-trust-bar__detail {
+    font-size: 0.8125rem;
+    color: var(--lotline-rule, #AEB8B5);
+    line-height: 1.4;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.sections.trust_bar.name",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "blocks": [
+    {
+      "type": "metric",
+      "name": "t:lotline.sections.trust_bar.blocks.metric.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:lotline.sections.trust_bar.blocks.metric.value",
+          "default": "100%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:lotline.sections.trust_bar.blocks.metric.label",
+          "default": "Batches third-party assayed"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "t:lotline.sections.trust_bar.blocks.metric.detail",
+          "default": "ISO/IEC 17025 accredited labs"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.sections.trust_bar.name",
+      "blocks": [
+        {
+          "type": "metric",
+          "settings": {
+            "value": "100%",
+            "label": "Batches third-party assayed",
+            "detail": "ISO/IEC 17025 accredited labs"
+          }
+        },
+        {
+          "type": "metric",
+          "settings": {
+            "value": "< 0.02 ppm",
+            "label": "Average lead assay",
+            "detail": "ICP-MS heavy-metal screening"
+          }
+        },
+        {
+          "type": "metric",
+          "settings": {
+            "value": "0",
+            "label": "Proprietary blends or dyes",
+            "detail": "Every active and excipient disclosed"
+          }
+        },
+        {
+          "type": "metric",
+          "settings": {
+            "value": "30-day",
+            "label": "Open-bottle guarantee",
+            "detail": "Full refund, no restocking fee"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

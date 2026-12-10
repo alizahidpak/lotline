@@ -31,6 +31,7 @@ If a conflict occurs in any file listed below, accept upstream's changes first a
 | `snippets/cart-drawer.liquid` | Render `snippets/lotline-shipping-meter.liquid` pinned above cart line items (Horizon's cart drawer section has no block slots). | Inside `<scroll-hint class="cart-drawer__content">`, immediately before `<scroll-hint class="cart-drawer__items">`, insert `{%- comment -%} Lotline: free-shipping progress meter {%- endcomment -%}` and `{% render 'lotline-shipping-meter' %}`. |
 | `snippets/cart-products.liquid` | Render `snippets/lotline-cart-subscribe.liquid` for each cart line item so shoppers can switch between one-time and subscription in both the cart drawer and `/cart`. | Immediately after the `{%- if item.selling_plan_allocation -%}` block inside the `{% for item in cart.items %}` loop, insert `{%- comment -%} Lotline: per-line subscribe-and-save toggle {%- endcomment -%}` and `{%- render 'lotline-cart-subscribe', item: item -%}`. |
 | `assets/quick-add.js` | Allow Horizon's quick-add modal to open for products with selling plans (stock Horizon redirects to PDP assuming third-party subscription app widgets). | Inside `handleClick`, remove the `if (this.dataset.usesSellingPlans === 'true')` redirect guard so the modal clones PDP markup containing `lotline-pack-picker` and `lotline-purchase-options`. |
+| `blocks/_product-card.liquid` | Allow `blocks/lotline-card-meta.liquid` to be added as a drag-and-drop block inside Horizon product cards (Horizon's `_product-card` uses an explicit block allowlist rather than `@theme`). | Add `{ "type": "lotline-card-meta" }` to the `blocks` array inside `{% schema %}`. |
 
 ## Store configuration & tooling files
 
@@ -38,5 +39,5 @@ The following JSON templates and lint config represent merchant store configurat
 
 - `config/settings_data.json` — Lotline mineral color palette, corner radii, auto-open cart drawer, quick add toggles, and Lotline default settings.
 - `sections/header-group.json` & `sections/footer-group.json` — Store announcement bar copy and dark petrol footer with portfolio disclaimer.
-- `templates/index.json` & `templates/product.json` — Section and block placements wiring Lotline's custom blocks into Horizon's Home and Product templates.
+- `templates/index.json`, `templates/collection.json`, `templates/product.json`, & `templates/page.landing-magnesium.json` — Section and block placements wiring Lotline's custom sections and blocks into Horizon's templates.
 - `.theme-check.yml` — Disables `MatchingTranslations` across Horizon's 80+ non-English locale files so Lotline's custom keys remain isolated in `en.default.json` and `en.default.schema.json` for conflict-free upstream merges.

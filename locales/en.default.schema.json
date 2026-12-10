@@ -1303,6 +1303,21 @@
           "surface_card": "Framed white card",
           "surface_label": "Inline on label stock"
         }
+      },
+      "trust_strip": {
+        "name": "Lotline trust strip",
+        "settings": {
+          "show_live_batch": "Show active variant verified lot badge",
+          "point_1": "Assurance line 1",
+          "point_2": "Assurance line 2 (leave blank for dynamic free-shipping threshold)",
+          "point_3": "Assurance line 3"
+        }
+      },
+      "card_meta": {
+        "name": "Lotline card spec & lot",
+        "settings": {
+          "show_lot_code": "Show active lot code"
+        }
       }
     },
     "sections": {
@@ -1320,9 +1335,41 @@
           "heading": "Heading",
           "subtitle": "Subtitle",
           "primary_cta_label": "Primary button label",
+          "primary_cta_url": "Primary button URL override",
           "secondary_cta_label": "Secondary link label",
           "secondary_cta_url": "Secondary link URL",
           "show_product_image": "Show hero product photo"
+        }
+      },
+      "trust_bar": {
+        "name": "Lotline trust metrics bar",
+        "blocks": {
+          "metric": {
+            "name": "Metric",
+            "value": "Metric value",
+            "label": "Metric label",
+            "detail": "Supporting detail"
+          }
+        }
+      },
+      "lab_story": {
+        "name": "Lotline lab protocol",
+        "settings": {
+          "kicker": "Section kicker",
+          "heading": "Heading",
+          "intro": "Introduction",
+          "image": "Editorial lab image override",
+          "secondary_image": "Secondary ingredient image override",
+          "cta_label": "Button label",
+          "cta_url": "Button URL"
+        },
+        "blocks": {
+          "step": {
+            "name": "Protocol step",
+            "number": "Step number",
+            "title": "Step title",
+            "description": "Step description"
+          }
         }
       }
     }

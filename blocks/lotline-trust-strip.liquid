@@ -1,0 +1,200 @@
+{% doc %}
+  Lotline Product Trust Strip block.
+  Renders the selected variant's live verified lot status (linking directly to the
+  lab report) plus three factual purchasing & testing assurances beneath buy buttons.
+{% enddoc %}
+
+{% liquid
+  assign product_resource = closest.product
+  if request.visual_preview_mode and product_resource == blank
+    assign product_resource = collections.all.products.first
+  endif
+
+  assign selected_variant = product_resource.selected_or_first_available_variant
+  assign current_batch = selected_variant.metafields.lotline.current_batch.value
+  assign lot_code = current_batch.lot_code.value
+  assign tested_on = current_batch.tested_on.value
+  assign report_url = current_batch.system.url
+  assign shipping_threshold = settings.lotline_free_shipping_threshold | default: 75
+%}
+
+<div
+  class="lotline-trust-strip"
+  style="padding-block-start: {{ block.settings.padding_top }}px; padding-block-end: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.show_live_batch and lot_code != blank %}
+    <div class="lotline-trust-strip__batch">
+      <span class="lotline-pass-badge">{{ 'lotline.batch_report.passed' | t }}</span>
+      <span class="lotline-trust-strip__batch-text">
+        <span>{{ 'lotline.trust_strip.shipping_lot' | t }}</span>
+        <strong class="lotline-code">{{ lot_code | escape }}</strong>
+        {% if tested_on != blank %}
+          <span class="lotline-trust-strip__date lotline-data">
+            ({{ 'lotline.trust_strip.tested_date' | t: date: tested_on }})
+          </span>
+        {% endif %}
+      </span>
+      {% if report_url != blank %}
+        <a href="{{ report_url }}" class="lotline-link lotline-trust-strip__coa-link">
+          {{- 'lotline.trust_strip.view_coa' | t -}}
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <ul class="lotline-trust-strip__list" role="list">
+    <li class="lotline-trust-strip__item">
+      <svg class="lotline-trust-strip__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M10 2.5L4 5v4.8c0 3.7 2.5 6.8 6 7.7 3.5-.9 6-4 6-7.7V5l-6-2.5z" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M7.2 10.2l2 2 3.8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+      <span>{{ block.settings.point_1 | default: 'Independent ISO/IEC 17025 lab report for every batch' | escape }}</span>
+    </li>
+    <li class="lotline-trust-strip__item">
+      <svg class="lotline-trust-strip__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+        <rect x="2.5" y="5" width="10" height="8.5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12.5 8h3.2l1.8 2.5v3h-5V8z" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="6" cy="14.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="14.5" cy="14.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span>
+        {% if block.settings.point_2 != blank %}
+          {{ block.settings.point_2 | escape }}
+        {% else %}
+          {{ 'lotline.trust_strip.free_shipping' | t: threshold: shipping_threshold }}
+        {% endif %}
+      </span>
+    </li>
+    <li class="lotline-trust-strip__item">
+      <svg class="lotline-trust-strip__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M4.5 4.2v2.8h2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+      <span>{{ block.settings.point_3 | default: '30-day open-bottle return policy — pause or cancel subscriptions anytime' | escape }}</span>
+    </li>
+  </ul>
+</div>
+
+{% stylesheet %}
+  .lotline-trust-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .lotline-trust-strip__batch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    padding: 0.65rem 0.85rem;
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1.5px solid var(--lotline-ink, #1D2B2F);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .lotline-trust-strip__batch-text {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    flex: 1 1 auto;
+  }
+
+  .lotline-trust-strip__date {
+    color: var(--lotline-ink-muted, #4C5D62);
+    font-size: 0.8125rem;
+  }
+
+  .lotline-trust-strip__coa-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .lotline-trust-strip__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 0 0;
+    border-block-start: 1px solid var(--lotline-rule, #AEB8B5);
+  }
+
+  .lotline-trust-strip__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-trust-strip__icon {
+    flex-shrink: 0;
+    margin-block-start: 0.1rem;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.blocks.trust_strip.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_live_batch",
+      "label": "t:lotline.blocks.trust_strip.settings.show_live_batch",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "point_1",
+      "label": "t:lotline.blocks.trust_strip.settings.point_1",
+      "default": "Independent ISO/IEC 17025 lab report for every batch"
+    },
+    {
+      "type": "text",
+      "id": "point_2",
+      "label": "t:lotline.blocks.trust_strip.settings.point_2"
+    },
+    {
+      "type": "text",
+      "id": "point_3",
+      "label": "t:lotline.blocks.trust_strip.settings.point_3",
+      "default": "30-day open-bottle return policy — pause or cancel subscriptions anytime"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.blocks.trust_strip.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

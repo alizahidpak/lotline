@@ -483,6 +483,31 @@
     "hero": {
       "active_lot": "Current lot",
       "aside_label": "Product photo and supplement facts"
+    },
+    "trust_strip": {
+      "shipping_lot": "Shipping lot",
+      "tested_date": "tested {{ date }}",
+      "view_coa": "Inspect COA",
+      "free_shipping": "Free US shipping on orders over ${{ threshold }}"
+    },
+    "card_meta": {
+      "servings": "{{ count }} servings",
+      "lot_prefix": "Lot {{ code }}"
+    },
+    "lab_story": {
+      "matrix_label": "Finished-lot testing standards",
+      "matrix_heading": "Release specifications (every batch)",
+      "matrix_badge": "ISO/IEC 17025",
+      "spec_potency_label": "Active assay (ICP-OES / HPLC)",
+      "spec_potency_value": "≥ 100% label claim",
+      "spec_metals_label": "Heavy metals (ICP-MS)",
+      "spec_metals_value": "Pb < 0.50 ppm (As, Cd, Hg within USP)",
+      "spec_microbial_label": "Microbial screen (USP <2021>)",
+      "spec_microbial_value": "TPC < 1,000 CFU/g, pathogens absent",
+      "spec_excipients_label": "Excipients & carriers",
+      "spec_excipients_value": "100% disclosed, no synthetic dyes",
+      "caption_primary": "Fig. 01 — Amber glass bottles alongside borosilicate retention vials drawn from each lot.",
+      "caption_secondary": "Fig. 02 — Unbuffered vegetable capsules, weighed mineral sample, and cobalt-sealed lab reference vial."
     }
   }
 }
