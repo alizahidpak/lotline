@@ -96,7 +96,9 @@ class LotlineStickyBuy extends HTMLElement {
     });
     this.mainObserver.observe(buyBlock);
 
-    const footer = document.querySelector('footer');
+    const footer =
+      document.querySelector('.page-wrapper > footer') ||
+      document.querySelector('[class*="footer-group"]');
     if (footer) {
       this.footerObserver = new IntersectionObserver(
         (entries) => {
