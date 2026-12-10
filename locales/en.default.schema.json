@@ -1371,6 +1371,54 @@
             "description": "Step description"
           }
         }
+      },
+      "footer": {
+        "name": "Lotline footer",
+        "settings": {
+          "brand_name": "Brand name",
+          "summary": "Brand summary",
+          "support_email": "Support email",
+          "support_hours": "Support hours & policy line"
+        }
+      },
+      "lab_banner": {
+        "name": "Lotline lab banner",
+        "settings": {
+          "image": "Background photo override",
+          "eyebrow": "Kicker",
+          "heading": "Heading",
+          "body": "Body copy",
+          "primary_label": "Primary button label",
+          "primary_url": "Primary button URL",
+          "secondary_label": "Secondary button label",
+          "secondary_url": "Secondary button URL",
+          "show_seals": "Show analytical method seals"
+        }
+      },
+      "batch_directory": {
+        "name": "Lotline lab directory",
+        "settings": {
+          "heading": "Heading",
+          "description": "Description"
+        }
+      },
+      "editorial_grid": {
+        "name": "Lotline standards grid",
+        "settings": {
+          "kicker": "Kicker",
+          "heading": "Heading",
+          "heading_tag": "Heading tag",
+          "intro": "Introduction"
+        },
+        "blocks": {
+          "pillar": {
+            "name": "Card",
+            "label": "Number or code",
+            "metric": "Right-side metric",
+            "title": "Title",
+            "body": "Body"
+          }
+        }
       }
     }
   }

@@ -1,0 +1,441 @@
+{% comment %}
+  Lotline High-Trust Editorial Footer Section.
+  Replaces the sparse default footer with a structured 4-column DTC supplement
+  footer: bespoke geometric SVG logo + ISO/IEC 17025 verification seal, batch
+  dispatch email signup, live catalog links, lab & standards links, customer
+  care assurances, monochrome payment marks, and the required demo disclaimer.
+{% endcomment %}
+
+<div class="lotline-footer">
+  <div class="section section--page-width">
+    <div class="lotline-footer__wrap">
+      <div class="lotline-footer__top">
+        <div class="lotline-footer__brand-col">
+          <a href="{{ routes.root_url }}" class="lotline-footer__logo" aria-label="{{ shop.name | escape }}">
+            <svg class="lotline-footer__mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+              <rect x="1.25" y="1.25" width="23.5" height="23.5" stroke="currentColor" stroke-width="2"/>
+              <line x1="5.5" y1="7.5" x2="20.5" y2="7.5" stroke="currentColor" stroke-width="2.5"/>
+              <line x1="5.5" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.75"/>
+              <rect x="5.5" y="17" width="6.5" height="3.25" fill="#5D7CFF"/>
+              <line x1="14.5" y1="18.6" x2="20.5" y2="18.6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span class="lotline-footer__wordmark">{{ section.settings.brand_name | default: 'Lotline' | escape }}</span>
+          </a>
+
+          <p class="lotline-footer__summary">
+            {{ section.settings.summary | default: 'Finished-lot verified daily supplements. Every bottle carries a batch code linked to its independent ISO/IEC 17025 Certificate of Analysis.' | escape }}
+          </p>
+
+          <div class="lotline-footer__newsletter">
+            <p class="lotline-footer__col-heading">{{ 'lotline.footer.dispatch_heading' | t }}</p>
+            {% form 'customer', id: 'LotlineFooterNewsletter', class: 'lotline-footer__form' %}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <label class="lotline-sr-only" for="LotlineFooterEmail">{{ 'lotline.footer.email_label' | t }}</label>
+              <div class="lotline-footer__input-row">
+                <input
+                  id="LotlineFooterEmail"
+                  type="email"
+                  name="contact[email]"
+                  autocomplete="email"
+                  required
+                  placeholder="{{ 'lotline.footer.email_placeholder' | t }}"
+                  class="lotline-footer__input"
+                >
+                <button type="submit" class="lotline-footer__submit">
+                  {{- 'lotline.footer.email_submit' | t -}}
+                </button>
+              </div>
+              {% if form.posted_successfully? %}
+                <p class="lotline-footer__form-msg lotline-footer__form-msg--ok" role="status">
+                  {{ 'lotline.footer.email_success' | t }}
+                </p>
+              {% elsif form.errors %}
+                <p class="lotline-footer__form-msg lotline-footer__form-msg--err" role="alert">
+                  {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+                </p>
+              {% endif %}
+            {% endform %}
+          </div>
+
+          <div class="lotline-footer__seal">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.25" stroke-dasharray="2.5 2"/>
+              <circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="1.25"/>
+              <path d="M10.2 14.2l2.6 2.6 5.2-5.4" stroke="#6CE0A7" stroke-width="1.75" stroke-linecap="square"/>
+            </svg>
+            <div class="lotline-footer__seal-text">
+              <strong class="lotline-data-strong">{{ 'lotline.footer.seal_title' | t }}</strong>
+              <span>{{ 'lotline.footer.seal_subtitle' | t }}</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="lotline-footer__col" aria-label="{{ 'lotline.footer.col_shop' | t }}">
+          <h2 class="lotline-footer__col-heading">{{ 'lotline.footer.col_shop' | t }}</h2>
+          <ul class="lotline-footer__links" role="list">
+            <li><a href="{{ routes.all_products_collection_url }}">{{ 'lotline.footer.all_formulas' | t }}</a></li>
+            {% for product in collections.all.products limit: 6 %}
+              <li><a href="{{ product.url }}">{{ product.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+
+        <nav class="lotline-footer__col" aria-label="{{ 'lotline.footer.col_quality' | t }}">
+          <h2 class="lotline-footer__col-heading">{{ 'lotline.footer.col_quality' | t }}</h2>
+          <ul class="lotline-footer__links" role="list">
+            <li><a href="/pages/lab-reports">{{ 'lotline.footer.link_lab_reports' | t }}</a></li>
+            <li><a href="/pages/our-standard">{{ 'lotline.footer.link_standard' | t }}</a></li>
+            <li><a href="/pages/batch/ll-24-0613">{{ 'lotline.footer.link_sample_coa' | t }}</a></li>
+            <li><a href="/pages/magnesium-landing">{{ 'lotline.footer.link_magnesium_guide' | t }}</a></li>
+          </ul>
+        </nav>
+
+        <div class="lotline-footer__col">
+          <h2 class="lotline-footer__col-heading">{{ 'lotline.footer.col_support' | t }}</h2>
+          <ul class="lotline-footer__links" role="list">
+            <li><a href="/pages/shipping-returns">{{ 'lotline.footer.link_shipping' | t }}</a></li>
+            <li><a href="{{ routes.search_url }}">{{ 'lotline.footer.link_search' | t }}</a></li>
+            <li><a href="{{ routes.cart_url }}">{{ 'lotline.footer.link_cart' | t }}</a></li>
+          </ul>
+
+          <div class="lotline-footer__contact">
+            <p class="lotline-data">{{ section.settings.support_email | default: 'support@lotline-demo.example' | escape }}</p>
+            <p>{{ section.settings.support_hours | default: 'Mon–Fri, 9:00–17:00 EST — 30-day open-bottle returns' | escape }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lotline-footer__bottom">
+        <div class="lotline-footer__legal">
+          <p class="lotline-footer__disclaimer">{{ 'lotline.disclaimer' | t }}</p>
+          <p class="lotline-footer__copyright">
+            &copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name | default: 'Lotline' | escape }}. {{ 'lotline.footer.rights' | t }}
+          </p>
+        </div>
+
+        <ul class="lotline-footer__payments" role="list" aria-label="{{ 'lotline.footer.payments_label' | t }}">
+          <li class="lotline-footer__pay-pill lotline-data-strong">VISA</li>
+          <li class="lotline-footer__pay-pill lotline-data-strong">Mastercard</li>
+          <li class="lotline-footer__pay-pill lotline-data-strong">AMEX</li>
+          <li class="lotline-footer__pay-pill lotline-data-strong">Shop Pay</li>
+          <li class="lotline-footer__pay-pill lotline-data-strong">Apple Pay</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .lotline-footer {
+    background-color: var(--lotline-ink, #1D2B2F);
+    color: var(--lotline-stock, #EEF1EF);
+    border-block-start: 4px solid #121C1F;
+    padding-block: 3.5rem 2.25rem;
+  }
+
+  .lotline-footer__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+    width: 100%;
+  }
+
+  .lotline-footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .lotline-footer__top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .lotline-footer__top {
+      grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 0.85fr));
+      gap: 2.75rem;
+    }
+  }
+
+  .lotline-footer__brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    min-width: 0;
+  }
+
+  .lotline-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--lotline-surface, #FFFFFF);
+    width: fit-content;
+  }
+
+  .lotline-footer__wordmark {
+    font-family: var(--lotline-font);
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-stretch: 125%;
+    font-variation-settings: 'wdth' 125;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .lotline-footer__summary {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: #C7D1CE;
+  }
+
+  .lotline-footer__newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 26rem;
+  }
+
+  .lotline-footer__input-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .lotline-footer__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    background-color: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(238 241 239 / 0.28);
+    border-radius: var(--lotline-radius, 2px);
+    color: var(--lotline-surface, #FFFFFF);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .lotline-footer__input::placeholder {
+    color: #97A6A2;
+  }
+
+  .lotline-footer__input:focus {
+    background-color: rgb(255 255 255 / 0.1);
+    border-color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-footer__submit {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    background-color: var(--lotline-surface, #FFFFFF);
+    color: var(--lotline-ink, #1D2B2F);
+    border: 1px solid var(--lotline-surface, #FFFFFF);
+    border-radius: var(--lotline-radius, 2px);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .lotline-footer__submit:hover {
+    background-color: var(--lotline-cobalt, #2440C4);
+    border-color: var(--lotline-cobalt, #2440C4);
+    color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-footer__form-msg {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+  }
+
+  .lotline-footer__form-msg--ok {
+    color: #8DE8B9;
+  }
+
+  .lotline-footer__form-msg--err {
+    color: #FFB4B4;
+  }
+
+  .lotline-footer__seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid rgb(238 241 239 / 0.2);
+    background-color: rgb(255 255 255 / 0.04);
+    width: fit-content;
+    margin-block-start: 0.25rem;
+  }
+
+  .lotline-footer__seal-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .lotline-footer__seal-text strong {
+    color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-footer__seal-text span {
+    color: #AEB8B5;
+  }
+
+  .lotline-footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .lotline-footer__col-heading {
+    margin: 0;
+    font-family: var(--lotline-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    font-stretch: 100%;
+    font-variation-settings: 'wdth' 100;
+    color: var(--lotline-surface, #FFFFFF);
+    letter-spacing: -0.01em;
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid rgb(238 241 239 / 0.18);
+  }
+
+  .lotline-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lotline-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    font-size: 0.9375rem;
+    color: #CBD4D1;
+    text-decoration: none;
+    transition: color 140ms ease, transform 140ms ease;
+  }
+
+  .lotline-footer__links a:hover {
+    color: var(--lotline-surface, #FFFFFF);
+    transform: translateX(3px);
+  }
+
+  .lotline-footer__contact {
+    margin-block-start: 0.5rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid rgb(238 241 239 / 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    color: #AEB8B5;
+  }
+
+  .lotline-footer__contact p {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .lotline-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem 2rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid rgb(238 241 239 / 0.2);
+  }
+
+  .lotline-footer__legal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 62ch;
+  }
+
+  .lotline-footer__disclaimer {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #DCE3E0;
+    line-height: 1.45;
+  }
+
+  .lotline-footer__copyright {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #97A6A2;
+  }
+
+  .lotline-footer__payments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lotline-footer__pay-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid rgb(238 241 239 / 0.22);
+    background-color: rgb(255 255 255 / 0.04);
+    border-radius: 2px;
+    font-size: 0.75rem;
+    color: #CBD4D1;
+    line-height: 1.2;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.sections.footer.name",
+  "tag": "footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "t:lotline.sections.footer.settings.brand_name",
+      "default": "Lotline"
+    },
+    {
+      "type": "textarea",
+      "id": "summary",
+      "label": "t:lotline.sections.footer.settings.summary",
+      "default": "Finished-lot verified daily supplements. Every bottle carries a batch code linked to its independent ISO/IEC 17025 Certificate of Analysis."
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "t:lotline.sections.footer.settings.support_email",
+      "default": "support@lotline-demo.example"
+    },
+    {
+      "type": "text",
+      "id": "support_hours",
+      "label": "t:lotline.sections.footer.settings.support_hours",
+      "default": "Mon–Fri, 9:00–17:00 EST — 30-day open-bottle returns"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.sections.footer.name"
+    }
+  ]
+}
+{% endschema %}

@@ -508,6 +508,48 @@
       "spec_excipients_value": "100% disclosed, no synthetic dyes",
       "caption_primary": "Fig. 01 — Amber glass bottles alongside borosilicate retention vials drawn from each lot.",
       "caption_secondary": "Fig. 02 — Unbuffered vegetable capsules, weighed mineral sample, and cobalt-sealed lab reference vial."
+    },
+    "footer": {
+      "dispatch_heading": "Batch release alerts",
+      "email_label": "Email address for batch release alerts",
+      "email_placeholder": "you@domain.com",
+      "email_submit": "Subscribe",
+      "email_success": "Subscribed to Lotline batch release dispatches.",
+      "seal_title": "ISO/IEC 17025 Verified",
+      "seal_subtitle": "Independent finished-lot COA on every bottle",
+      "col_shop": "Formulas",
+      "all_formulas": "Shop all formulas",
+      "col_quality": "Lab & standards",
+      "link_lab_reports": "Public lab reports",
+      "link_standard": "Our testing standard",
+      "link_sample_coa": "Sample COA (LL-24-0613)",
+      "link_magnesium_guide": "Magnesium glycinate overview",
+      "col_support": "Customer care",
+      "link_shipping": "Shipping, subscriptions & returns",
+      "link_search": "Search catalog",
+      "link_cart": "View cart",
+      "rights": "All rights reserved.",
+      "payments_label": "Accepted payment methods"
+    },
+    "lab_banner": {
+      "seals_label": "Laboratory accreditation and assay standards",
+      "seal_iso": "ISO/IEC 17025 accredited",
+      "seal_icpms": "ICP-MS heavy metals",
+      "seal_hplc": "HPLC / ICP-OES potency",
+      "seal_usp": "USP <2021> microbial",
+      "seal_cgmp": "cGMP 21 CFR 111"
+    },
+    "batch_directory": {
+      "kicker": "Live metaobject archive",
+      "filter_label": "Filter lab reports by product",
+      "all_formulas": "All formulas",
+      "search_label": "Filter lab reports by lot code or lab name",
+      "search_placeholder": "Filter by code, product, or lab...",
+      "records": "reports",
+      "col_product": "Formula",
+      "col_report": "Certificate",
+      "view_coa": "Inspect COA",
+      "empty_filter": "No published lab reports match that filter."
     }
   }
 }
