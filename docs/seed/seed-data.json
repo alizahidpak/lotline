@@ -1,0 +1,385 @@
+{
+  "store": "lotline-demo.myshopify.com",
+  "selling_plan_group": {
+    "name": "Subscribe & save",
+    "option_name": "Delivery interval",
+    "plans": [
+      {
+        "name": "Deliver every 30 days",
+        "interval": "MONTH",
+        "interval_count": 1,
+        "discount_percent": 15
+      },
+      {
+        "name": "Deliver every 60 days",
+        "interval": "MONTH",
+        "interval_count": 2,
+        "discount_percent": 15
+      }
+    ]
+  },
+  "faq_items": [
+    {
+      "handle": "how-to-read-lot-code",
+      "question": "Where do I find the lot code on my bottle?",
+      "answer": "Every Lotline bottle, pouch, and carton carries a lot code printed beneath the barcode in the format LL-YY-MMDD (for example, LL-24-0613). Enter that code in the lot lookup to view the full third-party Certificate of Analysis for your exact production run."
+    },
+    {
+      "handle": "magnesium-form-and-testing",
+      "question": "What form of magnesium is used and how is it verified?",
+      "answer": "Each 2-capsule serving provides 200 mg of elemental magnesium from fully reacted magnesium bisglycinate chelate, with no magnesium oxide buffer. Every finished lot is assayed by ICP-OES for elemental potency and screened for lead, arsenic, cadmium, mercury, and microbial counts."
+    },
+    {
+      "handle": "creatine-mesh-and-purity",
+      "question": "What is the particle size and purity of the creatine powder?",
+      "answer": "Lotline uses 200-mesh micronized creatine monohydrate with no fillers, flavors, or anti-caking agents. Each lot is tested by HPLC to confirm at least 99.5% creatine monohydrate identity and screened for heavy metals and microbial contaminants."
+    },
+    {
+      "handle": "d3-k2-source-and-carrier",
+      "question": "Where are the Vitamin D3 and K2 sourced from?",
+      "answer": "Vitamin D3 (cholecalciferol, 50 mcg per 0.5 mL dropper) is derived from lichen, and Vitamin K2 (menaquinone-7, 100 mcg) is produced via fermentation in the all-trans form. Both fat-soluble vitamins are suspended in fractionated coconut oil (MCT) stabilized with mixed tocopherols."
+    },
+    {
+      "handle": "electrolyte-flavor-and-sweeteners",
+      "question": "Do the electrolyte stick packs contain sugar or artificial sweeteners?",
+      "answer": "No. Both Citrus and Unflavored stick packs contain zero sugar, zero stevia, and zero artificial sweeteners. The Citrus option adds citric acid and steam-distilled citrus oil to the base blend of sea salt, potassium citrate, and magnesium malate."
+    },
+    {
+      "handle": "subscription-cadence-and-changes",
+      "question": "How do subscribe-and-save deliveries work?",
+      "answer": "You can choose delivery every 30 or 60 days at 15% off the one-time pack price. Subscriptions can be paused, skipped, or canceled at any time from your account before the next renewal date."
+    }
+  ],
+  "products": [
+    {
+      "handle": "magnesium-glycinate-capsules",
+      "title": "Magnesium glycinate capsules",
+      "product_type": "Capsules",
+      "vendor": "Lotline",
+      "description_html": "<p>200 mg elemental magnesium per 2-capsule serving from fully reacted magnesium bisglycinate chelate. Encapsulated in hypromellose plant capsules with no magnesium oxide, synthetic dyes, or titanium dioxide. Every production lot is independently assayed before release.</p>",
+      "image": "docs/seed/images/magnesium-glycinate-capsules.jpg",
+      "image_alt": "Lotline Magnesium glycinate capsules amber glass bottle with mineral label and lot code LL-24-0613",
+      "metafields": {
+        "serving_size": "2 capsules",
+        "servings_per_container": 60,
+        "unit_label": "bottle",
+        "facts": [
+          {
+            "name": "Magnesium (as magnesium bisglycinate chelate)",
+            "amount": "200",
+            "unit": "mg",
+            "daily_value": "48%"
+          }
+        ],
+        "other_ingredients": "Hypromellose (plant capsule), organic rice hull concentrate.",
+        "how_to_use": "Take 2 capsules daily with water. Store tightly closed in a cool, dry place away from direct light.",
+        "faq_handles": [
+          "magnesium-form-and-testing",
+          "how-to-read-lot-code",
+          "subscription-cadence-and-changes"
+        ]
+      },
+      "options": ["Pack"],
+      "variants": [
+        { "option1": "1 bottle", "price": "34.00", "sku": "LL-MAG-1", "pack_size": 1, "current_batch": "ll-24-0613" },
+        { "option1": "3 bottles", "price": "90.00", "sku": "LL-MAG-3", "pack_size": 3, "current_batch": "ll-24-0613" },
+        { "option1": "6 bottles", "price": "162.00", "sku": "LL-MAG-6", "pack_size": 6, "current_batch": "ll-24-0613" }
+      ]
+    },
+    {
+      "handle": "creatine-monohydrate-powder",
+      "title": "Creatine monohydrate powder",
+      "product_type": "Powder",
+      "vendor": "Lotline",
+      "description_html": "<p>5 g micronized 200-mesh creatine monohydrate per scoop, 60 servings per resealable 300 g pouch. Single-ingredient formula with no flavorings, sweeteners, or flow agents. Each lot is verified by HPLC for purity and screened for heavy metals.</p>",
+      "image": "docs/seed/images/creatine-monohydrate-powder.jpg",
+      "image_alt": "Lotline Creatine monohydrate powder resealable mineral pouch with lot code LL-24-0704",
+      "metafields": {
+        "serving_size": "1 scoop (5 g)",
+        "servings_per_container": 60,
+        "unit_label": "pouch",
+        "facts": [
+          {
+            "name": "Creatine monohydrate (micronized, 200 mesh)",
+            "amount": "5000",
+            "unit": "mg",
+            "daily_value": null
+          }
+        ],
+        "other_ingredients": "None.",
+        "how_to_use": "Mix 1 level scoop (5 g) thoroughly into 250 mL of water or a beverage of choice. Reseal pouch tightly after each use.",
+        "faq_handles": [
+          "creatine-mesh-and-purity",
+          "how-to-read-lot-code",
+          "subscription-cadence-and-changes"
+        ]
+      },
+      "options": ["Pack"],
+      "variants": [
+        { "option1": "1 pouch", "price": "28.00", "sku": "LL-CRE-1", "pack_size": 1, "current_batch": "ll-24-0704" },
+        { "option1": "3 pouches", "price": "72.00", "sku": "LL-CRE-3", "pack_size": 3, "current_batch": "ll-24-0704" }
+      ]
+    },
+    {
+      "handle": "vitamin-d3-k2-drops",
+      "title": "Vitamin D3 + K2 drops",
+      "product_type": "Liquid",
+      "vendor": "Lotline",
+      "description_html": "<p>50 mcg (2,000 IU) lichen-sourced Vitamin D3 and 100 mcg all-trans Vitamin K2 (MK-7) per 0.5 mL graduated dropper, suspended in fractionated coconut oil (MCT). Bottled in UV-filtering 30 mL amber glass with 60 measured servings per bottle.</p>",
+      "image": "docs/seed/images/vitamin-d3-k2-drops.jpg",
+      "image_alt": "Lotline Vitamin D3 + K2 drops 30 mL amber glass dropper bottle with lot code LL-24-0815",
+      "metafields": {
+        "serving_size": "1 dropper (0.5 mL)",
+        "servings_per_container": 60,
+        "unit_label": "bottle",
+        "facts": [
+          {
+            "name": "Vitamin D3 (cholecalciferol from lichen)",
+            "amount": "50",
+            "unit": "mcg",
+            "daily_value": "250%"
+          },
+          {
+            "name": "Vitamin K2 (menaquinone-7, all-trans)",
+            "amount": "100",
+            "unit": "mcg",
+            "daily_value": "83%"
+          }
+        ],
+        "other_ingredients": "Fractionated coconut oil (MCT), mixed tocopherols (antioxidant).",
+        "how_to_use": "Shake gently before use. Dispense 0.5 mL using the graduated glass dropper directly or onto food. Store upright at room temperature.",
+        "faq_handles": [
+          "d3-k2-source-and-carrier",
+          "how-to-read-lot-code",
+          "subscription-cadence-and-changes"
+        ]
+      },
+      "options": ["Pack"],
+      "variants": [
+        { "option1": "1 bottle", "price": "26.00", "sku": "LL-DK2-1", "pack_size": 1, "current_batch": "ll-24-0815" },
+        { "option1": "3 bottles", "price": "66.00", "sku": "LL-DK2-3", "pack_size": 3, "current_batch": "ll-24-0815" }
+      ]
+    },
+    {
+      "handle": "electrolyte-powder",
+      "title": "Electrolyte powder",
+      "product_type": "Powder",
+      "vendor": "Lotline",
+      "description_html": "<p>30 single-serve stick packs per carton delivering 1,000 mg sodium (sea salt), 200 mg potassium (potassium citrate), and 60 mg magnesium (magnesium malate). Available in Citrus and Unflavored with zero sugar or sweeteners. Lot-tested for mineral ratios and purity.</p>",
+      "image": "docs/seed/images/electrolyte-powder.jpg",
+      "image_alt": "Lotline Electrolyte powder 30 stick pack carton box with mineral label and lot code LL-24-0908",
+      "metafields": {
+        "serving_size": "1 stick pack (6.5 g)",
+        "servings_per_container": 30,
+        "unit_label": "box",
+        "facts": [
+          {
+            "name": "Sodium (as sea salt)",
+            "amount": "1000",
+            "unit": "mg",
+            "daily_value": "43%"
+          },
+          {
+            "name": "Potassium (as potassium citrate)",
+            "amount": "200",
+            "unit": "mg",
+            "daily_value": "4%"
+          },
+          {
+            "name": "Magnesium (as magnesium malate)",
+            "amount": "60",
+            "unit": "mg",
+            "daily_value": "14%"
+          }
+        ],
+        "other_ingredients": "Citric acid, natural citrus oil (Citrus option only). No added sugars or sweeteners.",
+        "how_to_use": "Dissolve 1 stick pack in 500 to 750 mL of cold water, adjusting dilution to taste. Store box in a dry place.",
+        "faq_handles": [
+          "electrolyte-flavor-and-sweeteners",
+          "how-to-read-lot-code",
+          "subscription-cadence-and-changes"
+        ]
+      },
+      "options": ["Flavor", "Pack"],
+      "variants": [
+        { "option1": "Citrus", "option2": "1 box", "price": "38.00", "sku": "LL-ELC-CIT-1", "pack_size": 1, "current_batch": "ll-24-0908" },
+        { "option1": "Citrus", "option2": "3 boxes", "price": "99.00", "sku": "LL-ELC-CIT-3", "pack_size": 3, "current_batch": "ll-24-0908" },
+        { "option1": "Unflavored", "option2": "1 box", "price": "38.00", "sku": "LL-ELC-UNF-1", "pack_size": 1, "current_batch": "ll-24-0912" },
+        { "option1": "Unflavored", "option2": "3 boxes", "price": "99.00", "sku": "LL-ELC-UNF-3", "pack_size": 3, "current_batch": "ll-24-0912" }
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "handle": "ll-24-0613",
+      "lot_code": "LL-24-0613",
+      "product_handle": "magnesium-glycinate-capsules",
+      "product_title": "Magnesium glycinate capsules",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-05-28",
+      "tested_on": "2024-06-13",
+      "lab_name": "Northshore Analytical Labs",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #NA-4821",
+      "report_pdf": "docs/seed/coa/LL-24-0613-COA.pdf",
+      "results": [
+        { "analyte": "Elemental magnesium (ICP-OES)", "specification": "190–220 mg / serving", "result": "204 mg / serving", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "0.014 ppm", "passed": true },
+        { "analyte": "Arsenic (As)", "specification": "< 1.00 ppm", "result": "0.031 ppm", "passed": true },
+        { "analyte": "Cadmium (Cd)", "specification": "< 0.30 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0219",
+      "lot_code": "LL-24-0219",
+      "product_handle": "magnesium-glycinate-capsules",
+      "product_title": "Magnesium glycinate capsules",
+      "status_note": "Archive production lot",
+      "manufactured_on": "2024-02-04",
+      "tested_on": "2024-02-19",
+      "lab_name": "Northshore Analytical Labs",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #NA-4821",
+      "report_pdf": "docs/seed/coa/LL-24-0219-COA.pdf",
+      "results": [
+        { "analyte": "Elemental magnesium (ICP-OES)", "specification": "190–220 mg / serving", "result": "201 mg / serving", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "0.018 ppm", "passed": true },
+        { "analyte": "Arsenic (As)", "specification": "< 1.00 ppm", "result": "0.029 ppm", "passed": true },
+        { "analyte": "Cadmium (Cd)", "specification": "< 0.30 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "15 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0704",
+      "lot_code": "LL-24-0704",
+      "product_handle": "creatine-monohydrate-powder",
+      "product_title": "Creatine monohydrate powder",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-06-18",
+      "tested_on": "2024-07-04",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-0704-COA.pdf",
+      "results": [
+        { "analyte": "Creatine monohydrate assay (HPLC)", "specification": ">= 99.5%", "result": "99.8%", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "< 0.010 ppm", "passed": true },
+        { "analyte": "Arsenic (As)", "specification": "< 1.00 ppm", "result": "< 0.010 ppm", "passed": true },
+        { "analyte": "Cadmium (Cd)", "specification": "< 0.30 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0311",
+      "lot_code": "LL-24-0311",
+      "product_handle": "creatine-monohydrate-powder",
+      "product_title": "Creatine monohydrate powder",
+      "status_note": "Archive production lot",
+      "manufactured_on": "2024-02-22",
+      "tested_on": "2024-03-11",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-0311-COA.pdf",
+      "results": [
+        { "analyte": "Creatine monohydrate assay (HPLC)", "specification": ">= 99.5%", "result": "99.7%", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "0.011 ppm", "passed": true },
+        { "analyte": "Arsenic (As)", "specification": "< 1.00 ppm", "result": "< 0.010 ppm", "passed": true },
+        { "analyte": "Cadmium (Cd)", "specification": "< 0.30 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0815",
+      "lot_code": "LL-24-0815",
+      "product_handle": "vitamin-d3-k2-drops",
+      "product_title": "Vitamin D3 + K2 drops",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-07-30",
+      "tested_on": "2024-08-15",
+      "lab_name": "Northshore Analytical Labs",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #NA-4821",
+      "report_pdf": "docs/seed/coa/LL-24-0815-COA.pdf",
+      "results": [
+        { "analyte": "Vitamin D3 cholecalciferol (LC-MS/MS)", "specification": "48–56 mcg / 0.5 mL", "result": "52.1 mcg / 0.5 mL", "passed": true },
+        { "analyte": "Vitamin K2 all-trans MK-7 (HPLC)", "specification": "95–112 mcg / 0.5 mL", "result": "103.4 mcg / 0.5 mL", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Arsenic (As)", "specification": "< 1.00 ppm", "result": "< 0.010 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0402",
+      "lot_code": "LL-24-0402",
+      "product_handle": "vitamin-d3-k2-drops",
+      "product_title": "Vitamin D3 + K2 drops",
+      "status_note": "Archive production lot",
+      "manufactured_on": "2024-03-19",
+      "tested_on": "2024-04-02",
+      "lab_name": "Northshore Analytical Labs",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #NA-4821",
+      "report_pdf": "docs/seed/coa/LL-24-0402-COA.pdf",
+      "results": [
+        { "analyte": "Vitamin D3 cholecalciferol (LC-MS/MS)", "specification": "48–56 mcg / 0.5 mL", "result": "50.8 mcg / 0.5 mL", "passed": true },
+        { "analyte": "Vitamin K2 all-trans MK-7 (HPLC)", "specification": "95–112 mcg / 0.5 mL", "result": "101.2 mcg / 0.5 mL", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Arsenic (As)", "specification": "< 1.00 ppm", "result": "< 0.010 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0908",
+      "lot_code": "LL-24-0908",
+      "product_handle": "electrolyte-powder",
+      "product_title": "Electrolyte powder — Citrus",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-08-21",
+      "tested_on": "2024-09-08",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-0908-COA.pdf",
+      "results": [
+        { "analyte": "Sodium (ICP-OES)", "specification": "950–1,060 mg / stick", "result": "1,012 mg / stick", "passed": true },
+        { "analyte": "Potassium (ICP-OES)", "specification": "190–215 mg / stick", "result": "203 mg / stick", "passed": true },
+        { "analyte": "Magnesium (ICP-OES)", "specification": "56–66 mg / stick", "result": "61.4 mg / stick", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "0.019 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "20 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0912",
+      "lot_code": "LL-24-0912",
+      "product_handle": "electrolyte-powder",
+      "product_title": "Electrolyte powder — Unflavored",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-08-25",
+      "tested_on": "2024-09-12",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-0912-COA.pdf",
+      "results": [
+        { "analyte": "Sodium (ICP-OES)", "specification": "950–1,060 mg / stick", "result": "998 mg / stick", "passed": true },
+        { "analyte": "Potassium (ICP-OES)", "specification": "190–215 mg / stick", "result": "199 mg / stick", "passed": true },
+        { "analyte": "Magnesium (ICP-OES)", "specification": "56–66 mg / stick", "result": "60.8 mg / stick", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "0.016 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0510",
+      "lot_code": "LL-24-0510",
+      "product_handle": "electrolyte-powder",
+      "product_title": "Electrolyte powder — Citrus",
+      "status_note": "Archive production lot",
+      "manufactured_on": "2024-04-26",
+      "tested_on": "2024-05-10",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-0510-COA.pdf",
+      "results": [
+        { "analyte": "Sodium (ICP-OES)", "specification": "950–1,060 mg / stick", "result": "1,006 mg / stick", "passed": true },
+        { "analyte": "Potassium (ICP-OES)", "specification": "190–215 mg / stick", "result": "201 mg / stick", "passed": true },
+        { "analyte": "Magnesium (ICP-OES)", "specification": "56–66 mg / stick", "result": "59.7 mg / stick", "passed": true },
+        { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "0.021 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "25 CFU/g", "passed": true }
+      ]
+    }
+  ]
+}
