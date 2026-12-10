@@ -16,8 +16,6 @@
 %}
 
 {% if has_plans %}
-  <script src="{{ 'lotline-cart-subscribe.js' | asset_url }}" defer></script>
-
   <lotline-cart-subscribe
     class="lotline-cart-sub"
     data-line-key="{{ item.key | escape }}"

@@ -33,3 +33,7 @@
     <script src="{{ 'lotline-purchase-options.js' | asset_url }}" defer></script>
   {% endif %}
 {% endif %}
+
+{% if settings.cart_type == 'drawer' or template.name == 'cart' %}
+  <script src="{{ 'lotline-cart-subscribe.js' | asset_url }}" defer></script>
+{% endif %}

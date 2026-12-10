@@ -17,7 +17,7 @@
       {% if serving_size != blank or servings != blank %}
         <span class="lotline-card-meta__spec lotline-data">
           {%- if serving_size != blank -%}{{ serving_size | escape }}{%- endif -%}
-          {%- if serving_size != blank and servings != blank -%} — {%- endif -%}
+          {% if serving_size != blank and servings != blank %} — {% endif %}
           {%- if servings != blank -%}{{ 'lotline.card_meta.servings' | t: count: servings }}{%- endif -%}
         </span>
       {% endif %}
