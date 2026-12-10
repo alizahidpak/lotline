@@ -1,0 +1,97 @@
+{% doc %}
+  Lotline Free-Shipping Progress Meter.
+  Reads settings.lotline_free_shipping_threshold and renders progress toward free
+  shipping inside the cart drawer (and cart page). Automatically updates whenever
+  Horizon morphs the cart section via Section Rendering API.
+{% enddoc %}
+
+{% liquid
+  assign threshold_dollars = settings.lotline_free_shipping_threshold | default: 0 | plus: 0
+  assign threshold_cents = threshold_dollars | times: 100
+%}
+
+{% if threshold_cents > 0 and cart.empty? == false %}
+  {% liquid
+    assign current_cents = cart.total_price | default: 0
+    assign remaining_cents = threshold_cents | minus: current_cents
+    assign unlocked = false
+    if remaining_cents <= 0
+      assign unlocked = true
+      assign remaining_cents = 0
+      assign progress_pct = 100
+    else
+      assign progress_pct = current_cents | times: 100 | divided_by: threshold_cents
+      if progress_pct > 100
+        assign progress_pct = 100
+      elsif progress_pct < 0
+        assign progress_pct = 0
+      endif
+    endif
+    assign remaining_formatted = remaining_cents | money
+  %}
+
+  <div
+    class="lotline-shipping-meter{% if unlocked %} is-unlocked{% endif %}"
+    data-lotline-shipping-meter
+    data-threshold-cents="{{ threshold_cents }}"
+    data-total-cents="{{ current_cents }}"
+  >
+    <p class="lotline-shipping-meter__text">
+      {% if unlocked %}
+        <strong>{{ 'lotline.shipping_meter.unlocked' | t }}</strong>
+      {% else %}
+        {{ 'lotline.shipping_meter.remaining_html' | t: amount: remaining_formatted }}
+      {% endif %}
+    </p>
+    <div
+      class="lotline-shipping-meter__track"
+      role="progressbar"
+      aria-label="{{ 'lotline.shipping_meter.aria_label' | t }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ progress_pct }}"
+    >
+      <div
+        class="lotline-shipping-meter__fill"
+        style="width: {{ progress_pct }}%;"
+      ></div>
+    </div>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .lotline-shipping-meter {
+    padding: 0.75rem var(--cart-drawer-padding, 1.25rem);
+    background-color: var(--lotline-stock, #EEF1EF);
+    border-block-end: 1px solid var(--lotline-rule, #AEB8B5);
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-shipping-meter__text {
+    margin: 0 0 0.45rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .lotline-shipping-meter__text strong {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lotline-shipping-meter__track {
+    width: 100%;
+    height: 6px;
+    background-color: var(--lotline-rule-subtle, #D2D9D7);
+    overflow: hidden;
+  }
+
+  .lotline-shipping-meter__fill {
+    height: 100%;
+    background-color: var(--lotline-cobalt, #2440C4);
+    transition: width 220ms ease;
+  }
+
+  .lotline-shipping-meter.is-unlocked .lotline-shipping-meter__fill {
+    background-color: var(--lotline-ink, #1D2B2F);
+  }
+{% endstylesheet %}

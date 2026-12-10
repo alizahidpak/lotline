@@ -404,6 +404,7 @@
   "lotline": {
     "disclaimer": "Lotline is a fictional demo store built for a developer portfolio. Products are not for sale.",
     "shipping_meter": {
+      "aria_label": "Free shipping progress",
       "remaining_html": "Add <strong>{{ amount }}</strong> for free shipping",
       "unlocked": "Free shipping unlocked"
     },
