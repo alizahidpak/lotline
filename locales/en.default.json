@@ -474,6 +474,11 @@
       "malformed_help": "Lot codes look like LL-24-0613 and are printed under the barcode.",
       "not_found_help": "No published report matched {{ code }}. Lot codes look like LL-24-0613 and are printed under the barcode.",
       "network_error": "Unable to load that lab report right now. Try again in a moment."
+    },
+    "cart_subscribe": {
+      "upgrade_save": "Switch to subscribe and save {{ percent }}%",
+      "upgrade": "Switch to subscribe",
+      "switch_onetime": "Switch to one-time"
     }
   }
 }

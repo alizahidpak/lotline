@@ -1,0 +1,149 @@
+{% doc %}
+  Lotline In-Cart Subscribe Switch.
+  Renders per-line controls allowing shoppers to upgrade a one-time cart line to a
+  subscription (or switch cadence / return to one-time) via /cart/change.js.
+  Renders nothing when the variant has no selling plan allocations.
+
+  @param {object} item - The Shopify cart line_item object.
+{% enddoc %}
+
+{% liquid
+  assign allocations = item.variant.selling_plan_allocations
+  assign has_plans = false
+  if allocations != blank and allocations.size > 0
+    assign has_plans = true
+  endif
+%}
+
+{% if has_plans %}
+  <script src="{{ 'lotline-cart-subscribe.js' | asset_url }}" defer></script>
+
+  <lotline-cart-subscribe
+    class="lotline-cart-sub"
+    data-line-key="{{ item.key | escape }}"
+    data-quantity="{{ item.quantity }}"
+  >
+    {% if item.selling_plan_allocation == blank %}
+      {% liquid
+        assign first_alloc = allocations.first
+        assign save_pct = 0
+        if item.variant.price > 0 and first_alloc.price < item.variant.price
+          assign diff = item.variant.price | minus: first_alloc.price
+          assign save_pct = diff | times: 100.0 | divided_by: item.variant.price | round
+        endif
+      %}
+      <button
+        type="button"
+        class="lotline-cart-sub__upgrade"
+        data-lotline-set-plan="{{ first_alloc.selling_plan.id }}"
+      >
+        {% if save_pct > 0 %}
+          {{- 'lotline.cart_subscribe.upgrade_save' | t: percent: save_pct -}}
+        {% else %}
+          {{- 'lotline.cart_subscribe.upgrade' | t -}}
+        {% endif %}
+      </button>
+    {% else %}
+      <div class="lotline-cart-sub__active">
+        {% if allocations.size > 1 %}
+          <label class="visually-hidden" for="LotlineCartPlan-{{ item.index }}">
+            {{- 'lotline.purchase_options.delivery_interval' | t -}}
+          </label>
+          <select
+            id="LotlineCartPlan-{{ item.index }}"
+            class="lotline-cart-sub__select"
+            data-lotline-cart-plan-select
+          >
+            {% for alloc in allocations %}
+              <option
+                value="{{ alloc.selling_plan.id }}"
+                {% if alloc.selling_plan.id == item.selling_plan_allocation.selling_plan.id %}
+                  selected
+                {% endif %}
+              >
+                {{- alloc.selling_plan.name | escape -}}
+              </option>
+            {% endfor %}
+          </select>
+        {% endif %}
+
+        {% unless item.product.requires_selling_plan %}
+          <button
+            type="button"
+            class="lotline-cart-sub__onetime"
+            data-lotline-set-plan=""
+          >
+            {{- 'lotline.cart_subscribe.switch_onetime' | t -}}
+          </button>
+        {% endunless %}
+      </div>
+    {% endif %}
+  </lotline-cart-subscribe>
+{% endif %}
+
+{% stylesheet %}
+  .lotline-cart-sub {
+    display: block;
+    margin-block-start: 0.5rem;
+  }
+
+  .lotline-cart-sub.is-busy {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .lotline-cart-sub__upgrade {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--lotline-tap-min, 44px);
+    padding: 0.4rem 0.75rem;
+    background-color: var(--lotline-cobalt-tint, #E9EDFA);
+    color: var(--lotline-cobalt, #2440C4);
+    border: 1px solid var(--lotline-cobalt, #2440C4);
+    border-radius: var(--lotline-radius, 2px);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .lotline-cart-sub__upgrade:hover {
+    background-color: var(--lotline-cobalt, #2440C4);
+    color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-cart-sub__active {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lotline-cart-sub__select {
+    min-height: var(--lotline-tap-min, 44px);
+    padding: 0.35rem 0.65rem;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    color: var(--lotline-ink, #1D2B2F);
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1px solid var(--lotline-rule, #AEB8B5);
+    border-radius: var(--lotline-radius, 2px);
+  }
+
+  .lotline-cart-sub__onetime {
+    padding: 0.25rem 0;
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .lotline-cart-sub__onetime:hover {
+    color: var(--lotline-ink, #1D2B2F);
+  }
+{% endstylesheet %}

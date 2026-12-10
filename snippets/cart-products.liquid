@@ -286,6 +286,9 @@
                         <p>{{ item.selling_plan_allocation.selling_plan.name }}</p>
                       {%- endif -%}
 
+                      {%- comment -%} Lotline: per-line subscribe-and-save toggle {%- endcomment -%}
+                      {%- render 'lotline-cart-subscribe', item: item -%}
+
                       {%- if item.line_level_discount_allocations.size > 0 -%}
                         <ul
                           class="list-unstyled"
