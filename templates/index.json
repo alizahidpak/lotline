@@ -137,15 +137,15 @@
           "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
+            "product_card_gap": 8,
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
             "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-block-start": 14,
+            "padding-block-end": 16,
+            "padding-inline-start": 14,
+            "padding-inline-end": 14
           },
           "blocks": {
             "product_card_gallery_677WP3": {
@@ -335,12 +335,26 @@
         "padding_top": 56,
         "padding_bottom": 56
       }
+    },
+    "lotline_lab_banner": {
+      "type": "lotline-lab-banner",
+      "settings": {
+        "eyebrow": "Open laboratory archive",
+        "heading": "Proof printed on every label, never hidden behind a request form",
+        "body": "Browse every active and historical production run across our entire catalog, inspect individual ICP-MS and potency readings, and download signed PDF certificates before you order.",
+        "primary_label": "Browse all lab reports",
+        "primary_url": "/pages/lab-reports",
+        "secondary_label": "Read our testing standard",
+        "secondary_url": "/pages/our-standard",
+        "show_seals": true
+      }
     }
   },
   "order": [
     "lotline_label_hero",
     "lotline_trust_bar",
     "product_list_fa6P9H",
+    "lotline_lab_banner",
     "lotline_lab_story"
   ]
 }

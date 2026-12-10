@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "batch_directory": {
+      "type": "lotline-batch-directory",
+      "blocks": {
+        "directory-lot-lookup": {
+          "type": "lotline-lot-lookup",
+          "static": true,
+          "settings": {
+            "heading": "Jump directly to a bottle lot code",
+            "description": "Enter the batch code printed under your bottle barcode, or click a sample code to inspect its full lab report inline.",
+            "button_label": "Look up lot",
+            "show_sample_codes": true,
+            "sample_codes": "LL-24-0613, LL-24-0219, LL-24-0704, LL-24-0908",
+            "surface": "card",
+            "padding_top": 0,
+            "padding_bottom": 0
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "heading": "Public laboratory reports",
+        "description": "Every finished production lot is independently assayed before release. Filter active and historical batches by formula or download signed COA PDFs below.",
+        "padding_top": 40,
+        "padding_bottom": 56
+      }
+    },
+    "trust_bar": {
+      "type": "lotline-trust-bar",
+      "blocks": {
+        "metric_1": {
+          "type": "metric",
+          "settings": {
+            "value": "100%",
+            "label": "Batches third-party assayed",
+            "detail": "ISO/IEC 17025 accredited labs"
+          }
+        },
+        "metric_2": {
+          "type": "metric",
+          "settings": {
+            "value": "< 0.02 ppm",
+            "label": "Average lead assay",
+            "detail": "ICP-MS heavy-metal screening"
+          }
+        },
+        "metric_3": {
+          "type": "metric",
+          "settings": {
+            "value": "0",
+            "label": "Proprietary blends or dyes",
+            "detail": "Every active and excipient disclosed"
+          }
+        },
+        "metric_4": {
+          "type": "metric",
+          "settings": {
+            "value": "30-day",
+            "label": "Open-bottle guarantee",
+            "detail": "Full refund, no restocking fee"
+          }
+        }
+      },
+      "block_order": [
+        "metric_1",
+        "metric_2",
+        "metric_3",
+        "metric_4"
+      ],
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "batch_directory",
+    "trust_bar"
+  ]
+}

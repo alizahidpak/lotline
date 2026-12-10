@@ -1,0 +1,76 @@
+{
+  "sections": {
+    "policy_grid": {
+      "type": "lotline-editorial-grid",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "label": "01",
+            "metric": "Free over $75",
+            "title": "Fast US dispatch and tracking",
+            "body": "Orders placed before 14:00 EST ship within one business day from climate-controlled fulfillment. Orders over $75 qualify automatically for free standard US shipping."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "label": "02",
+            "metric": "Save 15%",
+            "title": "Flexible subscribe-and-save cadences",
+            "body": "Choose monthly or bi-monthly deliveries directly on any product page or inside the cart drawer. Skip a shipment, swap pack size, pause, or cancel before your next billing date with zero penalties."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "label": "03",
+            "metric": "30-day policy",
+            "title": "Open-bottle return guarantee",
+            "body": "If your first order of a formula is not the right fit, contact support within 30 days of delivery for a full refund — even if the bottle has been opened, with no restocking fee."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "label": "04",
+            "metric": "Lot traceability",
+            "title": "Batch verification before or after delivery",
+            "body": "Every shipping confirmation and bottle label prints the exact lot code of your run. Look up your batch anytime at /pages/lab-reports to download its signed PDF Certificate of Analysis."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "kicker": "Customer care & policies",
+        "heading": "Shipping, subscriptions, and 30-day returns",
+        "heading_tag": "h1",
+        "intro": "Clear fulfillment terms with no hidden subscription lock-ins or restocking fees. (Note: Lotline is a fictional portfolio demo store; products are not for sale.)",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "policy_banner": {
+      "type": "lotline-lab-banner",
+      "settings": {
+        "eyebrow": "Batch transparency",
+        "heading": "Verify any bottle before opening",
+        "body": "Every formula ships with its finished-lot COA already published online. Inspect active assay potency, heavy-metal readings, and microbial screens in seconds.",
+        "primary_label": "Open lab reports archive",
+        "primary_url": "/pages/lab-reports",
+        "secondary_label": "Browse all formulas",
+        "secondary_url": "/collections/all",
+        "show_seals": true
+      }
+    }
+  },
+  "order": [
+    "policy_grid",
+    "policy_banner"
+  ]
+}

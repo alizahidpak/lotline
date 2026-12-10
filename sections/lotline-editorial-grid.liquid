@@ -1,0 +1,232 @@
+{% comment %}
+  Lotline Editorial Policy & Standards Grid.
+  Reusable architectural grid of numbered cards for transparent policy,
+  formulation standard, shipping, and subscription detail pages.
+{% endcomment %}
+
+<div class="lotline-ed-grid" style="padding-block-start: {{ section.settings.padding_top }}px; padding-block-end: {{ section.settings.padding_bottom }}px;">
+  <div class="section section--page-width">
+    <div class="lotline-ed-grid__wrap">
+      <header class="lotline-ed-grid__header">
+        {% if section.settings.kicker != blank %}
+          <p class="lotline-ed-grid__kicker lotline-data-strong">{{ section.settings.kicker | escape }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          {% if section.settings.heading_tag == 'h1' %}
+            <h1 class="lotline-ed-grid__heading">{{ section.settings.heading | escape }}</h1>
+          {% else %}
+            <h2 class="lotline-ed-grid__heading">{{ section.settings.heading | escape }}</h2>
+          {% endif %}
+        {% endif %}
+        {% if section.settings.intro != blank %}
+          <p class="lotline-ed-grid__intro">{{ section.settings.intro | escape }}</p>
+        {% endif %}
+      </header>
+
+      <div class="lotline-ed-grid__cards">
+        {% for block in section.blocks %}
+          <article class="lotline-ed-grid__card" {{ block.shopify_attributes }}>
+            <div class="lotline-ed-grid__card-head">
+              <span class="lotline-ed-grid__num lotline-code">{{ block.settings.label | default: forloop.index | escape }}</span>
+              {% if block.settings.metric != blank %}
+                <span class="lotline-ed-grid__metric lotline-data-strong">{{ block.settings.metric | escape }}</span>
+              {% endif %}
+            </div>
+            <h3 class="lotline-ed-grid__card-title">{{ block.settings.title | escape }}</h3>
+            {% if block.settings.body != blank %}
+              <p class="lotline-ed-grid__card-body">{{ block.settings.body | escape }}</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .lotline-ed-grid__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .lotline-ed-grid__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 44rem;
+  }
+
+  .lotline-ed-grid__kicker {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-ed-grid__heading {
+    margin: 0;
+    font-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.85rem);
+    line-height: 1.05;
+  }
+
+  .lotline-ed-grid__intro {
+    margin: 0;
+    color: var(--lotline-ink-muted, #4C5D62);
+    max-width: 60ch;
+  }
+
+  .lotline-ed-grid__cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .lotline-ed-grid__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .lotline-ed-grid__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.5rem;
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1.5px solid var(--lotline-rule, #AEB8B5);
+    border-block-start: 4px solid var(--lotline-ink, #1D2B2F);
+    transition: border-color 160ms ease, transform 180ms ease;
+  }
+
+  .lotline-ed-grid__card:hover {
+    border-color: var(--lotline-ink, #1D2B2F);
+    transform: translateY(-2px);
+  }
+
+  .lotline-ed-grid__card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block-end: 0.6rem;
+    border-block-end: 1px solid var(--lotline-rule-subtle, #D2D9D7);
+  }
+
+  .lotline-ed-grid__num {
+    font-size: 0.9375rem;
+  }
+
+  .lotline-ed-grid__metric {
+    font-size: 0.8125rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-ed-grid__card-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-stretch: 100%;
+    font-variation-settings: 'wdth' 100;
+    line-height: 1.25;
+  }
+
+  .lotline-ed-grid__card-body {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.sections.editorial_grid.name",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:lotline.sections.editorial_grid.settings.kicker",
+      "default": "Formulation & quality standard"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lotline.sections.editorial_grid.settings.heading",
+      "default": "Built like a laboratory specification sheet"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:lotline.sections.editorial_grid.settings.heading_tag",
+      "options": [
+        { "value": "h1", "label": "H1 (page title)" },
+        { "value": "h2", "label": "H2 (section heading)" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:lotline.sections.editorial_grid.settings.intro"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 16,
+      "max": 80,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 16,
+      "max": 80,
+      "step": 8,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "t:lotline.sections.editorial_grid.blocks.pillar.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:lotline.sections.editorial_grid.blocks.pillar.label",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "metric",
+          "label": "t:lotline.sections.editorial_grid.blocks.pillar.metric"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:lotline.sections.editorial_grid.blocks.pillar.title",
+          "default": "Finished-lot testing only"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "t:lotline.sections.editorial_grid.blocks.pillar.body"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.sections.editorial_grid.name"
+    }
+  ]
+}
+{% endschema %}

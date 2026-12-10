@@ -1,0 +1,120 @@
+{
+  "sections": {
+    "standard_banner": {
+      "type": "lotline-lab-banner",
+      "settings": {
+        "eyebrow": "Formulation & analytical standard",
+        "heading": "Finished-lot verification on every bottle we release",
+        "body": "Supplier certificates only describe raw bulk drums. Lotline tests sealed finished bottles from each packaged production run through ISO/IEC 17025 accredited laboratories.",
+        "primary_label": "Browse all lab reports",
+        "primary_url": "/pages/lab-reports",
+        "secondary_label": "Shop all formulas",
+        "secondary_url": "/collections/all",
+        "show_seals": true
+      }
+    },
+    "standard_pillars": {
+      "type": "lotline-editorial-grid",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "label": "01",
+            "metric": "ICP-OES / HPLC",
+            "title": "Exact elemental dose and chemical form",
+            "body": "Every label lists the exact compound form, elemental mass per serving, and every inactive excipient. We never pad chelated minerals with low-cost oxide buffers or group ingredients into proprietary blends."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "label": "02",
+            "metric": "ICP-MS screening",
+            "title": "Heavy-metal limits below USP thresholds",
+            "body": "Finished lots are screened via inductively coupled plasma mass spectrometry for lead, arsenic, cadmium, and mercury. Any batch above internal release specifications is quarantined and rejected."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "label": "03",
+            "metric": "USP <2021>",
+            "title": "Microbial and allergen controls",
+            "body": "Total plate count, yeast and mold, E. coli, Salmonella, and S. aureus assays are run on every packaged lot manufactured in audited cGMP 21 CFR Part 111 facilities."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "label": "04",
+            "metric": "Permanent archive",
+            "title": "Archived COAs stay online indefinitely",
+            "body": "Older production runs are never overwritten when a new lot begins shipping. Type any lot code printed under the barcode to pull up the exact report from the day your bottle was tested."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "kicker": "Four non-negotiable release gates",
+        "heading": "How a Lotline production run earns its lot code",
+        "heading_tag": "h2",
+        "intro": "Every SKU across capsules, powders, stick packs, and liquid drops passes the same four-stage analytical protocol before inventory is unlocked.",
+        "padding_top": 56,
+        "padding_bottom": 40
+      }
+    },
+    "standard_story": {
+      "type": "lotline-lab-story",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "title": "Disclosed active form and dose",
+            "description": "Exact chemical form, elemental weight, and every capsule excipient are printed on the panel with zero proprietary blends."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "title": "Finished-lot ISO/IEC 17025 assay",
+            "description": "Sealed bottles from each finished production run are sent to an accredited third-party lab for identity, potency, heavy metals, and microbial screening."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "title": "Permanent public lot record",
+            "description": "Every bottle carries a batch code under the barcode that pulls up its signed Certificate of Analysis PDF, including archived past runs."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "kicker": "Packaging & retention samples",
+        "heading": "Amber UV glass, moisture-barrier pouches, and sealed retention vials",
+        "intro": "Retained bottles from every production batch are archived in climate-controlled storage alongside their analytical certificates for full shelf-life traceability.",
+        "cta_label": "Inspect sample COA (LL-24-0613)",
+        "cta_url": "/pages/batch/ll-24-0613",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "standard_banner",
+    "standard_pillars",
+    "standard_story"
+  ]
+}
