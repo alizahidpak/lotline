@@ -1271,8 +1271,6 @@
         "name": "Lotline supplement facts",
         "settings": {
           "heading": "Heading",
-          "product": "Product override",
-          "product_info": "Leave blank on product pages to use the current product automatically.",
           "show_other_ingredients": "Show other ingredients",
           "show_how_to_use": "Show how to use",
           "compact": "Compact spacing"
