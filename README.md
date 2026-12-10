@@ -32,23 +32,23 @@ Enter any lot code into the lookup field on the **home hero** or any **product p
 
 ## Storefront screenshots
 
-### Home — Unrolled label hero & inline lot lookup (`1440px` & `360px`)
+### Home — Unrolled label hero, testing protocol & inline lot lookup (`1440px` & `360px`)
 
-| Desktop (`1440px`) | Inline lot report stamped in | Mobile (`360px`) |
+| Desktop (`1440px`) | Editorial testing protocol & studio imagery | Mobile (`360px`) |
 |---|---|---|
-| ![Home desktop hero](docs/screenshots/home-1440.png) | ![Home inline lot lookup](docs/screenshots/home-lot-lookup-1440.png) | ![Home mobile hero](docs/screenshots/home-360.png) |
+| ![Home desktop hero](docs/screenshots/home-1440.png) | ![Editorial lab testing protocol](docs/screenshots/home-lab-story-1440.png) | ![Home mobile hero](docs/screenshots/home-360.png) |
 
-### Product page — Pack picker, Supplement Facts, Lot Lookup & mobile sticky buy
+### Product page & Collection — Pack picker, subscribe-and-save, live lot cards & mobile sticky buy
 
-| Magnesium PDP (`1440px`) | Multi-option Electrolyte PDP (`1440px`) | Mobile Facts + Sticky Buy (`360px`) |
+| Magnesium PDP with Subscribe & Save (`1440px`) | Collection grid with serving & lot metadata (`1440px`) | Mobile Facts + Sticky Buy (`360px`) |
 |---|---|---|
-| ![Magnesium PDP](docs/screenshots/pdp-1440.png) | ![Electrolyte PDP](docs/screenshots/pdp-multi-option-1440.png) | ![Mobile PDP with sticky buy](docs/screenshots/pdp-mobile-360.png) |
+| ![Magnesium PDP](docs/screenshots/pdp-1440.png) | ![Collection with lot metadata](docs/screenshots/collection-1440.png) | ![Mobile PDP with sticky buy](docs/screenshots/pdp-mobile-360.png) |
 
-### Batch lab report, Cart drawer & Collection quick add
+### Batch lab report, Cart drawer subscribe toggle & Collection quick add
 
-| Standalone COA page (`/pages/batch/ll-24-0613`) | Cart drawer + Free shipping meter | Collection Quick Add modal |
+| Standalone COA page (`/pages/batch/ll-24-0613`) | Cart drawer + Shipping meter & Subscribe toggle | Collection Quick Add modal |
 |---|---|---|
-| ![Batch lab report](docs/screenshots/batch-report-1440.png) | ![Cart drawer shipping meter](docs/screenshots/cart-drawer-1440.png) | ![Collection quick add](docs/screenshots/collection-quick-add-1440.png) |
+| ![Batch lab report](docs/screenshots/batch-report-1440.png) | ![Cart drawer shipping meter and subscribe toggle](docs/screenshots/cart-drawer-1440.png) | ![Collection quick add](docs/screenshots/collection-quick-add-1440.png) |
 
 ---
 
@@ -64,7 +64,11 @@ Every custom file uses the `lotline-` prefix, exposes merchant settings in the T
 | `blocks/lotline-lot-lookup.liquid` | Theme block | Interactive lot-code lookup with clickable sample codes, malformed/unknown guidance, inline Section Rendering API fetch, and 250ms cobalt stamp-in motion (`prefers-reduced-motion` compliant). |
 | `blocks/lotline-sticky-buy.liquid` | Theme block | Merchant-configurable mobile sticky add-to-cart bar reflecting selected pack and subscription cadence/price once the main buy button scrolls out of view. |
 | `blocks/lotline-faq.liquid` | Theme block | Native `<details>/<summary>` FAQ accordion backed by `faq_item` metaobject references (`0 B` custom JS). |
+| `blocks/lotline-trust-strip.liquid` | Theme block | Live verified shipping-lot badge (linked directly to the active variant's COA) plus three factual purchasing and testing assurances beneath buy buttons (`0 B` custom JS). |
+| `blocks/lotline-card-meta.liquid` | Theme block | Displays each product's serving specification and active cobalt lot code inside Horizon product cards (`0 B` custom JS). |
 | `sections/lotline-label-hero.liquid` | Section | Unrolled flagship product label hero with static `lotline-lot-lookup` and `lotline-facts-panel` block slots. |
+| `sections/lotline-trust-bar.liquid` | Section | High-contrast dark petrol four-metric quality strip (`100%` assayed, `< 0.02 ppm` lead, `0` proprietary blends, `30-day` open-bottle guarantee). |
+| `sections/lotline-lab-story.liquid` | Section | Editorial analytical testing protocol section pairing bespoke clinical studio photography with a numbered 3-step verification flow and release specifications matrix. |
 | `sections/lotline-batch-report.liquid` | Section | Standalone Certificate of Analysis page for `templates/metaobject/batch.json` (`/pages/batch/{handle}`) and Section Rendering API target for inline lookups. |
 | `snippets/lotline-shipping-meter.liquid` | Snippet | Free-shipping progress bar pinned in the cart drawer, controlled by the theme setting `lotline_free_shipping_threshold`. |
 | `snippets/lotline-cart-subscribe.liquid` | Snippet | Per-line switch between one-time purchase and subscription (plus cadence select) via `/cart/change.js`, syncing cart totals and the shipping meter automatically. |
@@ -79,9 +83,9 @@ Measured in headless Chrome mobile emulation against the **same seeded catalog**
 | Page | Theme | Performance | Accessibility | LCP | CLS | TBT |
 |---|---|---:|---:|---:|---:|---:|
 | **Home** (`/`) | Horizon stock (`v4.5.0`) | 98 | 98 | 2.3 s | 0 | 70 ms |
-| **Home** (`/`) | **Lotline** | **100** | 97 | **1.5 s** | **0** | **30 ms** |
+| **Home** (`/`) | **Lotline** | **100** | **100** | **1.5 s** | **0** | **0 ms** |
 | **Product** (`/products/magnesium-glycinate-capsules`) | Horizon stock (`v4.5.0`) | 100 | 95 | 1.2 s | 0 | 20 ms |
-| **Product** (`/products/magnesium-glycinate-capsules`) | **Lotline** | **100** | 94 | **1.2 s** | **0** | **30 ms** |
+| **Product** (`/products/magnesium-glycinate-capsules`) | **Lotline** | **100** | **97** | **1.2 s** | **0** | **0 ms** |
 | **Collection** (`/collections/all`) | Horizon stock (`v4.5.0`) | 99 | 98 | 1.6 s | 0 | 30 ms |
 | **Collection** (`/collections/all`) | **Lotline** | **100** | **98** | **1.1 s** | **0** | **20 ms** |
 
@@ -94,7 +98,7 @@ Measured in headless Chrome mobile emulation against the **same seeded catalog**
 
 ## Update-safe Horizon architecture
 
-This repository keeps `upstream` pointed at `https://github.com/Shopify/horizon.git`. All custom features live in new `lotline-*` files; only 4 core Horizon code files and 3 schema/locale files carry minimal marked hooks, every single one documented with re-apply steps in [CUSTOMIZATIONS.md](CUSTOMIZATIONS.md).
+This repository keeps `upstream` pointed at `https://github.com/Shopify/horizon.git`. All custom features live in new `lotline-*` files; only 5 core Horizon code files and 3 schema/locale files carry minimal marked hooks, every single one documented with re-apply steps in [CUSTOMIZATIONS.md](CUSTOMIZATIONS.md).
 
 ---
 

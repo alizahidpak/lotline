@@ -9,23 +9,23 @@
       "page": "home",
       "url": "https://lotline-demo.myshopify.com/?pb=0",
       "performance": 100,
-      "accessibility": 97,
+      "accessibility": 100,
       "bestPractices": 73,
       "seo": 92,
       "lcp": "1.5 s",
       "cls": "0",
-      "tbt": "30 ms"
+      "tbt": "0 ms"
     },
     {
       "page": "product",
       "url": "https://lotline-demo.myshopify.com/products/magnesium-glycinate-capsules?pb=0",
       "performance": 100,
-      "accessibility": 94,
+      "accessibility": 97,
       "bestPractices": 73,
       "seo": 100,
       "lcp": "1.2 s",
       "cls": "0",
-      "tbt": "30 ms"
+      "tbt": "0 ms"
     },
     {
       "page": "collection",
