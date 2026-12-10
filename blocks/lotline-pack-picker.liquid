@@ -118,7 +118,7 @@
                   class="lotline-pack-card{% if product_option_value.selected %} is-selected{% endif %}{% if product_option_value.available == false %} is-unavailable{% endif %}"
                 >
                   <input
-                    class="lotline-pack-card__input visually-hidden"
+                    class="lotline-pack-card__input lotline-sr-only"
                     type="radio"
                     name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
                     value="{{ product_option_value | escape }}"
@@ -201,7 +201,7 @@
                   class="lotline-option-pill{% if product_option_value.selected %} is-selected{% endif %}{% if product_option_value.available == false %} is-unavailable{% endif %}"
                 >
                   <input
-                    class="visually-hidden"
+                    class="lotline-sr-only"
                     type="radio"
                     name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
                     value="{{ product_option_value | escape }}"

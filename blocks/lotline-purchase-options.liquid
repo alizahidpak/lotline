@@ -71,7 +71,7 @@
         {% unless product_resource.requires_selling_plan %}
           <label class="lotline-purchase-card">
             <input
-              class="visually-hidden"
+              class="lotline-sr-only"
               type="radio"
               name="lotline-purchase-mode-{{ block.id }}"
               value="onetime"
@@ -95,7 +95,7 @@
         <div class="lotline-purchase-card lotline-purchase-card--subscribe">
           <label class="lotline-purchase-card__trigger">
             <input
-              class="visually-hidden"
+              class="lotline-sr-only"
               type="radio"
               name="lotline-purchase-mode-{{ block.id }}"
               value="subscribe"

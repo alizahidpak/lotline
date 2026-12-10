@@ -122,6 +122,21 @@ a {
   outline-offset: 2px;
 }
 
+/* Permanently visually hidden input for custom radio/checkbox cards (never un-hides on :focus unlike Horizon's skip-link .visually-hidden) */
+.lotline-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Product imagery sits on pure white surface, never gradients */
 .product-media__image,
 .product-media-container,
