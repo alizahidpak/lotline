@@ -53,13 +53,24 @@
             data-lotline-cart-plan-select
           >
             {% for alloc in allocations %}
+              {%- liquid
+                assign sp_label = alloc.selling_plan.name
+                if alloc.selling_plan.options.size > 0
+                  assign sp_opt = alloc.selling_plan.options.first
+                  if sp_opt.name != blank and sp_opt.value != blank
+                    assign sp_label = sp_opt.name | append: ' ' | append: sp_opt.value
+                  elsif sp_opt.value != blank
+                    assign sp_label = sp_opt.value
+                  endif
+                endif
+              -%}
               <option
                 value="{{ alloc.selling_plan.id }}"
                 {% if alloc.selling_plan.id == item.selling_plan_allocation.selling_plan.id %}
                   selected
                 {% endif %}
               >
-                {{- alloc.selling_plan.name | escape -}}
+                {{- sp_label | escape -}}
               </option>
             {% endfor %}
           </select>

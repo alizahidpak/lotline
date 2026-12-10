@@ -154,14 +154,36 @@
                 data-lotline-plan-select
               >
                 {% for alloc in allocations %}
+                  {%- liquid
+                    assign sp_label = alloc.selling_plan.name
+                    if alloc.selling_plan.options.size > 0
+                      assign sp_opt = alloc.selling_plan.options.first
+                      if sp_opt.name != blank and sp_opt.value != blank
+                        assign sp_label = sp_opt.name | append: ' ' | append: sp_opt.value
+                      elsif sp_opt.value != blank
+                        assign sp_label = sp_opt.value
+                      endif
+                    endif
+                  -%}
                   <option value="{{ alloc.selling_plan.id }}">
-                    {{- alloc.selling_plan.name | escape -}}
+                    {{- sp_label | escape -}}
                   </option>
                 {% endfor %}
               </select>
             {% else %}
+              {%- liquid
+                assign first_sp_label = first_alloc.selling_plan.name
+                if first_alloc.selling_plan.options.size > 0
+                  assign first_sp_opt = first_alloc.selling_plan.options.first
+                  if first_sp_opt.name != blank and first_sp_opt.value != blank
+                    assign first_sp_label = first_sp_opt.name | append: ' ' | append: first_sp_opt.value
+                  elsif first_sp_opt.value != blank
+                    assign first_sp_label = first_sp_opt.value
+                  endif
+                endif
+              -%}
               <p class="lotline-purchase-card__single-plan">
-                {{- first_alloc.selling_plan.name | escape -}}
+                {{- first_sp_label | escape -}}
               </p>
             {% endif %}
 
@@ -183,14 +205,25 @@
             "priceFormatted": {{ v.price | money | json }},
             "allocations": [
               {%- for alloc in v.selling_plan_allocations -%}
-                {%- assign sp_save = 0 -%}
-                {%- if v.price > 0 and alloc.price < v.price -%}
-                  {%- assign sp_diff = v.price | minus: alloc.price -%}
-                  {%- assign sp_save = sp_diff | times: 100.0 | divided_by: v.price | round -%}
-                {%- endif -%}
+                {%- liquid
+                  assign sp_save = 0
+                  if v.price > 0 and alloc.price < v.price
+                    assign sp_diff = v.price | minus: alloc.price
+                    assign sp_save = sp_diff | times: 100.0 | divided_by: v.price | round
+                  endif
+                  assign sp_label = alloc.selling_plan.name
+                  if alloc.selling_plan.options.size > 0
+                    assign sp_opt = alloc.selling_plan.options.first
+                    if sp_opt.name != blank and sp_opt.value != blank
+                      assign sp_label = sp_opt.name | append: ' ' | append: sp_opt.value
+                    elsif sp_opt.value != blank
+                      assign sp_label = sp_opt.value
+                    endif
+                  endif
+                -%}
                 {
                   "id": {{ alloc.selling_plan.id }},
-                  "name": {{ alloc.selling_plan.name | json }},
+                  "name": {{ sp_label | json }},
                   "price": {{ alloc.price }},
                   "priceFormatted": {{ alloc.price | money | json }},
                   "savePercent": {{ sp_save }}
