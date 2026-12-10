@@ -6,10 +6,7 @@
 {% enddoc %}
 
 {% liquid
-  assign product_resource = block.settings.product
-  if product_resource == blank or product_resource.id == blank
-    assign product_resource = closest.product
-  endif
+  assign product_resource = closest.product
   if product_resource == blank or product_resource.id == blank
     assign product_resource = product
   endif
@@ -297,12 +294,6 @@
       "id": "heading",
       "label": "t:lotline.blocks.facts_panel.settings.heading",
       "default": "Supplement facts"
-    },
-    {
-      "type": "product",
-      "id": "product",
-      "label": "t:lotline.blocks.facts_panel.settings.product",
-      "info": "t:lotline.blocks.facts_panel.settings.product_info"
     },
     {
       "type": "checkbox",
