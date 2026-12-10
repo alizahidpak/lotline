@@ -1,0 +1,199 @@
+{% doc %}
+  Lotline Product FAQ block.
+  Renders native HTML <details>/<summary> disclosures from the product's
+  lotline.faq list.metaobject_reference (faq_item) metafield with zero JavaScript.
+{% enddoc %}
+
+{% liquid
+  assign product_resource = closest.product
+  if request.visual_preview_mode and product_resource == blank
+    assign product_resource = collections.all.products.first
+  endif
+
+  assign faq_items = product_resource.metafields.lotline.faq.value
+  assign has_faqs = false
+  if faq_items != blank and faq_items.size > 0
+    assign has_faqs = true
+  endif
+%}
+
+{% if has_faqs %}
+  <section
+    class="lotline-faq"
+    style="padding-block-start: {{ block.settings.padding_top }}px; padding-block-end: {{ block.settings.padding_bottom }}px;"
+    aria-labelledby="LotlineFaqHeading-{{ block.id }}"
+    {{ block.shopify_attributes }}
+  >
+    <h2 id="LotlineFaqHeading-{{ block.id }}" class="lotline-faq__heading">
+      {%- if block.settings.heading != blank -%}
+        {{- block.settings.heading | escape -}}
+      {%- else -%}
+        {{- 'lotline.faq.heading' | t -}}
+      {%- endif -%}
+    </h2>
+
+    <div class="lotline-faq__list">
+      {% for item in faq_items %}
+        {% if item.question != blank %}
+          <details
+            class="lotline-faq__item"
+            {% if block.settings.open_first and forloop.first %}
+              open
+            {% endif %}
+          >
+            <summary class="lotline-faq__summary">
+              <span class="lotline-faq__question">{{ item.question.value | escape }}</span>
+              <span class="lotline-faq__icon" aria-hidden="true"></span>
+            </summary>
+            {% if item.answer != blank %}
+              <div class="lotline-faq__answer rte">
+                {{- item.answer | metafield_tag -}}
+              </div>
+            {% endif %}
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% elsif request.design_mode %}
+  <div class="lotline-faq lotline-faq--placeholder" {{ block.shopify_attributes }}>
+    <p>{{ 'lotline.faq.editor_placeholder' | t }}</p>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .lotline-faq {
+    display: block;
+    width: 100%;
+  }
+
+  .lotline-faq--placeholder {
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--lotline-rule, #AEB8B5);
+    background-color: var(--lotline-surface, #FFFFFF);
+    font-size: 0.875rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-faq--placeholder p {
+    margin: 0;
+  }
+
+  .lotline-faq__heading {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  .lotline-faq__list {
+    border-block-start: 1.5px solid var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-faq__item {
+    border-block-end: 1px solid var(--lotline-rule, #AEB8B5);
+  }
+
+  .lotline-faq__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--lotline-tap-min, 44px);
+    padding: 0.75rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lotline-faq__icon {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .lotline-faq__icon::before,
+  .lotline-faq__icon::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--lotline-ink, #1D2B2F);
+    transform: translateY(-50%);
+    transition: transform 150ms ease;
+  }
+
+  .lotline-faq__icon::after {
+    transform: translateY(-50%) rotate(90deg);
+  }
+
+  .lotline-faq__item[open] .lotline-faq__icon::after {
+    transform: translateY(-50%) rotate(0deg);
+  }
+
+  .lotline-faq__answer {
+    padding-block-end: 0.875rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-faq__answer p {
+    margin: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.blocks.faq.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lotline.blocks.faq.settings.heading",
+      "default": "Ingredient and testing FAQ"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:lotline.blocks.faq.settings.open_first",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.blocks.faq.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

@@ -17,7 +17,7 @@
           "static": true,
           "settings": {
             "media_presentation": "grid",
-            "media_columns": "two",
+            "media_columns": "one",
             "image_gap": 4,
             "large_first_image": false,
             "icons_style": "arrow",
@@ -168,16 +168,25 @@
               },
               "blocks": {}
             },
-            "variant_picker_R3rGDr": {
-              "type": "variant-picker",
+            "lotline_pack_picker": {
+              "type": "lotline-pack-picker",
               "settings": {
-                "variant_style": "buttons",
-                "show_swatches": false,
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "pack_option_name": "Pack",
+                "show_per_unit": true,
+                "show_savings": true,
+                "padding_top": 0,
+                "padding_bottom": 8
+              },
+              "blocks": {}
+            },
+            "lotline_purchase_options": {
+              "type": "lotline-purchase-options",
+              "settings": {
+                "heading": "Purchase option",
+                "default_to_subscription": false,
+                "policy_note": "Pause, skip, or cancel anytime before your next delivery.",
+                "padding_top": 0,
+                "padding_bottom": 8
               },
               "blocks": {}
             },
@@ -240,14 +249,48 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "lotline_facts_panel": {
+              "type": "lotline-facts-panel",
+              "settings": {
+                "heading": "Supplement facts",
+                "show_other_ingredients": true,
+                "show_how_to_use": true,
+                "compact": false,
+                "padding_top": 8,
+                "padding_bottom": 0
+              },
+              "blocks": {}
+            },
+            "lotline_faq": {
+              "type": "lotline-faq",
+              "settings": {
+                "heading": "Ingredient and testing FAQ",
+                "open_first": false,
+                "padding_top": 8,
+                "padding_bottom": 0
+              },
+              "blocks": {}
+            },
+            "lotline_sticky_buy": {
+              "type": "lotline-sticky-buy",
+              "settings": {
+                "button_label": "Add to cart",
+                "mobile_only": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "group_icgrde",
             "divider_VJhene",
-            "variant_picker_R3rGDr",
+            "lotline_pack_picker",
+            "lotline_purchase_options",
             "buy_buttons_eYQEYi",
-            "text_aEtTtq"
+            "text_aEtTtq",
+            "lotline_facts_panel",
+            "lotline_faq",
+            "lotline_sticky_buy"
           ]
         },
         "disclosures": {
@@ -267,6 +310,7 @@
         "desktop_media_position": "left",
         "equal_columns": false,
         "limit_details_width": false,
+        "enable_sticky_add_to_cart": false,
         "gap": 48,
         "padding-block-start": 0,
         "padding-block-end": 0

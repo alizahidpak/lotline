@@ -437,6 +437,10 @@
     "sticky_buy": {
       "region_label": "Quick purchase bar",
       "editor_hint": "Lotline sticky buy bar: appears at the bottom of the screen once the main add-to-cart button scrolls out of view."
+    },
+    "faq": {
+      "heading": "Ingredient and testing FAQ",
+      "editor_placeholder": "Link faq_item metaobjects in the product's lotline.faq metafield to display FAQs."
     }
   }
 }
