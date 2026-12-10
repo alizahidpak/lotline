@@ -411,6 +411,14 @@
       "default_unit": "unit",
       "per_unit": "{{ price }} / {{ unit }}",
       "save_percent": "Save {{ percent }}%"
+    },
+    "purchase_options": {
+      "heading": "Purchase option",
+      "one_time": "One-time purchase",
+      "subscribe": "Subscribe and save",
+      "save_percent": "Save {{ percent }}%",
+      "delivery_interval": "Delivery cadence",
+      "editor_placeholder": "Attach a selling plan group to this product to show subscribe-and-save options."
     }
   }
 }

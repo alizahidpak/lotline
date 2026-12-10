@@ -1,0 +1,441 @@
+{% doc %}
+  Lotline Purchase Options block.
+  Renders one-time vs subscribe-and-save purchase options natively from
+  product.selling_plan_groups (no app widget). Binds the chosen selling_plan ID
+  to Horizon's product form via the HTML form attribute.
+{% enddoc %}
+
+{% liquid
+  assign product_resource = closest.product
+  if request.visual_preview_mode and product_resource == blank
+    assign product_resource = collections.all.products.first
+  endif
+
+  assign selected_variant = product_resource.selected_or_first_available_variant
+  assign allocations = selected_variant.selling_plan_allocations
+  assign has_selling_plans = false
+  if product_resource != blank and product_resource.selling_plan_groups.size > 0 and allocations.size > 0
+    assign has_selling_plans = true
+  endif
+
+  assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id
+  assign default_subscribe = block.settings.default_to_subscription
+  if product_resource.requires_selling_plan
+    assign default_subscribe = true
+  endif
+%}
+
+{% if has_selling_plans %}
+  {% liquid
+    assign first_alloc = allocations.first
+    assign first_save_percent = 0
+    if selected_variant.price > 0 and first_alloc.price < selected_variant.price
+      assign sub_diff = selected_variant.price | minus: first_alloc.price
+      assign first_save_percent = sub_diff | times: 100.0 | divided_by: selected_variant.price | round
+    endif
+  %}
+
+  <script src="{{ 'lotline-purchase-options.js' | asset_url }}" defer></script>
+
+  <lotline-purchase-options
+    class="lotline-purchase-options"
+    style="padding-block-start: {{ block.settings.padding_top }}px; padding-block-end: {{ block.settings.padding_bottom }}px;"
+    data-variant-id="{{ selected_variant.id }}"
+    data-form-id="{{ product_form_id }}"
+    data-save-template="{{ 'lotline.purchase_options.save_percent' | t: percent: '__PERCENT__' | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <input
+      type="hidden"
+      name="selling_plan"
+      form="{{ product_form_id }}"
+      data-lotline-selling-plan-input
+      {% if default_subscribe %}
+        value="{{ first_alloc.selling_plan.id }}"
+      {% else %}
+        value=""
+        disabled
+      {% endif %}
+    >
+
+    <fieldset class="lotline-purchase-options__fieldset">
+      <legend class="lotline-purchase-options__legend">
+        {%- if block.settings.heading != blank -%}
+          {{- block.settings.heading | escape -}}
+        {%- else -%}
+          {{- 'lotline.purchase_options.heading' | t -}}
+        {%- endif -%}
+      </legend>
+
+      <div class="lotline-purchase-options__list">
+        {% unless product_resource.requires_selling_plan %}
+          <label class="lotline-purchase-card">
+            <input
+              class="visually-hidden"
+              type="radio"
+              name="lotline-purchase-mode-{{ block.id }}"
+              value="onetime"
+              data-lotline-mode="onetime"
+              {% unless default_subscribe %}
+                checked
+              {% endunless %}
+            >
+            <span class="lotline-purchase-card__row">
+              <span class="lotline-purchase-card__radio" aria-hidden="true"></span>
+              <span class="lotline-purchase-card__title">
+                {{- 'lotline.purchase_options.one_time' | t -}}
+              </span>
+              <span class="lotline-purchase-card__price lotline-data-strong" data-lotline-onetime-price>
+                {{- selected_variant.price | money -}}
+              </span>
+            </span>
+          </label>
+        {% endunless %}
+
+        <div class="lotline-purchase-card lotline-purchase-card--subscribe">
+          <label class="lotline-purchase-card__trigger">
+            <input
+              class="visually-hidden"
+              type="radio"
+              name="lotline-purchase-mode-{{ block.id }}"
+              value="subscribe"
+              data-lotline-mode="subscribe"
+              {% if default_subscribe %}
+                checked
+              {% endif %}
+            >
+            <span class="lotline-purchase-card__row">
+              <span class="lotline-purchase-card__radio" aria-hidden="true"></span>
+              <span class="lotline-purchase-card__title-group">
+                <span class="lotline-purchase-card__title">
+                  {{- 'lotline.purchase_options.subscribe' | t -}}
+                </span>
+                <span
+                  class="lotline-purchase-card__badge lotline-data-strong"
+                  data-lotline-sub-badge
+                  {% if first_save_percent <= 0 %}
+                    hidden
+                  {% endif %}
+                >
+                  {{- 'lotline.purchase_options.save_percent' | t: percent: first_save_percent -}}
+                </span>
+              </span>
+              <span class="lotline-purchase-card__prices">
+                <span class="lotline-purchase-card__price lotline-data-strong" data-lotline-sub-price>
+                  {{- first_alloc.price | money -}}
+                </span>
+                <s
+                  class="lotline-purchase-card__compare lotline-data"
+                  data-lotline-sub-compare
+                  {% if first_alloc.price >= selected_variant.price %}
+                    hidden
+                  {% endif %}
+                >
+                  {{- selected_variant.price | money -}}
+                </s>
+              </span>
+            </span>
+          </label>
+
+          <div
+            class="lotline-purchase-card__details"
+            data-lotline-plan-panel
+            {% unless default_subscribe %}
+              hidden
+            {% endunless %}
+          >
+            {% if allocations.size > 1 %}
+              <label class="lotline-purchase-card__cadence-label" for="LotlinePlan-{{ block.id }}">
+                {{- 'lotline.purchase_options.delivery_interval' | t -}}
+              </label>
+              <select
+                id="LotlinePlan-{{ block.id }}"
+                class="lotline-purchase-card__select"
+                data-lotline-plan-select
+              >
+                {% for alloc in allocations %}
+                  <option value="{{ alloc.selling_plan.id }}">
+                    {{- alloc.selling_plan.name | escape -}}
+                  </option>
+                {% endfor %}
+              </select>
+            {% else %}
+              <p class="lotline-purchase-card__single-plan">
+                {{- first_alloc.selling_plan.name | escape -}}
+              </p>
+            {% endif %}
+
+            {% if block.settings.policy_note != blank %}
+              <p class="lotline-purchase-card__note">
+                {{- block.settings.policy_note | escape -}}
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <script type="application/json" data-lotline-variant-plans>
+      {
+        {%- for v in product_resource.variants -%}
+          "{{ v.id }}": {
+            "price": {{ v.price }},
+            "priceFormatted": {{ v.price | money | json }},
+            "allocations": [
+              {%- for alloc in v.selling_plan_allocations -%}
+                {%- assign sp_save = 0 -%}
+                {%- if v.price > 0 and alloc.price < v.price -%}
+                  {%- assign sp_diff = v.price | minus: alloc.price -%}
+                  {%- assign sp_save = sp_diff | times: 100.0 | divided_by: v.price | round -%}
+                {%- endif -%}
+                {
+                  "id": {{ alloc.selling_plan.id }},
+                  "name": {{ alloc.selling_plan.name | json }},
+                  "price": {{ alloc.price }},
+                  "priceFormatted": {{ alloc.price | money | json }},
+                  "savePercent": {{ sp_save }}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      }
+    </script>
+  </lotline-purchase-options>
+{% elsif request.design_mode %}
+  <div class="lotline-purchase-options lotline-purchase-options--placeholder" {{ block.shopify_attributes }}>
+    <p>{{ 'lotline.purchase_options.editor_placeholder' | t }}</p>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .lotline-purchase-options {
+    display: block;
+    width: 100%;
+  }
+
+  .lotline-purchase-options--placeholder {
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--lotline-rule, #AEB8B5);
+    background-color: var(--lotline-surface, #FFFFFF);
+    font-size: 0.875rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-purchase-options--placeholder p {
+    margin: 0;
+  }
+
+  .lotline-purchase-options__fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+
+  .lotline-purchase-options__legend {
+    padding: 0;
+    margin-block-end: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-purchase-options__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .lotline-purchase-card {
+    display: block;
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1.5px solid var(--lotline-rule, #AEB8B5);
+    border-radius: var(--lotline-radius, 2px);
+    color: var(--lotline-ink, #1D2B2F);
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+
+  .lotline-purchase-card:hover {
+    border-color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-purchase-card:has(input[data-lotline-mode]:checked) {
+    border-color: var(--lotline-cobalt, #2440C4);
+    background-color: var(--lotline-cobalt-tint, #E9EDFA);
+    box-shadow: inset 3px 0 0 0 var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-purchase-card:has(input[data-lotline-mode]:focus-visible) {
+    outline: 2px solid var(--lotline-cobalt, #2440C4);
+    outline-offset: 2px;
+  }
+
+  .lotline-purchase-card__trigger,
+  .lotline-purchase-card:not(.lotline-purchase-card--subscribe) {
+    cursor: pointer;
+  }
+
+  .lotline-purchase-card__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 54px;
+    padding: 0.75rem 0.875rem;
+  }
+
+  .lotline-purchase-card__radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--lotline-rule, #AEB8B5);
+    background-color: var(--lotline-surface, #FFFFFF);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .lotline-purchase-card:has(input[data-lotline-mode]:checked) .lotline-purchase-card__radio {
+    border-color: var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-purchase-card:has(input[data-lotline-mode]:checked) .lotline-purchase-card__radio::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-purchase-card__title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lotline-purchase-card__title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .lotline-purchase-card__badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    color: var(--lotline-cobalt, #2440C4);
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1px solid var(--lotline-cobalt, #2440C4);
+    border-radius: var(--lotline-radius, 2px);
+  }
+
+  .lotline-purchase-card__prices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .lotline-purchase-card__price {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .lotline-purchase-card__compare {
+    font-size: 0.8125rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-purchase-card__details {
+    padding: 0 0.875rem 0.875rem 2.625rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .lotline-purchase-card__details[hidden] {
+    display: none;
+  }
+
+  .lotline-purchase-card__cadence-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-purchase-card__select {
+    width: 100%;
+    min-height: var(--lotline-tap-min, 44px);
+    padding: 0.5rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    color: var(--lotline-ink, #1D2B2F);
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1.5px solid var(--lotline-rule, #AEB8B5);
+    border-radius: var(--lotline-radius, 2px);
+  }
+
+  .lotline-purchase-card__single-plan,
+  .lotline-purchase-card__note {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.blocks.purchase_options.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lotline.blocks.purchase_options.settings.heading",
+      "default": "Purchase option"
+    },
+    {
+      "type": "checkbox",
+      "id": "default_to_subscription",
+      "label": "t:lotline.blocks.purchase_options.settings.default_to_subscription",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "policy_note",
+      "label": "t:lotline.blocks.purchase_options.settings.policy_note",
+      "default": "Pause, skip, or cancel anytime before your next delivery."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.blocks.purchase_options.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

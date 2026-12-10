@@ -1258,6 +1258,14 @@
           "show_per_unit": "Show price per unit",
           "show_savings": "Show savings vs single pack"
         }
+      },
+      "purchase_options": {
+        "name": "Lotline purchase options",
+        "settings": {
+          "heading": "Heading",
+          "default_to_subscription": "Select subscribe and save by default",
+          "policy_note": "Subscription policy note"
+        }
       }
     }
   }
