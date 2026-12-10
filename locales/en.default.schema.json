@@ -1291,6 +1291,20 @@
           "heading": "Heading",
           "open_first": "Open first question by default"
         }
+      },
+      "lot_lookup": {
+        "name": "Lotline lot lookup",
+        "settings": {
+          "heading": "Heading",
+          "description": "Description",
+          "button_label": "Button label",
+          "show_sample_codes": "Show clickable sample lot codes",
+          "sample_codes": "Sample lot codes override",
+          "sample_codes_info": "Comma-separated codes. Leave blank to use the active variant lot and global theme setting.",
+          "surface": "Container style",
+          "surface_card": "Framed white card",
+          "surface_label": "Inline on label stock"
+        }
       }
     },
     "sections": {

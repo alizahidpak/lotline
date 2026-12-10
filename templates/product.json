@@ -262,6 +262,19 @@
               },
               "blocks": {}
             },
+            "lotline_lot_lookup": {
+              "type": "lotline-lot-lookup",
+              "settings": {
+                "heading": "Verify a bottle lot code",
+                "description": "Enter the lot number printed under the barcode to view its third-party lab report.",
+                "button_label": "Look up lot",
+                "show_sample_codes": true,
+                "surface": "card",
+                "padding_top": 8,
+                "padding_bottom": 0
+              },
+              "blocks": {}
+            },
             "lotline_faq": {
               "type": "lotline-faq",
               "settings": {
@@ -289,6 +302,7 @@
             "buy_buttons_eYQEYi",
             "text_aEtTtq",
             "lotline_facts_panel",
+            "lotline_lot_lookup",
             "lotline_faq",
             "lotline_sticky_buy"
           ]
