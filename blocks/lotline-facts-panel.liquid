@@ -1,0 +1,340 @@
+{% doc %}
+  Lotline Supplement Facts Panel block.
+  Renders a real-label Supplement Facts table from product.metafields.lotline.*
+  with heavy petrol rules and Archivo Condensed tabular figures.
+  Works on product pages (closest.product) and on home/landing pages via block.settings.product.
+{% enddoc %}
+
+{% liquid
+  assign product_resource = block.settings.product
+  if product_resource == blank
+    assign product_resource = closest.product
+  endif
+  if request.visual_preview_mode and product_resource == blank
+    assign product_resource = collections.all.products.first
+  endif
+
+  assign facts = product_resource.metafields.lotline.facts.value
+  assign serving_size = product_resource.metafields.lotline.serving_size.value
+  assign servings_per_container = product_resource.metafields.lotline.servings_per_container.value
+  assign other_ingredients = product_resource.metafields.lotline.other_ingredients.value
+  assign how_to_use = product_resource.metafields.lotline.how_to_use
+
+  assign has_facts = false
+  if facts != blank and facts.size > 0
+    assign has_facts = true
+  endif
+%}
+
+{% if has_facts %}
+  {% liquid
+    assign has_unestablished_dv = false
+    for row in facts
+      if row.daily_value == blank
+        assign has_unestablished_dv = true
+        break
+      endif
+    endfor
+  %}
+
+  <section
+    class="lotline-facts{% if block.settings.compact %} lotline-facts--compact{% endif %}"
+    style="margin-block-start: {{ block.settings.padding_top }}px; margin-block-end: {{ block.settings.padding_bottom }}px;"
+    aria-labelledby="LotlineFactsHeading-{{ block.id }}"
+    {{ block.shopify_attributes }}
+  >
+    <div class="lotline-facts__panel">
+      <header class="lotline-facts__header">
+        <h2 id="LotlineFactsHeading-{{ block.id }}" class="lotline-facts__title">
+          {%- if block.settings.heading != blank -%}
+            {{- block.settings.heading | escape -}}
+          {%- else -%}
+            {{- 'lotline.facts_panel.heading' | t -}}
+          {%- endif -%}
+        </h2>
+
+        {% if serving_size != blank or servings_per_container != blank %}
+          <dl class="lotline-facts__serving">
+            {% if serving_size != blank %}
+              <div class="lotline-facts__serving-row">
+                <dt>{{ 'lotline.facts_panel.serving_size' | t }}</dt>
+                <dd class="lotline-data-strong">{{ serving_size | escape }}</dd>
+              </div>
+            {% endif %}
+            {% if servings_per_container != blank %}
+              <div class="lotline-facts__serving-row">
+                <dt>{{ 'lotline.facts_panel.servings_per_container' | t }}</dt>
+                <dd class="lotline-data-strong">{{ servings_per_container }}</dd>
+              </div>
+            {% endif %}
+          </dl>
+        {% endif %}
+      </header>
+
+      <table class="lotline-facts__table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'lotline.facts_panel.col_nutrient' | t }}</th>
+            <th scope="col" class="lotline-facts__num">{{ 'lotline.facts_panel.col_amount' | t }}</th>
+            <th scope="col" class="lotline-facts__num">{{ 'lotline.facts_panel.col_dv' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in facts %}
+            <tr>
+              <th scope="row" class="lotline-facts__name">{{ row.name | escape }}</th>
+              <td class="lotline-facts__num lotline-data-strong">
+                {{- row.amount | escape -}}
+                {%- if row.unit != blank -%}
+                  {{ ' ' }}{{- row.unit | escape -}}
+                {%- endif -%}
+              </td>
+              <td class="lotline-facts__num lotline-data">
+                {%- if row.daily_value != blank -%}
+                  {{- row.daily_value | escape -}}
+                {%- else -%}
+                  <span aria-label="{{ 'lotline.facts_panel.dv_not_established' | t }}">†</span>
+                {%- endif -%}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <footer class="lotline-facts__footer">
+        <p class="lotline-facts__footnote">
+          {{- 'lotline.facts_panel.dv_basis' | t -}}
+          {%- if has_unestablished_dv -%}
+            {{ ' ' }}{{- 'lotline.facts_panel.dv_not_established_note' | t -}}
+          {%- endif -%}
+        </p>
+
+        {% if block.settings.show_other_ingredients and other_ingredients != blank %}
+          <div class="lotline-facts__extra">
+            <h3 class="lotline-facts__subhead">{{ 'lotline.facts_panel.other_ingredients' | t }}</h3>
+            <p class="lotline-facts__copy">{{ other_ingredients | escape }}</p>
+          </div>
+        {% endif %}
+
+        {% if block.settings.show_how_to_use and how_to_use != blank %}
+          <div class="lotline-facts__extra">
+            <h3 class="lotline-facts__subhead">{{ 'lotline.facts_panel.how_to_use' | t }}</h3>
+            <div class="lotline-facts__copy rte">{{ how_to_use | metafield_tag }}</div>
+          </div>
+        {% endif %}
+      </footer>
+    </div>
+  </section>
+{% elsif request.design_mode %}
+  <div class="lotline-facts lotline-facts--placeholder" {{ block.shopify_attributes }}>
+    <p>{{ 'lotline.facts_panel.editor_placeholder' | t }}</p>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .lotline-facts {
+    display: block;
+    width: 100%;
+  }
+
+  .lotline-facts--placeholder {
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--lotline-rule, #AEB8B5);
+    background-color: var(--lotline-surface, #FFFFFF);
+    font-size: 0.875rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-facts--placeholder p {
+    margin: 0;
+  }
+
+  .lotline-facts__panel {
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 2px solid var(--lotline-ink, #1D2B2F);
+    padding: 1.125rem 1.25rem;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-facts--compact .lotline-facts__panel {
+    padding: 0.875rem 1rem;
+  }
+
+  .lotline-facts__header {
+    padding-block-end: 0.65rem;
+    border-block-end: 6px solid var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-facts__title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    line-height: 1.05;
+  }
+
+  .lotline-facts--compact .lotline-facts__title {
+    font-size: 1.25rem;
+  }
+
+  .lotline-facts__serving {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.875rem;
+  }
+
+  .lotline-facts__serving-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lotline-facts__serving-row dt {
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-facts__serving-row dd {
+    margin: 0;
+  }
+
+  .lotline-facts__table {
+    width: 100%;
+    border-collapse: collapse;
+    border-block-end: 4px solid var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-facts__table thead th {
+    padding: 0.5rem 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-align: left;
+    border-block-end: 2px solid var(--lotline-ink, #1D2B2F);
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-facts__table tbody th,
+  .lotline-facts__table tbody td {
+    padding: 0.6rem 0;
+    border-block-end: 1px solid var(--lotline-rule, #AEB8B5);
+    vertical-align: baseline;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .lotline-facts__table tbody tr:last-child th,
+  .lotline-facts__table tbody tr:last-child td {
+    border-block-end: none;
+  }
+
+  .lotline-facts__name {
+    text-align: left;
+    font-weight: 500;
+    padding-inline-end: 0.75rem;
+  }
+
+  .lotline-facts__num {
+    text-align: right;
+    white-space: nowrap;
+    padding-inline-start: 0.75rem;
+  }
+
+  .lotline-facts__footer {
+    padding-block-start: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .lotline-facts__footnote {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-facts__extra {
+    padding-block-start: 0.65rem;
+    border-block-start: 1px solid var(--lotline-rule-subtle, #D2D9D7);
+  }
+
+  .lotline-facts__subhead {
+    margin: 0 0 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-stretch: 100%;
+    font-variation-settings: 'wdth' 100;
+  }
+
+  .lotline-facts__copy,
+  .lotline-facts__copy p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.blocks.facts_panel.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lotline.blocks.facts_panel.settings.heading",
+      "default": "Supplement facts"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:lotline.blocks.facts_panel.settings.product",
+      "info": "t:lotline.blocks.facts_panel.settings.product_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_other_ingredients",
+      "label": "t:lotline.blocks.facts_panel.settings.show_other_ingredients",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_how_to_use",
+      "label": "t:lotline.blocks.facts_panel.settings.show_how_to_use",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "compact",
+      "label": "t:lotline.blocks.facts_panel.settings.compact",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.blocks.facts_panel.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

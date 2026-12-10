@@ -419,6 +419,20 @@
       "save_percent": "Save {{ percent }}%",
       "delivery_interval": "Delivery cadence",
       "editor_placeholder": "Attach a selling plan group to this product to show subscribe-and-save options."
+    },
+    "facts_panel": {
+      "heading": "Supplement facts",
+      "serving_size": "Serving size",
+      "servings_per_container": "Servings per container",
+      "col_nutrient": "Ingredient",
+      "col_amount": "Amount per serving",
+      "col_dv": "% DV",
+      "dv_not_established": "Daily Value not established",
+      "dv_basis": "Percent Daily Values (% DV) are based on a 2,000 calorie diet.",
+      "dv_not_established_note": "† Daily Value not established.",
+      "other_ingredients": "Other ingredients",
+      "how_to_use": "How to use",
+      "editor_placeholder": "Add lotline.facts JSON metafield rows to display the Supplement Facts panel."
     }
   }
 }
