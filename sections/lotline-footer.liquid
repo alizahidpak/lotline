@@ -211,42 +211,41 @@
     min-width: 0;
     min-height: 44px;
     padding: 0.5rem 0.75rem;
-    background-color: rgb(255 255 255 / 0.06);
-    border: 1px solid rgb(238 241 239 / 0.28);
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1.5px solid var(--lotline-surface, #FFFFFF);
     border-radius: var(--lotline-radius, 2px);
-    color: var(--lotline-surface, #FFFFFF);
+    color: var(--lotline-ink, #1D2B2F);
     font-family: inherit;
     font-size: 0.9375rem;
-    transition: border-color 150ms ease, background-color 150ms ease;
+    transition: border-color 150ms ease;
   }
 
   .lotline-footer__input::placeholder {
-    color: #97A6A2;
+    color: var(--lotline-ink-muted, #4C5D62);
   }
 
   .lotline-footer__input:focus {
-    background-color: rgb(255 255 255 / 0.1);
-    border-color: var(--lotline-surface, #FFFFFF);
+    border-color: var(--lotline-cobalt, #2440C4);
   }
 
   .lotline-footer__submit {
     flex-shrink: 0;
     min-height: 44px;
-    padding: 0.5rem 1.1rem;
-    background-color: var(--lotline-surface, #FFFFFF);
-    color: var(--lotline-ink, #1D2B2F);
-    border: 1px solid var(--lotline-surface, #FFFFFF);
+    padding: 0.5rem 1.15rem;
+    background-color: var(--lotline-cobalt, #2440C4);
+    color: var(--lotline-surface, #FFFFFF);
+    border: 1.5px solid var(--lotline-cobalt, #2440C4);
     border-radius: var(--lotline-radius, 2px);
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   .lotline-footer__submit:hover {
-    background-color: var(--lotline-cobalt, #2440C4);
-    border-color: var(--lotline-cobalt, #2440C4);
+    background-color: var(--lotline-cobalt-hover, #1B33A3);
+    border-color: var(--lotline-cobalt-hover, #1B33A3);
     color: var(--lotline-surface, #FFFFFF);
   }
 

@@ -296,18 +296,6 @@ product-card:hover .card-gallery img {
   background-repeat: no-repeat;
 }
 
-/* Smooth announcement bar surface */
-.announcement-bar {
-  background-color: var(--lotline-ink);
-  color: var(--lotline-stock);
-}
-
-.announcement-bar a,
-.announcement-bar p,
-.announcement-bar span {
-  color: var(--lotline-stock);
-}
-
 /* Keep quick-add modals focused on pack picker, purchase options, and buy buttons */
 .quick-add-modal :is(lotline-lot-lookup, .lotline-facts, .lotline-faq, .lotline-trust-strip, lotline-sticky-buy) {
   display: none;
