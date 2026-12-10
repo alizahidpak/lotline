@@ -48,10 +48,13 @@
         {% endif %}
 
         <div class="lotline-hero__cta-row">
-          {% if hero_product != blank and section.settings.primary_cta_label != blank %}
-            <a href="{{ hero_product.url }}" class="lotline-hero__cta-primary">
-              {{- section.settings.primary_cta_label | escape -}}
-            </a>
+          {% if section.settings.primary_cta_label != blank %}
+            {% assign primary_href = section.settings.primary_cta_url | default: hero_product.url %}
+            {% if primary_href != blank %}
+              <a href="{{ primary_href }}" class="lotline-hero__cta-primary">
+                {{- section.settings.primary_cta_label | escape -}}
+              </a>
+            {% endif %}
           {% endif %}
           {% if section.settings.secondary_cta_label != blank %}
             <a
@@ -200,12 +203,16 @@
     border-radius: var(--lotline-radius, 2px);
     font-size: 0.9375rem;
     font-weight: 600;
-    transition: background-color 120ms ease;
+    transition: background-color 140ms ease, transform 100ms ease;
   }
 
   .lotline-hero__cta-primary:hover {
     background-color: var(--lotline-cobalt-hover, #1B33A3);
     color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-hero__cta-primary:active {
+    transform: translateY(1px);
   }
 
   .lotline-hero__cta-secondary {
@@ -241,6 +248,7 @@
     align-items: center;
     background-color: var(--lotline-surface, #FFFFFF);
     padding: 0.5rem;
+    overflow: hidden;
   }
 
   .lotline-hero__image {
@@ -249,6 +257,11 @@
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: contain;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lotline-hero__media-link:hover .lotline-hero__image {
+    transform: scale(1.04);
   }
 {% endstylesheet %}
 
@@ -285,6 +298,11 @@
       "id": "primary_cta_label",
       "label": "t:lotline.sections.label_hero.settings.primary_cta_label",
       "default": "Shop Magnesium glycinate"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_url",
+      "label": "t:lotline.sections.label_hero.settings.primary_cta_url"
     },
     {
       "type": "text",

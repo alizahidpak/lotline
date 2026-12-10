@@ -1,0 +1,519 @@
+{% comment %}
+  Lotline Testing Protocol & Editorial Lab Story Section.
+  Combines clinical studio photography with a numbered three-step verification
+  protocol and an analytical testing standards matrix so shoppers immediately
+  see how every lot is verified before release.
+{% endcomment %}
+
+<div
+  class="lotline-lab-story"
+  style="padding-block-start: {{ section.settings.padding_top }}px; padding-block-end: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="lotline-lab-story__inner section section--page-width">
+    <div class="lotline-lab-story__content">
+      <header class="lotline-lab-story__header">
+        {% if section.settings.kicker != blank %}
+          <p class="lotline-lab-story__kicker lotline-data-strong">{{ section.settings.kicker | escape }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="lotline-lab-story__heading">{{ section.settings.heading | escape }}</h2>
+        {% endif %}
+        {% if section.settings.intro != blank %}
+          <p class="lotline-lab-story__intro">{{ section.settings.intro | escape }}</p>
+        {% endif %}
+      </header>
+
+      {% if section.blocks.size > 0 %}
+        <ol class="lotline-lab-story__steps">
+          {% for block in section.blocks %}
+            <li class="lotline-lab-story__step" {{ block.shopify_attributes }}>
+              <span class="lotline-lab-story__step-num lotline-code">
+                {{- block.settings.number | default: forloop.index | escape -}}
+              </span>
+              <div class="lotline-lab-story__step-body">
+                <h3 class="lotline-lab-story__step-title">{{ block.settings.title | escape }}</h3>
+                {% if block.settings.description != blank %}
+                  <p class="lotline-lab-story__step-desc">{{ block.settings.description | escape }}</p>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+
+      <div class="lotline-lab-story__matrix" aria-label="{{ 'lotline.lab_story.matrix_label' | t }}">
+        <div class="lotline-lab-story__matrix-head">
+          <span class="lotline-lab-story__matrix-title">{{ 'lotline.lab_story.matrix_heading' | t }}</span>
+          <span class="lotline-lab-story__matrix-tag lotline-data-strong">{{ 'lotline.lab_story.matrix_badge' | t }}</span>
+        </div>
+        <dl class="lotline-lab-story__specs">
+          <div class="lotline-lab-story__spec-row">
+            <dt>{{ 'lotline.lab_story.spec_potency_label' | t }}</dt>
+            <dd class="lotline-data">{{ 'lotline.lab_story.spec_potency_value' | t }}</dd>
+          </div>
+          <div class="lotline-lab-story__spec-row">
+            <dt>{{ 'lotline.lab_story.spec_metals_label' | t }}</dt>
+            <dd class="lotline-data">{{ 'lotline.lab_story.spec_metals_value' | t }}</dd>
+          </div>
+          <div class="lotline-lab-story__spec-row">
+            <dt>{{ 'lotline.lab_story.spec_microbial_label' | t }}</dt>
+            <dd class="lotline-data">{{ 'lotline.lab_story.spec_microbial_value' | t }}</dd>
+          </div>
+          <div class="lotline-lab-story__spec-row">
+            <dt>{{ 'lotline.lab_story.spec_excipients_label' | t }}</dt>
+            <dd class="lotline-data">{{ 'lotline.lab_story.spec_excipients_value' | t }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      {% if section.settings.cta_label != blank %}
+        <div class="lotline-lab-story__actions">
+          <a
+            href="{{ section.settings.cta_url | default: '/pages/batch/ll-24-0613' }}"
+            class="lotline-lab-story__cta"
+          >
+            {{- section.settings.cta_label | escape -}}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="lotline-lab-story__gallery">
+      <figure class="lotline-lab-story__figure lotline-lab-story__figure--primary">
+        <div class="lotline-lab-story__media-frame">
+          {% if section.settings.image != blank %}
+            {{
+              section.settings.image
+              | image_url: width: 1080
+              | image_tag:
+                widths: '480, 720, 1080',
+                sizes: '(min-width: 960px) 44vw, 100vw',
+                loading: 'lazy',
+                class: 'lotline-lab-story__img',
+                alt: section.settings.image.alt | default: 'Lotline amber glass bottles beside borosilicate laboratory sample vials and stainless dosing scoop'
+            }}
+          {% else %}
+            <img
+              src="{{ 'lotline-editorial-lab.jpg' | asset_url }}"
+              width="1080"
+              height="810"
+              loading="lazy"
+              decoding="async"
+              class="lotline-lab-story__img"
+              alt="Amber glass supplement bottles beside borosilicate laboratory sample vials and a stainless dosing scoop on mineral stone"
+            >
+          {% endif %}
+        </div>
+        <figcaption class="lotline-lab-story__caption lotline-data">
+          {{ 'lotline.lab_story.caption_primary' | t }}
+        </figcaption>
+      </figure>
+
+      <figure class="lotline-lab-story__figure lotline-lab-story__figure--secondary">
+        <div class="lotline-lab-story__media-frame">
+          {% if section.settings.secondary_image != blank %}
+            {{
+              section.settings.secondary_image
+              | image_url: width: 960
+              | image_tag:
+                widths: '420, 680, 960',
+                sizes: '(min-width: 960px) 36vw, 100vw',
+                loading: 'lazy',
+                class: 'lotline-lab-story__img',
+                alt: section.settings.secondary_image.alt | default: 'Finished vegetable capsules, weighed mineral powder sample, and cobalt-sealed laboratory reference vial'
+            }}
+          {% else %}
+            <img
+              src="{{ 'lotline-editorial-capsules.jpg' | asset_url }}"
+              width="1080"
+              height="810"
+              loading="lazy"
+              decoding="async"
+              class="lotline-lab-story__img"
+              alt="Finished clear capsules arranged beside a dark ceramic weighing dish of mineral powder and a cobalt-sealed glass reference vial"
+            >
+          {% endif %}
+        </div>
+        <figcaption class="lotline-lab-story__caption lotline-data">
+          {{ 'lotline.lab_story.caption_secondary' | t }}
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .lotline-lab-story {
+    background-color: var(--lotline-stock, #EEF1EF);
+    border-block-start: 1px solid var(--lotline-rule, #AEB8B5);
+  }
+
+  .lotline-lab-story__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  @media screen and (min-width: 960px) {
+    .lotline-lab-story__inner {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 3rem;
+    }
+  }
+
+  .lotline-lab-story__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .lotline-lab-story__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .lotline-lab-story__kicker {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-lab-story__heading {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+    line-height: 1.06;
+  }
+
+  .lotline-lab-story__intro {
+    margin: 0;
+    max-width: 58ch;
+    color: var(--lotline-ink-muted, #4C5D62);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .lotline-lab-story__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-block-start: 2px solid var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-lab-story__step {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--lotline-rule, #AEB8B5);
+    align-items: baseline;
+  }
+
+  .lotline-lab-story__step-num {
+    font-size: 1rem;
+  }
+
+  .lotline-lab-story__step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .lotline-lab-story__step-title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-stretch: 100%;
+    font-variation-settings: 'wdth' 100;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .lotline-lab-story__step-desc {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-lab-story__matrix {
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 2px solid var(--lotline-ink, #1D2B2F);
+    border-block-start-width: 4px;
+    padding: 1rem 1.15rem;
+  }
+
+  .lotline-lab-story__matrix-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block-end: 0.65rem;
+    margin-block-end: 0.65rem;
+    border-block-end: 1.5px solid var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-lab-story__matrix-title {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-lab-story__matrix-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.5rem;
+    border: 1.5px solid var(--lotline-ink, #1D2B2F);
+    background-color: var(--lotline-stock, #EEF1EF);
+    color: var(--lotline-ink, #1D2B2F);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .lotline-lab-story__specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+
+  .lotline-lab-story__spec-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding-block: 0.45rem;
+    border-block-end: 1px solid var(--lotline-rule-subtle, #D2D9D7);
+    font-size: 0.875rem;
+  }
+
+  .lotline-lab-story__spec-row:last-child {
+    border-block-end: none;
+    padding-block-end: 0;
+  }
+
+  .lotline-lab-story__spec-row dt {
+    font-weight: 600;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-lab-story__spec-row dd {
+    margin: 0;
+    color: var(--lotline-ink-muted, #4C5D62);
+    text-align: end;
+  }
+
+  .lotline-lab-story__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lotline-lab-story__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--lotline-tap-min, 44px);
+    padding: 0.65rem 1.35rem;
+    background-color: var(--lotline-ink, #1D2B2F);
+    color: var(--lotline-surface, #FFFFFF);
+    text-decoration: none;
+    border-radius: var(--lotline-radius, 2px);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: background-color 150ms ease, transform 100ms ease;
+  }
+
+  .lotline-lab-story__cta:hover {
+    background-color: var(--lotline-cobalt, #2440C4);
+    color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-lab-story__cta:active {
+    transform: translateY(1px);
+  }
+
+  .lotline-lab-story__gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media screen and (min-width: 640px) and (max-width: 959px) {
+    .lotline-lab-story__gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .lotline-lab-story__figure {
+    margin: 0;
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1px solid var(--lotline-rule, #AEB8B5);
+    transition: border-color 200ms ease;
+  }
+
+  .lotline-lab-story__figure:hover {
+    border-color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-lab-story__media-frame {
+    overflow: hidden;
+    background-color: var(--lotline-stock, #EEF1EF);
+    aspect-ratio: 4 / 3;
+  }
+
+  .lotline-lab-story__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lotline-lab-story__figure:hover .lotline-lab-story__img {
+    transform: scale(1.03);
+  }
+
+  .lotline-lab-story__caption {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--lotline-ink-muted, #4C5D62);
+    border-block-start: 1px solid var(--lotline-rule-subtle, #D2D9D7);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.sections.lab_story.name",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:lotline.sections.lab_story.settings.kicker",
+      "default": "Analytical testing protocol"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lotline.sections.lab_story.settings.heading",
+      "default": "Every bottle tested before it leaves the facility"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:lotline.sections.lab_story.settings.intro",
+      "default": "Raw material certificates are not enough. Each finished production lot is independently assayed for active potency, heavy metals, and microbial counts before its lot code goes live."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:lotline.sections.lab_story.settings.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image",
+      "label": "t:lotline.sections.lab_story.settings.secondary_image"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:lotline.sections.lab_story.settings.cta_label",
+      "default": "Inspect a sample lab report"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "t:lotline.sections.lab_story.settings.cta_url"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 16,
+      "max": 88,
+      "step": 8,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 16,
+      "max": 88,
+      "step": 8,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:lotline.sections.lab_story.blocks.step.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "t:lotline.sections.lab_story.blocks.step.number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:lotline.sections.lab_story.blocks.step.title",
+          "default": "Disclosed active form and dose"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "t:lotline.sections.lab_story.blocks.step.description",
+          "default": "Exact chemical form, elemental weight, and every capsule excipient are printed on the panel with zero proprietary blends."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.sections.lab_story.name",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "title": "Disclosed active form and dose",
+            "description": "Exact chemical form, elemental weight, and every capsule excipient are printed on the panel with zero proprietary blends."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "title": "Finished-lot ISO/IEC 17025 assay",
+            "description": "Sealed bottles from each finished production run are sent to an accredited third-party lab for identity, potency, heavy metals, and microbial screening."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "title": "Permanent public lot record",
+            "description": "Every bottle carries a batch code under the barcode that pulls up its signed Certificate of Analysis PDF, including archived past runs."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

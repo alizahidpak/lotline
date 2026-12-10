@@ -37,6 +37,11 @@
   --lotline-measure: 70ch;
 }
 
+/* Smooth in-page anchor navigation (disabled under prefers-reduced-motion) */
+html {
+  scroll-behavior: smooth;
+}
+
 /* Base body & reading measure */
 body {
   font-family: var(--lotline-font);
@@ -144,6 +149,47 @@ a {
   background-color: var(--lotline-surface);
 }
 
+/* Crisp mineral framing & subtle tactile response on product grid cards */
+product-card .product-card__content {
+  background-color: var(--lotline-surface);
+  border: 1px solid var(--lotline-rule-subtle);
+  padding: 0.85rem;
+  transition: border-color 180ms ease;
+}
+
+product-card:hover .product-card__content,
+product-card:focus-within .product-card__content {
+  border-color: var(--lotline-ink);
+}
+
+product-card .card-gallery {
+  overflow: hidden;
+}
+
+product-card .card-gallery img {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+product-card:hover .card-gallery img {
+  transform: scale(1.035);
+}
+
+/* Crisp framing on PDP primary product photo */
+.product-information .product-media-container {
+  border: 1px solid var(--lotline-rule-subtle);
+}
+
+/* Subtle tactile press feedback on primary buttons */
+.button,
+.add-to-cart-button {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+}
+
+.button:active,
+.add-to-cart-button:active {
+  transform: translateY(1px);
+}
+
 /* Enforce readable body measure in prose blocks */
 .rte p,
 .lotline-prose p {
@@ -205,7 +251,7 @@ a {
 }
 
 /* Keep quick-add modals focused on pack picker, purchase options, and buy buttons */
-.quick-add-modal :is(lotline-lot-lookup, .lotline-facts, .lotline-faq, lotline-sticky-buy) {
+.quick-add-modal :is(lotline-lot-lookup, .lotline-facts, .lotline-faq, .lotline-trust-strip, lotline-sticky-buy) {
   display: none;
 }
 
