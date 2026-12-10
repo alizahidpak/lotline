@@ -29,9 +29,19 @@
   <div class="lotline-hero__sheet">
     <div class="lotline-hero__face">
       <div class="lotline-hero__brand-row">
-        <span class="lotline-hero__wordmark">{{ section.settings.brand_mark | default: 'Lotline' | escape }}</span>
+        <span class="lotline-hero__wordmark">
+          <svg class="lotline-hero__mark" width="20" height="20" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <rect x="1.25" y="1.25" width="23.5" height="23.5" stroke="currentColor" stroke-width="2.2"/>
+            <line x1="5.5" y1="7.5" x2="20.5" y2="7.5" stroke="currentColor" stroke-width="2.5"/>
+            <line x1="5.5" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.75"/>
+            <rect x="5.5" y="17" width="6.5" height="3.25" fill="#2440C4"/>
+            <line x1="14.5" y1="18.6" x2="20.5" y2="18.6" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span>{{ section.settings.brand_mark | default: 'Lotline' | escape }}</span>
+        </span>
         {% if active_lot != blank %}
           <span class="lotline-hero__lot-tag">
+            <span class="lotline-live-dot" aria-hidden="true"></span>
             <span>{{ 'lotline.hero.active_lot' | t }}</span>
             <span class="lotline-code">{{ active_lot | escape }}</span>
           </span>
@@ -147,6 +157,9 @@
   }
 
   .lotline-hero__wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 1rem;
     font-weight: 800;
     font-stretch: 125%;
@@ -154,10 +167,14 @@
     letter-spacing: -0.02em;
   }
 
+  .lotline-hero__mark {
+    flex-shrink: 0;
+  }
+
   .lotline-hero__lot-tag {
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.4rem;
+    align-items: center;
+    gap: 0.45rem;
     font-size: 0.875rem;
     color: var(--lotline-ink-muted, #4C5D62);
   }
