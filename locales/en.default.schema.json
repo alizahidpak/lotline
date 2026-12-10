@@ -1313,6 +1313,19 @@
         "settings": {
           "show_back_link": "Show back to store link"
         }
+      },
+      "label_hero": {
+        "name": "Lotline label hero",
+        "settings": {
+          "product": "Featured product",
+          "brand_mark": "Label brand mark",
+          "heading": "Heading",
+          "subtitle": "Subtitle",
+          "primary_cta_label": "Primary button label",
+          "secondary_cta_label": "Secondary link label",
+          "secondary_cta_url": "Secondary link URL",
+          "show_product_image": "Show hero product photo"
+        }
       }
     }
   }

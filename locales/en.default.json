@@ -479,6 +479,10 @@
       "upgrade_save": "Switch to subscribe and save {{ percent }}%",
       "upgrade": "Switch to subscribe",
       "switch_onetime": "Switch to one-time"
+    },
+    "hero": {
+      "active_lot": "Current lot",
+      "aside_label": "Product photo and supplement facts"
     }
   }
 }
