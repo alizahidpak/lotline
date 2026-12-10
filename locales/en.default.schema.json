@@ -1249,6 +1249,16 @@
       "free_shipping_threshold_info": "Cart subtotal in store currency needed to unlock free shipping. Set to 0 to disable the cart shipping meter.",
       "sample_lot_codes_label": "Default sample lot codes",
       "sample_lot_codes_info": "Comma-separated sample lot codes shown as clickable hints in lot lookup blocks."
+    },
+    "blocks": {
+      "pack_picker": {
+        "name": "Lotline pack picker",
+        "settings": {
+          "pack_option_name": "Pack option name",
+          "show_per_unit": "Show price per unit",
+          "show_savings": "Show savings vs single pack"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,501 @@
+{% doc %}
+  Lotline Pack Picker block.
+  Replaces Horizon's default variant-picker on product pages. Renders any non-pack
+  options (such as Flavor) alongside a pack-size selector with per-unit pricing and
+  savings vs single pack, while reusing Horizon's native <variant-picker> custom element.
+{% enddoc %}
+
+{% liquid
+  assign product_resource = closest.product
+  if request.visual_preview_mode and product_resource == blank
+    assign product_resource = collections.all.products.first
+  endif
+
+  assign pack_option_key = block.settings.pack_option_name | default: 'Pack' | strip | downcase
+  assign unit_label = product_resource.metafields.lotline.unit_label.value | default: '' | strip
+  assign fieldset_index = 0
+%}
+
+{% if product_resource != blank and product_resource.has_only_default_variant == false %}
+  <variant-picker
+    class="lotline-pack-picker"
+    style="padding-block-start: {{ block.settings.padding_top }}px; padding-block-end: {{ block.settings.padding_bottom }}px;"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ product_resource.id }}"
+    data-product-handle="{{ product_resource.handle }}"
+    data-product-title="{{ product_resource.title | escape }}"
+    data-block-id="{{ block.id }}"
+    data-product-url="{{ product_resource.url }}"
+    ref="mainVariantPicker"
+    {% if product.id == product_resource.id %}
+      data-template-product-match="true"
+    {% endif %}
+    {{ block.shopify_attributes }}
+    {% if request.visual_preview_mode %}
+      data-shopify-visual-preview
+    {% endif %}
+  >
+    <form class="lotline-pack-picker__form">
+      {%- for product_option in product_resource.options_with_values -%}
+        {%- liquid
+          assign option_name_down = product_option.name | strip | downcase
+          assign is_pack_option = false
+          if option_name_down == pack_option_key
+            assign is_pack_option = true
+          endif
+        -%}
+
+        {%- if is_pack_option -%}
+          {%- liquid
+            assign base_unit_price = 0
+            for val in product_option.values
+              assign v = val.variant
+              if v != blank
+                assign count = v.metafields.lotline.pack_size.value | default: 0 | plus: 0
+                if count <= 0
+                  assign count = val.name | split: ' ' | first | plus: 0
+                endif
+                if count <= 0
+                  assign count = 1
+                endif
+                assign u_price = v.price | divided_by: count
+                if count == 1
+                  assign base_unit_price = u_price
+                  break
+                elsif base_unit_price == 0
+                  assign base_unit_price = u_price
+                endif
+              endif
+            endfor
+          -%}
+
+          <fieldset
+            class="lotline-pack-picker__fieldset lotline-pack-picker__fieldset--pack"
+            data-fieldset-index="{{ fieldset_index }}"
+            ref="fieldsets[]"
+          >
+            <legend class="lotline-pack-picker__legend">
+              <span>{{ product_option.name | escape }}</span>
+              <span class="lotline-pack-picker__selected-label lotline-data">
+                {{- product_option.selected_value | escape -}}
+              </span>
+            </legend>
+
+            <div class="lotline-pack-picker__cards">
+              {%- for product_option_value in product_option.values -%}
+                {%- liquid
+                  assign option_variant = product_option_value.variant
+                  assign pack_count = option_variant.metafields.lotline.pack_size.value | default: 0 | plus: 0
+                  if pack_count <= 0
+                    assign pack_count = product_option_value.name | split: ' ' | first | plus: 0
+                  endif
+                  if pack_count <= 0
+                    assign pack_count = 1
+                  endif
+
+                  assign resolved_unit = unit_label
+                  if resolved_unit == blank
+                    assign fallback_word = product_option_value.name | split: ' ' | last | downcase
+                    if fallback_word != blank and fallback_word != product_option_value.name
+                      assign resolved_unit = fallback_word
+                    else
+                      assign resolved_unit = 'lotline.pack_picker.default_unit' | t
+                    endif
+                  endif
+
+                  assign unit_price = 0
+                  assign save_percent = 0
+                  if option_variant != blank
+                    assign unit_price = option_variant.price | divided_by: pack_count
+                    if pack_count > 1 and base_unit_price > 0 and unit_price < base_unit_price
+                      assign price_diff = base_unit_price | minus: unit_price
+                      assign save_percent = price_diff | times: 100.0 | divided_by: base_unit_price | round
+                    endif
+                  endif
+                -%}
+
+                <label
+                  class="lotline-pack-card{% if product_option_value.selected %} is-selected{% endif %}{% if product_option_value.available == false %} is-unavailable{% endif %}"
+                >
+                  <input
+                    class="lotline-pack-card__input visually-hidden"
+                    type="radio"
+                    name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
+                    value="{{ product_option_value | escape }}"
+                    aria-label="{{ product_option_value.name | escape }}{% if option_variant != blank %} — {{ option_variant.price | money | strip_html }}{% endif %}{% if save_percent > 0 %} ({{ 'lotline.pack_picker.save_percent' | t: percent: save_percent }}){% endif %}{% if product_option_value.available == false %} — {{ 'products.product.sold_out' | t }}{% endif %}"
+                    {% if product_option_value.available == false %}
+                      aria-disabled="true"
+                    {% endif %}
+                    data-previous-checked="false"
+                    data-fieldset-index="{{ fieldset_index }}"
+                    data-input-index="{{ forloop.index0 }}"
+                    data-input-id="{{ product_option.position }}-{{ forloop.index0 }}"
+                    data-option-name="{{ product_option.name | escape }}"
+                    data-option-value-id="{{ product_option_value.id }}"
+                    data-option-available="{{ product_option_value.available }}"
+                    data-connected-product-url="{{ product_option_value.product_url }}"
+                    {% if option_variant.id %}
+                      data-variant-id="{{ option_variant.id }}"
+                    {% endif %}
+                    {% if product_option_value.selected %}
+                      data-current-checked="true"
+                      checked
+                    {% else %}
+                      data-current-checked="false"
+                    {% endif %}
+                  >
+
+                  <span class="lotline-pack-card__radio" aria-hidden="true"></span>
+
+                  <span class="lotline-pack-card__main">
+                    <span class="lotline-pack-card__title-row">
+                      <span class="lotline-pack-card__name">{{ product_option_value | escape }}</span>
+                      {%- if block.settings.show_savings and save_percent > 0 -%}
+                        <span class="lotline-pack-card__saving lotline-data-strong">
+                          {{- 'lotline.pack_picker.save_percent' | t: percent: save_percent -}}
+                        </span>
+                      {%- endif -%}
+                    </span>
+
+                    {%- if block.settings.show_per_unit and option_variant != blank -%}
+                      {%- assign unit_price_formatted = unit_price | money -%}
+                      <span class="lotline-pack-card__unit lotline-data">
+                        {{- 'lotline.pack_picker.per_unit' | t: price: unit_price_formatted, unit: resolved_unit -}}
+                      </span>
+                    {%- endif -%}
+                  </span>
+
+                  {%- if option_variant != blank -%}
+                    <span class="lotline-pack-card__prices">
+                      <span class="lotline-pack-card__total lotline-data-strong">
+                        {{- option_variant.price | money -}}
+                      </span>
+                      {%- if pack_count > 1 and base_unit_price > 0 and unit_price < base_unit_price -%}
+                        {%- assign compare_pack_total = base_unit_price | times: pack_count -%}
+                        <s class="lotline-pack-card__compare lotline-data">
+                          {{- compare_pack_total | money -}}
+                        </s>
+                      {%- endif -%}
+                    </span>
+                  {%- endif -%}
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- else -%}
+          <fieldset
+            class="lotline-pack-picker__fieldset lotline-pack-picker__fieldset--option"
+            data-fieldset-index="{{ fieldset_index }}"
+            ref="fieldsets[]"
+          >
+            <legend class="lotline-pack-picker__legend">
+              <span>{{ product_option.name | escape }}</span>
+              <span class="lotline-pack-picker__selected-label lotline-data">
+                {{- product_option.selected_value | escape -}}
+              </span>
+            </legend>
+
+            <div class="lotline-option-pills">
+              {%- for product_option_value in product_option.values -%}
+                <label
+                  class="lotline-option-pill{% if product_option_value.selected %} is-selected{% endif %}{% if product_option_value.available == false %} is-unavailable{% endif %}"
+                >
+                  <input
+                    class="visually-hidden"
+                    type="radio"
+                    name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
+                    value="{{ product_option_value | escape }}"
+                    aria-label="{{ product_option_value.name | escape }}{% if product_option_value.available == false %} — {{ 'products.product.sold_out' | t }}{% endif %}"
+                    {% if product_option_value.available == false %}
+                      aria-disabled="true"
+                    {% endif %}
+                    data-previous-checked="false"
+                    data-fieldset-index="{{ fieldset_index }}"
+                    data-input-index="{{ forloop.index0 }}"
+                    data-input-id="{{ product_option.position }}-{{ forloop.index0 }}"
+                    data-option-name="{{ product_option.name | escape }}"
+                    data-option-value-id="{{ product_option_value.id }}"
+                    data-option-available="{{ product_option_value.available }}"
+                    data-connected-product-url="{{ product_option_value.product_url }}"
+                    {% if product_option_value.variant.id %}
+                      data-variant-id="{{ product_option_value.variant.id }}"
+                    {% endif %}
+                    {% if product_option_value.selected %}
+                      data-current-checked="true"
+                      checked
+                    {% else %}
+                      data-current-checked="false"
+                    {% endif %}
+                  >
+                  <span>{{ product_option_value | escape }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        {%- assign fieldset_index = fieldset_index | plus: 1 -%}
+      {%- endfor -%}
+
+      <script type="application/json">
+        {{ product_resource.selected_or_first_available_variant | json }}
+      </script>
+    </form>
+  </variant-picker>
+{% endif %}
+
+{% stylesheet %}
+  .lotline-pack-picker {
+    display: block;
+    width: 100%;
+  }
+
+  .lotline-pack-picker__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .lotline-pack-picker__fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+
+  .lotline-pack-picker__legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+    padding: 0;
+    margin-block-end: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-pack-picker__selected-label {
+    font-size: 0.875rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  /* Non-pack options (e.g. Flavor) */
+  .lotline-option-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .lotline-option-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--lotline-tap-min, 44px);
+    padding: 0.5rem 1rem;
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1.5px solid var(--lotline-rule, #AEB8B5);
+    border-radius: var(--lotline-radius, 2px);
+    color: var(--lotline-ink, #1D2B2F);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+
+  .lotline-option-pill:hover {
+    border-color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-option-pill:has(input:checked) {
+    background-color: var(--lotline-ink, #1D2B2F);
+    border-color: var(--lotline-ink, #1D2B2F);
+    color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-option-pill:has(input:focus-visible) {
+    outline: 2px solid var(--lotline-cobalt, #2440C4);
+    outline-offset: 2px;
+  }
+
+  .lotline-option-pill.is-unavailable {
+    opacity: 0.5;
+    text-decoration: line-through;
+  }
+
+  /* Pack cards */
+  .lotline-pack-picker__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .lotline-pack-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 60px;
+    padding: 0.75rem 0.875rem;
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1.5px solid var(--lotline-rule, #AEB8B5);
+    border-radius: var(--lotline-radius, 2px);
+    color: var(--lotline-ink, #1D2B2F);
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+
+  .lotline-pack-card:hover {
+    border-color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-pack-card:has(input:checked) {
+    border-color: var(--lotline-cobalt, #2440C4);
+    background-color: var(--lotline-cobalt-tint, #E9EDFA);
+    box-shadow: inset 3px 0 0 0 var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-pack-card:has(input:focus-visible) {
+    outline: 2px solid var(--lotline-cobalt, #2440C4);
+    outline-offset: 2px;
+  }
+
+  .lotline-pack-card.is-unavailable {
+    opacity: 0.55;
+  }
+
+  .lotline-pack-card__radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--lotline-rule, #AEB8B5);
+    background-color: var(--lotline-surface, #FFFFFF);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .lotline-pack-card:has(input:checked) .lotline-pack-card__radio {
+    border-color: var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-pack-card:has(input:checked) .lotline-pack-card__radio::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-pack-card__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .lotline-pack-card__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lotline-pack-card__name {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .lotline-pack-card__saving {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    color: var(--lotline-cobalt, #2440C4);
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1px solid var(--lotline-cobalt, #2440C4);
+    border-radius: var(--lotline-radius, 2px);
+  }
+
+  .lotline-pack-card__unit {
+    font-size: 0.875rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+    line-height: 1.25;
+  }
+
+  .lotline-pack-card__prices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .lotline-pack-card__total {
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-pack-card__compare {
+    font-size: 0.8125rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.blocks.pack_picker.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "pack_option_name",
+      "label": "t:lotline.blocks.pack_picker.settings.pack_option_name",
+      "default": "Pack"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_per_unit",
+      "label": "t:lotline.blocks.pack_picker.settings.show_per_unit",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_savings",
+      "label": "t:lotline.blocks.pack_picker.settings.show_savings",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.blocks.pack_picker.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

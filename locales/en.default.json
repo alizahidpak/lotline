@@ -406,6 +406,11 @@
     "shipping_meter": {
       "remaining_html": "Add <strong>{{ amount }}</strong> for free shipping",
       "unlocked": "Free shipping unlocked"
+    },
+    "pack_picker": {
+      "default_unit": "unit",
+      "per_unit": "{{ price }} / {{ unit }}",
+      "save_percent": "Save {{ percent }}%"
     }
   }
 }
