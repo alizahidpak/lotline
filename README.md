@@ -6,6 +6,8 @@ The theme demonstrates production-grade Shopify storefront engineering for suppl
 
 > **Live demo store:** https://lotline-demo.myshopify.com  
 > **Storefront password:** `thowux`  
+> **Public lab reports archive:** https://lotline-demo.myshopify.com/pages/lab-reports  
+> **Testing standard page:** https://lotline-demo.myshopify.com/pages/our-standard  
 > **Ad landing page demo:** https://lotline-demo.myshopify.com/pages/magnesium-landing  
 > **Direct COA report example:** https://lotline-demo.myshopify.com/pages/batch/ll-24-0613  
 > **90-second walkthrough video:** *(add Loom / screen recording URL here)*
@@ -32,11 +34,17 @@ Enter any lot code into the lookup field on the **home hero** or any **product p
 
 ## Storefront screenshots
 
-### Home — Unrolled label hero, testing protocol & inline lot lookup (`1440px` & `360px`)
+### Home — Unrolled label hero, laboratory archive banner & footer (`1440px`)
 
-| Desktop (`1440px`) | Editorial testing protocol & studio imagery | Mobile (`360px`) |
+| Desktop hero (`1440px`) | Widescreen lab archive banner (`1440px`) | 4-column high-trust footer (`1440px`) |
 |---|---|---|
-| ![Home desktop hero](docs/screenshots/home-1440.png) | ![Editorial lab testing protocol](docs/screenshots/home-lab-story-1440.png) | ![Home mobile hero](docs/screenshots/home-360.png) |
+| ![Home desktop hero](docs/screenshots/home-1440.png) | ![Widescreen clinical lab banner](docs/screenshots/home-lab-banner-1440.png) | ![Lotline editorial footer](docs/screenshots/footer-1440.png) |
+
+### Public lab reports archive & Editorial testing protocol (`1440px`)
+
+| Live filterable lab reports archive (`/pages/lab-reports`) | Editorial testing protocol & studio imagery | Mobile hero (`360px`) |
+|---|---|---|
+| ![Public lab reports archive](docs/screenshots/lab-reports-1440.png) | ![Editorial lab testing protocol](docs/screenshots/home-lab-story-1440.png) | ![Home mobile hero](docs/screenshots/home-360.png) |
 
 ### Product page & Collection — Pack picker, subscribe-and-save, live lot cards & mobile sticky buy
 
@@ -69,6 +77,10 @@ Every custom file uses the `lotline-` prefix, exposes merchant settings in the T
 | `sections/lotline-label-hero.liquid` | Section | Unrolled flagship product label hero with static `lotline-lot-lookup` and `lotline-facts-panel` block slots. |
 | `sections/lotline-trust-bar.liquid` | Section | High-contrast dark petrol four-metric quality strip (`100%` assayed, `< 0.02 ppm` lead, `0` proprietary blends, `30-day` open-bottle guarantee). |
 | `sections/lotline-lab-story.liquid` | Section | Editorial analytical testing protocol section pairing bespoke clinical studio photography with a numbered 3-step verification flow and release specifications matrix. |
+| `sections/lotline-lab-banner.liquid` | Section | Full-bleed widescreen laboratory workbench editorial banner with directional dark-petrol scrim, dual CTAs, and five vector accreditation seals (`ISO/IEC 17025`, `ICP-MS`, `HPLC/ICP-OES`, `USP <2021>`, `cGMP`). |
+| `sections/lotline-batch-directory.liquid` | Section | Live filterable archive of every published `batch` metaobject (`paginate by 250`) powering `/pages/lab-reports` with formula tabs, instant search, COA links, and direct PDF downloads. |
+| `sections/lotline-editorial-grid.liquid` | Section | Reusable numbered architectural card grid powering `/pages/our-standard` and `/pages/shipping-returns`. |
+| `sections/lotline-footer.liquid` | Section | Custom 4-column editorial footer with geometric Lotline SVG logo, `ISO/IEC 17025 Verified` seal, newsletter dispatch form, auto-populated formula links, lab/policy links, monochrome payment pills, and demo disclaimer. |
 | `sections/lotline-batch-report.liquid` | Section | Standalone Certificate of Analysis page for `templates/metaobject/batch.json` (`/pages/batch/{handle}`) and Section Rendering API target for inline lookups. |
 | `snippets/lotline-shipping-meter.liquid` | Snippet | Free-shipping progress bar pinned in the cart drawer, controlled by the theme setting `lotline_free_shipping_threshold`. |
 | `snippets/lotline-cart-subscribe.liquid` | Snippet | Per-line switch between one-time purchase and subscription (plus cadence select) via `/cart/change.js`, syncing cart totals and the shipping meter automatically. |
