@@ -48,6 +48,26 @@
       "handle": "subscription-cadence-and-changes",
       "question": "How do subscribe-and-save deliveries work?",
       "answer": "You can choose delivery every 30 or 60 days at 15% off the one-time pack price. Subscriptions can be paused, skipped, or canceled at any time from your account before the next renewal date."
+    },
+    {
+      "handle": "omega3-oxidation-and-form",
+      "question": "What form of fish oil is used and how is oxidation tested?",
+      "answer": "Each 2-softgel serving supplies 720 mg EPA and 480 mg DHA in re-esterified triglyceride (rTG) form distilled from wild-caught Peruvian anchovy. Every lot is assayed for peroxide value, p-anisidine value, and total oxidation (TOTOX) alongside mercury, PCB, and dioxin screens."
+    },
+    {
+      "handle": "zinc-copper-ratio",
+      "question": "Why are zinc and copper paired in the same capsule?",
+      "answer": "Each 1-capsule serving provides 15 mg elemental zinc (zinc bisglycinate chelate) alongside 1 mg elemental copper (copper bisglycinate chelate) in a 15:1 ratio. Both minerals are verified by ICP-OES for elemental potency on every finished lot."
+    },
+    {
+      "handle": "theanine-isomer-purity",
+      "question": "How is L-Theanine produced and tested for isomer purity?",
+      "answer": "Lotline L-Theanine is fermentation-derived and standardized to at least 99.0% L-isomer by chiral HPLC, with less than 0.5% D-theanine and zero caffeine or green-tea extract fillers."
+    },
+    {
+      "handle": "collagen-source-and-molecular-weight",
+      "question": "What is the source and molecular weight of the collagen peptides?",
+      "answer": "Each 15 g scoop contains unflavored Type I and Type III hydrolyzed bovine hide collagen peptides with an average molecular weight of 2,000–3,000 Da for cold-liquid dissolution. Every lot is screened for heavy metals and microbial counts."
     }
   ],
   "products": [
@@ -206,6 +226,167 @@
         { "option1": "Citrus", "option2": "3 boxes", "price": "99.00", "sku": "LL-ELC-CIT-3", "pack_size": 3, "current_batch": "ll-24-0908" },
         { "option1": "Unflavored", "option2": "1 box", "price": "38.00", "sku": "LL-ELC-UNF-1", "pack_size": 1, "current_batch": "ll-24-0912" },
         { "option1": "Unflavored", "option2": "3 boxes", "price": "99.00", "sku": "LL-ELC-UNF-3", "pack_size": 3, "current_batch": "ll-24-0912" }
+      ]
+    },
+    {
+      "handle": "omega-3-epa-dha-softgels",
+      "title": "Omega-3 EPA + DHA softgels",
+      "product_type": "Softgels",
+      "vendor": "Lotline",
+      "description_html": "<p>1,200 mg combined EPA (720 mg) and DHA (480 mg) per 2-softgel serving in re-esterified triglyceride (rTG) form from wild-caught anchovy. Molecularly distilled and verified on every finished lot for potency, TOTOX oxidation, mercury, and heavy metals.</p>",
+      "image": "docs/seed/images/omega-3-epa-dha-softgels.jpg",
+      "image_alt": "Lotline Omega-3 EPA + DHA softgels amber glass bottle with mineral label and lot code LL-24-1005",
+      "metafields": {
+        "serving_size": "2 softgels",
+        "servings_per_container": 30,
+        "unit_label": "bottle",
+        "facts": [
+          {
+            "name": "Fish oil concentrate (rTG, wild anchovy)",
+            "amount": "1400",
+            "unit": "mg",
+            "daily_value": null
+          },
+          {
+            "name": "EPA (eicosapentaenoic acid)",
+            "amount": "720",
+            "unit": "mg",
+            "daily_value": null
+          },
+          {
+            "name": "DHA (docosahexaenoic acid)",
+            "amount": "480",
+            "unit": "mg",
+            "daily_value": null
+          }
+        ],
+        "other_ingredients": "Fish gelatin softgel shell, vegetable glycerin, purified water, mixed tocopherols (antioxidant).",
+        "how_to_use": "Take 2 softgels daily with a meal. Store tightly closed in a cool, dry place away from direct light.",
+        "faq_handles": [
+          "omega3-oxidation-and-form",
+          "how-to-read-lot-code",
+          "subscription-cadence-and-changes"
+        ]
+      },
+      "options": ["Pack"],
+      "variants": [
+        { "option1": "1 bottle", "price": "42.00", "sku": "LL-OMG-1", "pack_size": 1, "current_batch": "ll-24-1005" },
+        { "option1": "3 bottles", "price": "111.00", "sku": "LL-OMG-3", "pack_size": 3, "current_batch": "ll-24-1005" },
+        { "option1": "6 bottles", "price": "198.00", "sku": "LL-OMG-6", "pack_size": 6, "current_batch": "ll-24-1005" }
+      ]
+    },
+    {
+      "handle": "zinc-bisglycinate-copper-capsules",
+      "title": "Zinc + copper capsules",
+      "product_type": "Capsules",
+      "vendor": "Lotline",
+      "description_html": "<p>15 mg elemental zinc (zinc bisglycinate chelate) paired with 1 mg elemental copper (copper bisglycinate chelate) per single plant capsule. 90 servings per amber glass bottle with no zinc oxide, synthetic dyes, or magnesium stearate. Assayed by ICP-OES on every lot.</p>",
+      "image": "docs/seed/images/zinc-bisglycinate-copper-capsules.jpg",
+      "image_alt": "Lotline Zinc + copper capsules amber glass bottle with mineral label and lot code LL-24-1019",
+      "metafields": {
+        "serving_size": "1 capsule",
+        "servings_per_container": 90,
+        "unit_label": "bottle",
+        "facts": [
+          {
+            "name": "Zinc (as zinc bisglycinate chelate)",
+            "amount": "15",
+            "unit": "mg",
+            "daily_value": "136%"
+          },
+          {
+            "name": "Copper (as copper bisglycinate chelate)",
+            "amount": "1",
+            "unit": "mg",
+            "daily_value": "111%"
+          }
+        ],
+        "other_ingredients": "Hypromellose (plant capsule), microcrystalline cellulose, organic rice hull concentrate.",
+        "how_to_use": "Take 1 capsule daily with food and water. Keep cap tightly sealed in a cool, dry place.",
+        "faq_handles": [
+          "zinc-copper-ratio",
+          "how-to-read-lot-code",
+          "subscription-cadence-and-changes"
+        ]
+      },
+      "options": ["Pack"],
+      "variants": [
+        { "option1": "1 bottle", "price": "22.00", "sku": "LL-ZNC-1", "pack_size": 1, "current_batch": "ll-24-1019" },
+        { "option1": "3 bottles", "price": "58.00", "sku": "LL-ZNC-3", "pack_size": 3, "current_batch": "ll-24-1019" }
+      ]
+    },
+    {
+      "handle": "l-theanine-capsules",
+      "title": "L-Theanine capsules",
+      "product_type": "Capsules",
+      "vendor": "Lotline",
+      "description_html": "<p>200 mg fermentation-derived L-Theanine per plant capsule, standardized to at least 99% L-isomer purity with zero caffeine or botanical blends. 60 servings per UV-filtering amber glass bottle, chiral-HPLC verified on every production run.</p>",
+      "image": "docs/seed/images/l-theanine-capsules.jpg",
+      "image_alt": "Lotline L-Theanine capsules amber glass bottle with mineral label and lot code LL-24-1102",
+      "metafields": {
+        "serving_size": "1 capsule",
+        "servings_per_container": 60,
+        "unit_label": "bottle",
+        "facts": [
+          {
+            "name": "L-Theanine (fermentation-derived, >= 99% L-isomer)",
+            "amount": "200",
+            "unit": "mg",
+            "daily_value": null
+          }
+        ],
+        "other_ingredients": "Hypromellose (plant capsule), organic rice hull concentrate.",
+        "how_to_use": "Take 1 capsule daily with water. Store tightly closed at room temperature away from direct light.",
+        "faq_handles": [
+          "theanine-isomer-purity",
+          "how-to-read-lot-code",
+          "subscription-cadence-and-changes"
+        ]
+      },
+      "options": ["Pack"],
+      "variants": [
+        { "option1": "1 bottle", "price": "29.00", "sku": "LL-THN-1", "pack_size": 1, "current_batch": "ll-24-1102" },
+        { "option1": "3 bottles", "price": "76.00", "sku": "LL-THN-3", "pack_size": 3, "current_batch": "ll-24-1102" }
+      ]
+    },
+    {
+      "handle": "collagen-peptides-powder",
+      "title": "Collagen peptides powder",
+      "product_type": "Powder",
+      "vendor": "Lotline",
+      "description_html": "<p>15 g unflavored hydrolyzed Type I and III bovine collagen peptides per scoop (14 g protein), 30 servings per resealable 450 g moisture-barrier pouch. Low molecular weight (2–3 kDa) with zero sweeteners, gums, or flavorings. Heavy-metal and microbial tested per lot.</p>",
+      "image": "docs/seed/images/collagen-peptides-powder.jpg",
+      "image_alt": "Lotline Collagen peptides powder resealable mineral pouch with lot code LL-24-1114",
+      "metafields": {
+        "serving_size": "1 scoop (15 g)",
+        "servings_per_container": 30,
+        "unit_label": "pouch",
+        "facts": [
+          {
+            "name": "Hydrolyzed bovine collagen peptides (Type I & III)",
+            "amount": "15",
+            "unit": "g",
+            "daily_value": null
+          },
+          {
+            "name": "Protein",
+            "amount": "14",
+            "unit": "g",
+            "daily_value": "28%"
+          }
+        ],
+        "other_ingredients": "None.",
+        "how_to_use": "Stir 1 level scoop (15 g) into 250 mL of hot or cold liquid until dissolved. Reseal pouch tightly after each use.",
+        "faq_handles": [
+          "collagen-source-and-molecular-weight",
+          "how-to-read-lot-code",
+          "subscription-cadence-and-changes"
+        ]
+      },
+      "options": ["Pack"],
+      "variants": [
+        { "option1": "1 pouch", "price": "39.00", "sku": "LL-CLG-1", "pack_size": 1, "current_batch": "ll-24-1114" },
+        { "option1": "3 pouches", "price": "102.00", "sku": "LL-CLG-3", "pack_size": 3, "current_batch": "ll-24-1114" }
       ]
     }
   ],
@@ -379,6 +560,158 @@
         { "analyte": "Magnesium (ICP-OES)", "specification": "56–66 mg / stick", "result": "59.7 mg / stick", "passed": true },
         { "analyte": "Lead (Pb)", "specification": "< 0.50 ppm", "result": "0.021 ppm", "passed": true },
         { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "25 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-1005",
+      "lot_code": "LL-24-1005",
+      "product_handle": "omega-3-epa-dha-softgels",
+      "product_title": "Omega-3 EPA + DHA softgels",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-09-18",
+      "tested_on": "2024-10-05",
+      "lab_name": "Northshore Analytical Labs",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #NA-4821",
+      "report_pdf": "docs/seed/coa/LL-24-1005-COA.pdf",
+      "results": [
+        { "analyte": "EPA + DHA combined assay (GC-FID)", "specification": ">= 1,200 mg / serving", "result": "1,246 mg / serving", "passed": true },
+        { "analyte": "Total oxidation value (TOTOX)", "specification": "< 15.0", "result": "6.8", "passed": true },
+        { "analyte": "Mercury (Hg, ICP-MS)", "specification": "< 0.10 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Lead (Pb, ICP-MS)", "specification": "< 0.50 ppm", "result": "< 0.008 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0418",
+      "lot_code": "LL-24-0418",
+      "product_handle": "omega-3-epa-dha-softgels",
+      "product_title": "Omega-3 EPA + DHA softgels",
+      "status_note": "Archive production lot",
+      "manufactured_on": "2024-04-02",
+      "tested_on": "2024-04-18",
+      "lab_name": "Northshore Analytical Labs",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #NA-4821",
+      "report_pdf": "docs/seed/coa/LL-24-0418-COA.pdf",
+      "results": [
+        { "analyte": "EPA + DHA combined assay (GC-FID)", "specification": ">= 1,200 mg / serving", "result": "1,228 mg / serving", "passed": true },
+        { "analyte": "Total oxidation value (TOTOX)", "specification": "< 15.0", "result": "7.4", "passed": true },
+        { "analyte": "Mercury (Hg, ICP-MS)", "specification": "< 0.10 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Lead (Pb, ICP-MS)", "specification": "< 0.50 ppm", "result": "< 0.008 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-1019",
+      "lot_code": "LL-24-1019",
+      "product_handle": "zinc-bisglycinate-copper-capsules",
+      "product_title": "Zinc + copper capsules",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-10-03",
+      "tested_on": "2024-10-19",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-1019-COA.pdf",
+      "results": [
+        { "analyte": "Elemental zinc (ICP-OES)", "specification": "14.5–16.5 mg / capsule", "result": "15.4 mg / capsule", "passed": true },
+        { "analyte": "Elemental copper (ICP-OES)", "specification": "0.95–1.12 mg / capsule", "result": "1.03 mg / capsule", "passed": true },
+        { "analyte": "Lead (Pb, ICP-MS)", "specification": "< 0.50 ppm", "result": "0.012 ppm", "passed": true },
+        { "analyte": "Cadmium (Cd, ICP-MS)", "specification": "< 0.30 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0327",
+      "lot_code": "LL-24-0327",
+      "product_handle": "zinc-bisglycinate-copper-capsules",
+      "product_title": "Zinc + copper capsules",
+      "status_note": "Archive production lot",
+      "manufactured_on": "2024-03-11",
+      "tested_on": "2024-03-27",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-0327-COA.pdf",
+      "results": [
+        { "analyte": "Elemental zinc (ICP-OES)", "specification": "14.5–16.5 mg / capsule", "result": "15.1 mg / capsule", "passed": true },
+        { "analyte": "Elemental copper (ICP-OES)", "specification": "0.95–1.12 mg / capsule", "result": "1.01 mg / capsule", "passed": true },
+        { "analyte": "Lead (Pb, ICP-MS)", "specification": "< 0.50 ppm", "result": "0.015 ppm", "passed": true },
+        { "analyte": "Cadmium (Cd, ICP-MS)", "specification": "< 0.30 ppm", "result": "< 0.005 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-1102",
+      "lot_code": "LL-24-1102",
+      "product_handle": "l-theanine-capsules",
+      "product_title": "L-Theanine capsules",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-10-16",
+      "tested_on": "2024-11-02",
+      "lab_name": "Northshore Analytical Labs",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #NA-4821",
+      "report_pdf": "docs/seed/coa/LL-24-1102-COA.pdf",
+      "results": [
+        { "analyte": "L-Theanine assay (chiral HPLC)", "specification": "195–215 mg / capsule", "result": "203 mg / capsule", "passed": true },
+        { "analyte": "L-isomer optical purity", "specification": ">= 99.0%", "result": "99.6%", "passed": true },
+        { "analyte": "Lead (Pb, ICP-MS)", "specification": "< 0.50 ppm", "result": "< 0.008 ppm", "passed": true },
+        { "analyte": "Arsenic (As, ICP-MS)", "specification": "< 1.00 ppm", "result": "0.014 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0522",
+      "lot_code": "LL-24-0522",
+      "product_handle": "l-theanine-capsules",
+      "product_title": "L-Theanine capsules",
+      "status_note": "Archive production lot",
+      "manufactured_on": "2024-05-06",
+      "tested_on": "2024-05-22",
+      "lab_name": "Northshore Analytical Labs",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #NA-4821",
+      "report_pdf": "docs/seed/coa/LL-24-0522-COA.pdf",
+      "results": [
+        { "analyte": "L-Theanine assay (chiral HPLC)", "specification": "195–215 mg / capsule", "result": "201 mg / capsule", "passed": true },
+        { "analyte": "L-isomer optical purity", "specification": ">= 99.0%", "result": "99.5%", "passed": true },
+        { "analyte": "Lead (Pb, ICP-MS)", "specification": "< 0.50 ppm", "result": "0.009 ppm", "passed": true },
+        { "analyte": "Arsenic (As, ICP-MS)", "specification": "< 1.00 ppm", "result": "0.018 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "< 10 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-1114",
+      "lot_code": "LL-24-1114",
+      "product_handle": "collagen-peptides-powder",
+      "product_title": "Collagen peptides powder",
+      "status_note": "Current production lot",
+      "manufactured_on": "2024-10-29",
+      "tested_on": "2024-11-14",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-1114-COA.pdf",
+      "results": [
+        { "analyte": "Protein content (Kjeldahl, N x 5.55)", "specification": ">= 90.0%", "result": "93.4%", "passed": true },
+        { "analyte": "Hydroxyproline identity (HPLC)", "specification": "10.0–13.5%", "result": "11.8%", "passed": true },
+        { "analyte": "Lead (Pb, ICP-MS)", "specification": "< 0.50 ppm", "result": "0.016 ppm", "passed": true },
+        { "analyte": "Arsenic (As, ICP-MS)", "specification": "< 1.00 ppm", "result": "0.022 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "30 CFU/g", "passed": true }
+      ]
+    },
+    {
+      "handle": "ll-24-0628",
+      "lot_code": "LL-24-0628",
+      "product_handle": "collagen-peptides-powder",
+      "product_title": "Collagen peptides powder",
+      "status_note": "Archive production lot",
+      "manufactured_on": "2024-06-11",
+      "tested_on": "2024-06-28",
+      "lab_name": "Cascade Testing Group",
+      "lab_accreditation": "ISO/IEC 17025:2017 — Cert. #CT-9014",
+      "report_pdf": "docs/seed/coa/LL-24-0628-COA.pdf",
+      "results": [
+        { "analyte": "Protein content (Kjeldahl, N x 5.55)", "specification": ">= 90.0%", "result": "92.9%", "passed": true },
+        { "analyte": "Hydroxyproline identity (HPLC)", "specification": "10.0–13.5%", "result": "11.6%", "passed": true },
+        { "analyte": "Lead (Pb, ICP-MS)", "specification": "< 0.50 ppm", "result": "0.019 ppm", "passed": true },
+        { "analyte": "Arsenic (As, ICP-MS)", "specification": "< 1.00 ppm", "result": "0.025 ppm", "passed": true },
+        { "analyte": "Total aerobic microbial count", "specification": "< 1,000 CFU/g", "result": "40 CFU/g", "passed": true }
       ]
     }
   ]

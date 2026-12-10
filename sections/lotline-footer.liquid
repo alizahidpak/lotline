@@ -74,7 +74,7 @@
           <h2 class="lotline-footer__col-heading">{{ 'lotline.footer.col_shop' | t }}</h2>
           <ul class="lotline-footer__links" role="list">
             <li><a href="{{ routes.all_products_collection_url }}">{{ 'lotline.footer.all_formulas' | t }}</a></li>
-            {% for product in collections.all.products limit: 6 %}
+            {% for product in collections.all.products limit: 8 %}
               <li><a href="{{ product.url }}">{{ product.title | escape }}</a></li>
             {% endfor %}
           </ul>
