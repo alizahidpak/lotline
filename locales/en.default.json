@@ -433,6 +433,10 @@
       "other_ingredients": "Other ingredients",
       "how_to_use": "How to use",
       "editor_placeholder": "Add lotline.facts JSON metafield rows to display the Supplement Facts panel."
+    },
+    "sticky_buy": {
+      "region_label": "Quick purchase bar",
+      "editor_hint": "Lotline sticky buy bar: appears at the bottom of the screen once the main add-to-cart button scrolls out of view."
     }
   }
 }

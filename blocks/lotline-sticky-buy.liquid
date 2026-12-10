@@ -1,0 +1,234 @@
+{% doc %}
+  Lotline Sticky Buy Bar block.
+  Merchant-configurable mobile sticky add-to-cart bar that reflects the active pack
+  and subscribe-and-save price/cadence once the main buy button scrolls out of view.
+  Replaces Horizon's built-in enable_sticky_add_to_cart bar (keep that setting off).
+{% enddoc %}
+
+{% liquid
+  assign product_resource = closest.product
+  if request.visual_preview_mode and product_resource == blank
+    assign product_resource = collections.all.products.first
+  endif
+
+  assign selected_variant = product_resource.selected_or_first_available_variant
+  assign add_label = block.settings.button_label
+  if add_label == blank
+    assign add_label = 'products.product.add_to_cart' | t
+  endif
+  assign sold_out_label = 'products.product.sold_out' | t
+%}
+
+{% if product_resource != blank and selected_variant != blank %}
+  <script src="{{ 'lotline-sticky-buy.js' | asset_url }}" defer></script>
+
+  <lotline-sticky-buy
+    class="lotline-sticky-buy{% if block.settings.mobile_only %} lotline-sticky-buy--mobile-only{% endif %}"
+    data-variant-id="{{ selected_variant.id }}"
+    data-available="{{ selected_variant.available }}"
+    data-add-label="{{ add_label | escape }}"
+    data-sold-out-label="{{ sold_out_label | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    {% if request.design_mode %}
+      <p class="lotline-sticky-buy__editor-hint">
+        {{- 'lotline.sticky_buy.editor_hint' | t -}}
+      </p>
+    {% endif %}
+
+    <div
+      class="lotline-sticky-buy__bar"
+      data-lotline-sticky-bar
+      data-visible="false"
+      role="region"
+      aria-label="{{ 'lotline.sticky_buy.region_label' | t }}"
+      aria-hidden="true"
+    >
+      <div class="lotline-sticky-buy__info">
+        <span class="lotline-sticky-buy__title">{{ product_resource.title | escape }}</span>
+        <span
+          class="lotline-sticky-buy__meta lotline-data"
+          data-lotline-sticky-variant
+          data-variant-title="{{ selected_variant.title | escape }}"
+          {% if product_resource.has_only_default_variant %}
+            hidden
+          {% endif %}
+        >
+          {{- selected_variant.title | escape -}}
+        </span>
+      </div>
+
+      <div class="lotline-sticky-buy__action">
+        <span class="lotline-sticky-buy__price lotline-data-strong" data-lotline-sticky-price>
+          {{- selected_variant.price | money -}}
+        </span>
+        <button
+          type="button"
+          class="lotline-sticky-buy__button"
+          data-lotline-sticky-button
+          {% unless selected_variant.available %}
+            disabled
+          {% endunless %}
+        >
+          {%- if selected_variant.available -%}
+            {{- add_label | escape -}}
+          {%- else -%}
+            {{- sold_out_label | escape -}}
+          {%- endif -%}
+        </button>
+      </div>
+    </div>
+
+    <script type="application/json" data-lotline-sticky-variants>
+      {
+        {%- for v in product_resource.variants -%}
+          "{{ v.id }}": {
+            "title": {{ v.title | json }},
+            "available": {{ v.available | json }},
+            "priceFormatted": {{ v.price | money | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      }
+    </script>
+  </lotline-sticky-buy>
+{% endif %}
+
+{% stylesheet %}
+  .lotline-sticky-buy {
+    display: block;
+  }
+
+  .lotline-sticky-buy__editor-hint {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1px dashed var(--lotline-rule, #AEB8B5);
+  }
+
+  .lotline-sticky-buy__bar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    background-color: var(--lotline-surface, #FFFFFF);
+    border-block-start: 2px solid var(--lotline-ink, #1D2B2F);
+    color: var(--lotline-ink, #1D2B2F);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 180ms ease, visibility 180ms ease;
+  }
+
+  .lotline-sticky-buy__bar[data-visible='true'] {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  @media screen and (min-width: 750px) {
+    .lotline-sticky-buy--mobile-only .lotline-sticky-buy__bar {
+      display: none;
+    }
+
+    .lotline-sticky-buy__bar {
+      max-width: 640px;
+      margin-inline: auto;
+      inset-block-end: 1rem;
+      border: 2px solid var(--lotline-ink, #1D2B2F);
+      padding-block-end: 0.75rem;
+    }
+  }
+
+  .lotline-sticky-buy__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.1rem;
+  }
+
+  .lotline-sticky-buy__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lotline-sticky-buy__meta {
+    font-size: 0.8125rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lotline-sticky-buy__action {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .lotline-sticky-buy__price {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .lotline-sticky-buy__button {
+    min-height: var(--lotline-tap-min, 44px);
+    padding: 0.6rem 1rem;
+    background-color: var(--lotline-cobalt, #2440C4);
+    color: var(--lotline-surface, #FFFFFF);
+    border: 0;
+    border-radius: var(--lotline-radius, 2px);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+
+  .lotline-sticky-buy__button:hover:not(:disabled) {
+    background-color: var(--lotline-cobalt-hover, #1B33A3);
+  }
+
+  .lotline-sticky-buy__button:disabled {
+    background-color: var(--lotline-rule, #AEB8B5);
+    color: var(--lotline-ink, #1D2B2F);
+    cursor: not-allowed;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.blocks.sticky_buy.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:lotline.blocks.sticky_buy.settings.button_label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_only",
+      "label": "t:lotline.blocks.sticky_buy.settings.mobile_only",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.blocks.sticky_buy.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

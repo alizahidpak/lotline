@@ -1277,6 +1277,13 @@
           "show_how_to_use": "Show how to use",
           "compact": "Compact spacing"
         }
+      },
+      "sticky_buy": {
+        "name": "Lotline sticky buy bar",
+        "settings": {
+          "button_label": "Button label",
+          "mobile_only": "Show on mobile only"
+        }
       }
     }
   }
