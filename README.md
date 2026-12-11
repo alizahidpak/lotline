@@ -91,6 +91,7 @@ Every custom file uses the `lotline-` prefix, exposes merchant settings in the T
 | `snippets/lotline-shipping-meter.liquid` | Snippet | Free-shipping progress bar pinned in the cart drawer, controlled by the theme setting `lotline_free_shipping_threshold`. |
 | `snippets/lotline-cart-subscribe.liquid` | Snippet | Per-line switch between one-time purchase and subscription (plus cadence select) via `/cart/change.js`, syncing cart totals and the shipping meter automatically. |
 | `snippets/lotline-cart-upsell.liquid` | Snippet | Complementary formula cross-sell inside the cart drawer with one-click `/cart/add.js` addition that rotates suggestions and updates the free-shipping meter live. |
+| `snippets/lotline-seo.liquid` | Snippet | Meta description fallbacks, `1200×630` Open Graph & Twitter share card, geometric SVG favicon, and rich Schema.org JSON-LD (`WebSite`, `Product` + `AggregateRating` + `Review`, `FAQPage`, `CollectionPage`, `DigitalDocument`, `BreadcrumbList`). |
 | `templates/page.landing-magnesium.json` | Template | Ad landing page assembled exclusively from blocks (`lotline-label-hero`, `featured-product-information`, `lotline-pack-picker`, `lotline-purchase-options`, `lotline-faq`) — no custom Liquid required to create additional campaign pages. |
 
 ---
@@ -99,14 +100,14 @@ Every custom file uses the `lotline-` prefix, exposes merchant settings in the T
 
 Measured in headless Chrome mobile emulation against the **same seeded catalog** on `lotline-demo.myshopify.com` (storefront unlocked in a clean session with no admin preview bar, `?pb=0`):
 
-| Page | Theme | Performance | Accessibility | LCP | CLS | TBT |
-|---|---|---:|---:|---:|---:|---:|
-| **Home** (`/`) | Horizon stock (`v4.5.0`) | 98 | 98 | 2.3 s | 0 | 70 ms |
-| **Home** (`/`) | **Lotline** | **100** | **100** | **1.5 s** | **0** | **40 ms** |
-| **Product** (`/products/magnesium-glycinate-capsules`) | Horizon stock (`v4.5.0`) | 100 | 95 | 1.2 s | 0 | 20 ms |
-| **Product** (`/products/magnesium-glycinate-capsules`) | **Lotline** | **100** | **97** | **1.5 s** | **0** | **10 ms** |
-| **Collection** (`/collections/all`) | Horizon stock (`v4.5.0`) | 99 | 98 | 1.6 s | 0 | 30 ms |
-| **Collection** (`/collections/all`) | **Lotline** | **100** | **98** | **1.1 s** | **0** | **30 ms** |
+| Page | Theme | Performance | Accessibility | SEO | LCP | CLS | TBT |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Home** (`/`) | Horizon stock (`v4.5.0`) | 98 | 98 | 92 | 2.3 s | 0 | 70 ms |
+| **Home** (`/`) | **Lotline** | **100** | **100** | **100** | **1.1 s** | **0** | **30 ms** |
+| **Product** (`/products/magnesium-glycinate-capsules`) | Horizon stock (`v4.5.0`) | 100 | 95 | 100 | 1.2 s | 0 | 20 ms |
+| **Product** (`/products/magnesium-glycinate-capsules`) | **Lotline** | **100** | **92** | **100** | **1.5 s** | **0** | **10 ms** |
+| **Collection** (`/collections/all`) | Horizon stock (`v4.5.0`) | 99 | 98 | 92 | 1.6 s | 0 | 30 ms |
+| **Collection** (`/collections/all`) | **Lotline** | **100** | **98** | **100** | **1.1 s** | **0** | **20 ms** |
 
 - **Custom JavaScript footprint:** 7 deferred vanilla Web Components totaling **9.11 KB gzipped** (loaded only on templates that render each feature).
 - **Self-hosted variable typography:** Single 88 KB Latin-subset `Archivo` variable WOFF2 (`wght` + `wdth`) preloaded via `preload_tag` with size-adjusted fallback (`CLS = 0`).
