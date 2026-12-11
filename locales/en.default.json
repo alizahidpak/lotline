@@ -550,6 +550,32 @@
       "col_report": "Certificate",
       "view_coa": "Inspect COA",
       "empty_filter": "No published lab reports match that filter."
+    },
+    "cart_upsell": {
+      "heading": "Pair with your routine",
+      "heading_shipping": "Add to unlock free shipping",
+      "add": "+ Add",
+      "adding": "Adding..."
+    },
+    "reviews": {
+      "avg_aria": "Rated {{ rating }} out of 5 across {{ count }} verified batch reviews",
+      "single_aria": "Rated {{ rating }} out of 5",
+      "count": "{{ count }} verified reviews",
+      "verified_batch": "Verified batch",
+      "editor_placeholder": "Link lotline_review metaobjects in product.metafields.lotline.reviews to display verified batch reviews."
+    },
+    "catalog_showcase": {
+      "filter_aria": "Filter formulas by format",
+      "tab_all": "All ({{ count }})",
+      "tab_capsules": "Capsules ({{ count }})",
+      "tab_powders": "Powders ({{ count }})",
+      "tab_softgels_drops": "Softgels & Drops ({{ count }})",
+      "view_all": "View full catalog"
+    },
+    "comparison": {
+      "col_standard": "Specification",
+      "col_lotline": "Lotline",
+      "col_typical": "Typical supplement labels"
     }
   }
 }

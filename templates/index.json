@@ -336,6 +336,76 @@
         "padding_bottom": 56
       }
     },
+    "lotline_catalog_showcase": {
+      "type": "lotline-catalog-showcase",
+      "settings": {
+        "collection": "all",
+        "heading": "Formulas",
+        "subtitle": "Eight daily fundamentals, each linked to its finished-lot Certificate of Analysis.",
+        "max_products": 8,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "lotline_comparison": {
+      "type": "lotline-comparison",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "criterion": "Third-party testing",
+            "lotline_value": "Sealed finished bottles assayed by ISO/IEC 17025 lab before release",
+            "typical_value": "Raw bulk supplier sheet only, rarely verified after bottling"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "criterion": "Public lab reports",
+            "lotline_value": "Instant lookup by bottle lot code with downloadable PDF and permanent archive",
+            "typical_value": "Hidden behind support forms or omitted entirely"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "criterion": "Active form disclosure",
+            "lotline_value": "Exact chemical form and elemental mass printed — zero oxide buffering",
+            "typical_value": "Blended chelate + low-cost oxide listed under one total weight"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "criterion": "Excipients & sweeteners",
+            "lotline_value": "Every inactive ingredient disclosed, zero synthetic dyes or artificial sweeteners",
+            "typical_value": "Proprietary blends, titanium dioxide, or stevia/sucralose masking"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "criterion": "Return & subscription terms",
+            "lotline_value": "30-day open-bottle refund plus 1-click pause, skip, or cadence switch",
+            "typical_value": "Unopened-only returns or multi-month subscription lock-ins"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "settings": {
+        "kicker": "Specification benchmark",
+        "heading": "Lotline vs. typical supplement labels",
+        "intro": "Every Lotline formula meets the same five verifiable release standards.",
+        "padding_top": 56,
+        "padding_bottom": 48
+      }
+    },
     "lotline_lab_banner": {
       "type": "lotline-lab-banner",
       "settings": {
@@ -353,8 +423,9 @@
   "order": [
     "lotline_label_hero",
     "lotline_trust_bar",
-    "product_list_fa6P9H",
+    "lotline_catalog_showcase",
     "lotline_lab_banner",
+    "lotline_comparison",
     "lotline_lab_story"
   ]
 }

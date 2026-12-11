@@ -1,0 +1,259 @@
+{% comment %}
+  Lotline vs. Typical Supplement Brands Comparison Table.
+  Zero-JS editorial specification comparison showing why finished-lot public COAs
+  and disclosed elemental forms differ from standard supplement labeling.
+{% endcomment %}
+
+<div class="lotline-cmp" style="padding-block-start: {{ section.settings.padding_top }}px; padding-block-end: {{ section.settings.padding_bottom }}px;">
+  <div class="section section--page-width">
+    <div class="lotline-cmp__wrap">
+      <header class="lotline-cmp__header">
+        {% if section.settings.kicker != blank %}
+          <p class="lotline-cmp__kicker lotline-data-strong">{{ section.settings.kicker | escape }}</p>
+        {% endif %}
+        <h2 class="lotline-cmp__heading">{{ section.settings.heading | default: 'Lotline vs. typical supplement labels' | escape }}</h2>
+        {% if section.settings.intro != blank %}
+          <p class="lotline-cmp__intro">{{ section.settings.intro | escape }}</p>
+        {% endif %}
+      </header>
+
+      <div class="lotline-cmp__card">
+        <table class="lotline-cmp__table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'lotline.comparison.col_standard' | t }}</th>
+              <th scope="col" class="lotline-cmp__col-lotline">{{ 'lotline.comparison.col_lotline' | t }}</th>
+              <th scope="col">{{ 'lotline.comparison.col_typical' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for block in section.blocks %}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row" class="lotline-cmp__criterion">{{ block.settings.criterion | escape }}</th>
+                <td class="lotline-cmp__col-lotline">
+                  <span class="lotline-cmp__yes">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <circle cx="9" cy="9" r="8" fill="#E8F3ED" stroke="#2F7A56" stroke-width="1.3"/>
+                      <path d="M5.8 9.2l2.1 2.1 4.3-4.4" stroke="#2F7A56" stroke-width="1.6" stroke-linecap="square"/>
+                    </svg>
+                    <span>{{ block.settings.lotline_value | escape }}</span>
+                  </span>
+                </td>
+                <td class="lotline-cmp__typical">{{ block.settings.typical_value | escape }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .lotline-cmp__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  .lotline-cmp__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 44rem;
+  }
+
+  .lotline-cmp__kicker {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-cmp__heading {
+    margin: 0;
+    font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.35rem);
+    line-height: 1.08;
+  }
+
+  .lotline-cmp__intro {
+    margin: 0;
+    color: var(--lotline-ink-muted, #4C5D62);
+    max-width: 58ch;
+  }
+
+  .lotline-cmp__card {
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 2px solid var(--lotline-ink, #1D2B2F);
+    border-block-start-width: 6px;
+    overflow-x: auto;
+  }
+
+  .lotline-cmp__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .lotline-cmp__table thead th {
+    text-align: start;
+    padding: 0.9rem 1.15rem;
+    border-block-end: 2px solid var(--lotline-ink, #1D2B2F);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-cmp__table tbody th,
+  .lotline-cmp__table tbody td {
+    text-align: start;
+    padding: 0.95rem 1.15rem;
+    border-block-end: 1px solid var(--lotline-rule-subtle, #D2D9D7);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .lotline-cmp__table tbody tr:last-child th,
+  .lotline-cmp__table tbody tr:last-child td {
+    border-block-end: none;
+  }
+
+  .lotline-cmp__criterion {
+    font-weight: 700;
+    color: var(--lotline-ink, #1D2B2F);
+    width: 28%;
+  }
+
+  .lotline-cmp__col-lotline {
+    background-color: #F6F9F7;
+    border-inline: 1px solid var(--lotline-rule-subtle, #D2D9D7);
+    font-weight: 600;
+    color: var(--lotline-ink, #1D2B2F);
+    width: 38%;
+  }
+
+  .lotline-cmp__yes {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .lotline-cmp__yes svg {
+    flex-shrink: 0;
+    margin-block-start: 0.15rem;
+  }
+
+  .lotline-cmp__typical {
+    color: var(--lotline-ink-muted, #4C5D62);
+    width: 34%;
+  }
+
+  @media screen and (max-width: 699px) {
+    .lotline-cmp__table thead {
+      display: none;
+    }
+
+    .lotline-cmp__table,
+    .lotline-cmp__table tbody,
+    .lotline-cmp__table tr,
+    .lotline-cmp__table th,
+    .lotline-cmp__table td {
+      display: block;
+      width: 100%;
+    }
+
+    .lotline-cmp__table tbody tr {
+      padding: 1rem;
+      border-block-end: 1.5px solid var(--lotline-rule, #AEB8B5);
+    }
+
+    .lotline-cmp__table tbody th,
+    .lotline-cmp__table tbody td {
+      padding: 0.35rem 0;
+      border: 0;
+    }
+
+    .lotline-cmp__col-lotline {
+      background-color: transparent;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:lotline.sections.comparison.name",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:lotline.sections.comparison.settings.kicker",
+      "default": "Specification benchmark"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lotline.sections.comparison.settings.heading",
+      "default": "Lotline vs. typical supplement labels"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:lotline.sections.comparison.settings.intro",
+      "default": "What separates a published finished-lot specification from standard supplement marketing."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 16,
+      "max": 80,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 16,
+      "max": 80,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "t:lotline.sections.comparison.blocks.row.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "criterion",
+          "label": "t:lotline.sections.comparison.blocks.row.criterion",
+          "default": "Third-party testing"
+        },
+        {
+          "type": "text",
+          "id": "lotline_value",
+          "label": "t:lotline.sections.comparison.blocks.row.lotline_value",
+          "default": "Finished bottled lot tested by ISO/IEC 17025 lab before release"
+        },
+        {
+          "type": "text",
+          "id": "typical_value",
+          "label": "t:lotline.sections.comparison.blocks.row.typical_value",
+          "default": "Supplier raw-material sheet only, rarely shared publicly"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:lotline.sections.comparison.name"
+    }
+  ]
+}
+{% endschema %}

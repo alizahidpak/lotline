@@ -1318,6 +1318,12 @@
         "settings": {
           "show_lot_code": "Show active lot code"
         }
+      },
+      "reviews": {
+        "name": "Lotline batch reviews",
+        "settings": {
+          "heading": "Heading"
+        }
       }
     },
     "sections": {
@@ -1417,6 +1423,31 @@
             "metric": "Right-side metric",
             "title": "Title",
             "body": "Body"
+          }
+        }
+      },
+      "catalog_showcase": {
+        "name": "Lotline formula showcase",
+        "settings": {
+          "collection": "Collection",
+          "heading": "Heading",
+          "subtitle": "Subtitle",
+          "max_products": "Maximum products"
+        }
+      },
+      "comparison": {
+        "name": "Lotline comparison table",
+        "settings": {
+          "kicker": "Kicker",
+          "heading": "Heading",
+          "intro": "Introduction"
+        },
+        "blocks": {
+          "row": {
+            "name": "Comparison row",
+            "criterion": "Specification",
+            "lotline_value": "Lotline standard",
+            "typical_value": "Typical label standard"
           }
         }
       }
