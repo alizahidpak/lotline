@@ -1,0 +1,190 @@
+{% doc %}
+  Lotline Cart Drawer Cross-Sell.
+  Surfaces up to 2 complementary formulas not currently in the shopper's cart,
+  with one-click /cart/add.js addition that syncs the shipping meter and drawer.
+{% enddoc %}
+
+{% if cart.empty? == false %}
+  {% liquid
+    assign in_cart_ids = ''
+    for item in cart.items
+      assign in_cart_ids = in_cart_ids | append: ',' | append: item.product_id | append: ','
+    endfor
+
+    assign threshold_dollars = settings.lotline_free_shipping_threshold | default: 75 | plus: 0
+    assign threshold_cents = threshold_dollars | times: 100
+    assign below_free_shipping = false
+    if threshold_cents > 0 and cart.total_price < threshold_cents
+      assign below_free_shipping = true
+    endif
+
+    assign shown_count = 0
+  %}
+
+  {% capture upsell_items %}
+    {% for prod in collections.all.products %}
+      {% if shown_count >= 2 %}
+        {% break %}
+      {% endif %}
+      {% assign needle = ',' | append: prod.id | append: ',' %}
+      {% unless in_cart_ids contains needle %}
+        {% assign v = prod.selected_or_first_available_variant %}
+        {% if v != blank and v.available %}
+          {% assign shown_count = shown_count | plus: 1 %}
+          {% assign serving = prod.metafields.lotline.serving_size.value %}
+          <li class="lotline-upsell__item">
+            <a href="{{ prod.url }}" class="lotline-upsell__thumb-link" aria-label="{{ prod.title | escape }}">
+              {% if prod.featured_media != blank %}
+                {{
+                  prod.featured_media
+                  | image_url: width: 120
+                  | image_tag:
+                    width: 52,
+                    height: 52,
+                    loading: 'lazy',
+                    class: 'lotline-upsell__thumb',
+                    alt: prod.title
+                }}
+              {% endif %}
+            </a>
+            <div class="lotline-upsell__meta">
+              <a href="{{ prod.url }}" class="lotline-upsell__title">{{ prod.title | escape }}</a>
+              <span class="lotline-upsell__sub lotline-data">
+                {% if serving != blank %}{{ serving | escape }} — {% endif %}{{ v.price | money }}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="lotline-upsell__add"
+              data-lotline-upsell-add="{{ v.id }}"
+              data-adding-label="{{ 'lotline.cart_upsell.adding' | t | escape }}"
+            >
+              {{- 'lotline.cart_upsell.add' | t -}}
+            </button>
+          </li>
+        {% endif %}
+      {% endunless %}
+    {% endfor %}
+  {% endcapture %}
+
+  {% if shown_count > 0 %}
+    <lotline-cart-upsell class="lotline-upsell" aria-label="{{ 'lotline.cart_upsell.heading' | t }}">
+      <div class="lotline-upsell__head">
+        <span class="lotline-upsell__heading">
+          {% if below_free_shipping %}
+            {{- 'lotline.cart_upsell.heading_shipping' | t -}}
+          {% else %}
+            {{- 'lotline.cart_upsell.heading' | t -}}
+          {% endif %}
+        </span>
+      </div>
+      <ul class="lotline-upsell__list" role="list">
+        {{ upsell_items }}
+      </ul>
+    </lotline-cart-upsell>
+  {% endif %}
+{% endif %}
+
+{% stylesheet %}
+  .lotline-upsell {
+    display: block;
+    padding: 0.85rem var(--cart-drawer-padding, 1.25rem);
+    background-color: var(--lotline-stock, #EEF1EF);
+    border-block-start: 1px solid var(--lotline-rule, #AEB8B5);
+  }
+
+  .lotline-upsell__head {
+    margin-block-end: 0.6rem;
+  }
+
+  .lotline-upsell__heading {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-upsell__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lotline-upsell__item {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 0.55rem;
+    background-color: var(--lotline-surface, #FFFFFF);
+    border: 1px solid var(--lotline-rule-subtle, #D2D9D7);
+  }
+
+  .lotline-upsell__thumb-link {
+    display: block;
+    width: 52px;
+    height: 52px;
+    background-color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-upsell__thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .lotline-upsell__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .lotline-upsell__title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--lotline-ink, #1D2B2F);
+    text-decoration: none;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lotline-upsell__title:hover {
+    color: var(--lotline-cobalt, #2440C4);
+  }
+
+  .lotline-upsell__sub {
+    font-size: 0.75rem;
+    color: var(--lotline-ink-muted, #4C5D62);
+  }
+
+  .lotline-upsell__add {
+    min-height: 36px;
+    padding: 0.3rem 0.7rem;
+    background-color: var(--lotline-surface, #FFFFFF);
+    color: var(--lotline-cobalt, #2440C4);
+    border: 1.5px solid var(--lotline-cobalt, #2440C4);
+    border-radius: var(--lotline-radius, 2px);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .lotline-upsell__add:hover:not(:disabled) {
+    background-color: var(--lotline-cobalt, #2440C4);
+    color: var(--lotline-surface, #FFFFFF);
+  }
+
+  .lotline-upsell__add:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+{% endstylesheet %}

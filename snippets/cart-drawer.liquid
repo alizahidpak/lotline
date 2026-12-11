@@ -116,6 +116,9 @@
                   {% render 'cart-products', context: 'drawer' %}
                 </scroll-hint>
 
+                {%- comment -%} Lotline: complementary formula cross-sell {%- endcomment -%}
+                {% render 'lotline-cart-upsell' %}
+
                 <div class="cart-drawer__summary">
                   {% render 'cart-summary', section_id: 'cart-drawer-section' %}
                 </div>
