@@ -14,7 +14,7 @@
       "seo": 92,
       "lcp": "1.5 s",
       "cls": "0",
-      "tbt": "0 ms"
+      "tbt": "40 ms"
     },
     {
       "page": "product",
@@ -23,9 +23,9 @@
       "accessibility": 97,
       "bestPractices": 73,
       "seo": 100,
-      "lcp": "1.2 s",
+      "lcp": "1.5 s",
       "cls": "0",
-      "tbt": "0 ms"
+      "tbt": "10 ms"
     },
     {
       "page": "collection",
@@ -36,7 +36,7 @@
       "seo": 92,
       "lcp": "1.1 s",
       "cls": "0",
-      "tbt": "20 ms"
+      "tbt": "30 ms"
     }
   ]
 }
