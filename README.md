@@ -27,7 +27,10 @@ Enter any lot code into the lookup field on the **home hero** or any **product p
 | `LL-24-0704` | Creatine monohydrate powder | Current shipping lot | Cascade Testing Group |
 | `LL-24-0815` | Vitamin D3 + K2 drops | Current shipping lot | Northshore Analytical Labs |
 | `LL-24-0908` | Electrolyte powder (Citrus) | Current shipping lot | Cascade Testing Group |
-| `LL-24-0912` | Electrolyte powder (Unflavored) | Current shipping lot | Cascade Testing Group |
+| `LL-24-1005` | Omega-3 EPA + DHA softgels | Current shipping lot | Northshore Analytical Labs |
+| `LL-24-1019` | Zinc + copper capsules | Current shipping lot | Cascade Testing Group |
+| `LL-24-1102` | L-Theanine capsules | Current shipping lot | Northshore Analytical Labs |
+| `LL-24-1114` | Collagen peptides powder | Current shipping lot | Cascade Testing Group |
 | `LL-99-9999` | *(Try an unknown code)* | Helpful not-found guidance | — |
 
 ---
@@ -131,4 +134,4 @@ This repository keeps `upstream` pointed at `https://github.com/Shopify/horizon.
 
 - [docs/data-model.md](docs/data-model.md) — Complete metafield, metaobject, variant, and selling plan definitions
 - [CUSTOMIZATIONS.md](CUSTOMIZATIONS.md) — Every Horizon core edit and upstream merge guide
-- [docs/seed/seed-store.mjs](docs/seed/seed-store.mjs) — Idempotent Shopify CLI seeding script with 4 products, 9 batches, 45 assays, and 9 generated COA PDFs
+- [docs/seed/seed-store.mjs](docs/seed/seed-store.mjs) — Idempotent Shopify CLI seeding script with 8 products, 17 batches, 85 assays, and 17 generated COA PDFs
