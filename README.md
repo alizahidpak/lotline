@@ -10,7 +10,7 @@ The theme demonstrates production-grade Shopify storefront engineering for suppl
 > **Testing standard page:** https://lotline-demo.myshopify.com/pages/our-standard  
 > **Ad landing page demo:** https://lotline-demo.myshopify.com/pages/magnesium-landing  
 > **Direct COA report example:** https://lotline-demo.myshopify.com/pages/batch/ll-24-0613  
-> **90-second walkthrough video:** *(add Loom / screen recording URL here)*
+> **Walkthrough video (1080p, 67s):** [Watch / download `docs/lotline-walkthrough.mp4`](docs/lotline-walkthrough.mp4)
 
 > *Disclaimer: Lotline is a fictional demo store built for a developer portfolio. Products are not for sale.*
 
