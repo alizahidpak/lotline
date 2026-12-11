@@ -576,6 +576,9 @@
       "col_standard": "Specification",
       "col_lotline": "Lotline",
       "col_typical": "Typical supplement labels"
+    },
+    "collection_tabs": {
+      "formulas_shown": "formulas shown"
     }
   }
 }

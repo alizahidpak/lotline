@@ -1450,6 +1450,9 @@
             "typical_value": "Typical label standard"
           }
         }
+      },
+      "collection_tabs": {
+        "name": "Lotline catalog tabs"
       }
     }
   }

@@ -206,9 +206,24 @@ product-card:hover .card-gallery img {
   }
 }
 
-/* Crisp framing on PDP primary product photo */
+/* Crisp framing on PDP primary product photo & carousel thumbnails */
 .product-information .product-media-container {
   border: 1px solid var(--lotline-rule-subtle);
+}
+
+.slideshow-controls__thumbnail {
+  background-color: var(--lotline-surface);
+  border: 1.5px solid var(--lotline-rule-subtle) !important;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.slideshow-controls__thumbnail:hover {
+  border-color: var(--lotline-ink) !important;
+}
+
+.slideshow-controls__thumbnail[aria-selected='true'] {
+  border-color: var(--lotline-cobalt) !important;
+  box-shadow: 0 0 0 1px var(--lotline-cobalt);
 }
 
 /* Subtle tactile press feedback on primary buttons */
