@@ -66,7 +66,7 @@
         </h2>
         <div class="lotline-reviews__score-row">
           <span class="lotline-reviews__avg lotline-data-strong">{{ avg_display }}</span>
-          <span class="lotline-reviews__stars" aria-label="{{ 'lotline.reviews.avg_aria' | t: rating: avg_display, count: review_count }}">
+          <span class="lotline-reviews__stars" role="img" aria-label="{{ 'lotline.reviews.avg_aria' | t: rating: avg_display, count: review_count }}">
             {% for i in (1..5) %}
               <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/>
@@ -105,7 +105,7 @@
         %}
         <li class="lotline-reviews__item">
           <div class="lotline-reviews__item-top">
-            <span class="lotline-reviews__stars lotline-reviews__stars--sm" aria-label="{{ 'lotline.reviews.single_aria' | t: rating: r_val }}">
+            <span class="lotline-reviews__stars lotline-reviews__stars--sm" role="img" aria-label="{{ 'lotline.reviews.single_aria' | t: rating: r_val }}">
               {% for i in (1..5) %}
                 <svg
                   width="13"
