@@ -154,13 +154,14 @@ a {
 }
 
 /* Crisp mineral framing, guaranteed breathing room & tactile hover on product grid cards */
-product-card .product-card__content {
+product-card .product-card__content,
+product-card .product-card__content.spacing-style {
   background-color: var(--lotline-surface);
   border: 1px solid var(--lotline-rule-subtle);
-  padding: max(var(--padding-block-start, 0px), 0.85rem)
-    max(var(--padding-inline-end, 0px), 0.95rem)
-    max(var(--padding-block-end, 0px), 1rem)
-    max(var(--padding-inline-start, 0px), 0.95rem);
+  padding: max(var(--padding-block-start, 0px), 14px)
+    max(var(--padding-inline-end, 0px), 14px)
+    max(var(--padding-block-end, 0px), 16px)
+    max(var(--padding-inline-start, 0px), 14px) !important;
   transition: border-color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 }
 

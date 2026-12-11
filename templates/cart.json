@@ -146,15 +146,15 @@
           "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
+            "product_card_gap": 8,
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
             "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-block-start": 14,
+            "padding-block-end": 16,
+            "padding-inline-start": 14,
+            "padding-inline-end": 14
           },
           "blocks": {
             "product_card_gallery_PEPpfq": {
@@ -218,12 +218,20 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "lotline_card_meta": {
+              "type": "lotline-card-meta",
+              "settings": {
+                "show_lot_code": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_PEPpfq",
             "product_title_WNMpHe",
-            "price_yXfkPX"
+            "price_yXfkPX",
+            "lotline_card_meta"
           ]
         }
       },
@@ -236,7 +244,7 @@
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
-        "columns_gap": 8,
+        "columns_gap": 16,
         "rows_gap": 24,
         "icons_style": "arrow",
         "icons_shape": "none",
