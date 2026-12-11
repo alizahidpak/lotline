@@ -1,0 +1,317 @@
+{% doc %}
+  Lotline SEO, Social Meta Fallbacks & Structured Data (JSON-LD).
+  - Emits <meta name="description"> whenever Shopify page_description is empty
+    (Home, Collection, Batch COA metaobjects, Search, Cart, 404).
+  - Emits 1200x630 OG & Twitter share card fallbacks + SVG favicon + theme-color.
+  - Emits rich Schema.org JSON-LD: WebSite/SearchAction (Home), Product +
+    AggregateRating + Review[] + FAQPage + BreadcrumbList (PDP),
+    CollectionPage + ItemList + BreadcrumbList (Collection), and
+    DigitalDocument + BreadcrumbList (Batch COA pages).
+{% enddoc %}
+
+{%- liquid
+  assign fallback_desc = ''
+  if page_description == blank
+    case request.page_type
+      when 'index'
+        assign fallback_desc = 'Batch-verified daily supplements with a public ISO/IEC 17025 Certificate of Analysis on every bottle. Look up any lot code to inspect potency, heavy-metal, and microbial lab results.'
+      when 'collection'
+        if collection.description != blank
+          assign fallback_desc = collection.description | strip_html | truncate: 160
+        else
+          assign fallback_desc = 'Shop all ' | append: collection.products_count | append: ' Lotline batch-verified supplement formulas across capsules, powders, softgels, and liquid drops. Every lot carries a public third-party COA.'
+        endif
+      when 'search'
+        assign fallback_desc = 'Search Lotline batch-verified supplement formulas by ingredient, format, or SKU. Every bottle links to its public third-party Certificate of Analysis.'
+      when 'cart'
+        assign fallback_desc = 'Review your Lotline cart, switch items between one-time purchase and subscribe-and-save, and track progress toward free US shipping over $75.'
+      when '404'
+        assign fallback_desc = 'Page not found on Lotline. Browse all batch-verified supplement formulas or look up a bottle lot code in our public lab archive.'
+      else
+        if metaobject != blank and metaobject.type == 'batch'
+          assign b_code = metaobject.lot_code.value
+          assign b_prod = metaobject.product.value
+          assign b_lab = metaobject.lab_name.value
+          assign b_date = metaobject.tested_on.value
+          assign fallback_desc = 'Independent Certificate of Analysis for Lotline ' | append: b_prod.title | append: ', lot ' | append: b_code | append: '. Tested on ' | append: b_date | append: ' by ' | append: b_lab | append: '. Inspect measured analytes and download the signed COA PDF.'
+        else
+          assign fallback_desc = 'Lotline finished-lot verified daily supplements. Every bottle carries a lot code linked to its independent ISO/IEC 17025 Certificate of Analysis.'
+        endif
+    endcase
+  endif
+
+  assign og_fallback_url = 'lotline-og-share.jpg' | asset_url
+  unless og_fallback_url contains 'http'
+    assign og_fallback_url = 'https:' | append: og_fallback_url
+  endunless
+-%}
+
+{%- if settings.favicon == blank -%}
+  <link rel="icon" type="image/svg+xml" href="{{ 'lotline-favicon.svg' | asset_url }}">
+{%- endif -%}
+
+<meta name="theme-color" content="#1D2B2F">
+
+{%- if page_description == blank and fallback_desc != blank -%}
+  <meta name="description" content="{{ fallback_desc | strip_html | strip_newlines | escape }}">
+  <meta property="og:description" content="{{ fallback_desc | strip_html | strip_newlines | escape }}">
+  <meta name="twitter:description" content="{{ fallback_desc | strip_html | strip_newlines | escape }}">
+{%- endif -%}
+
+{%- if page_image -%}
+  <meta name="twitter:image" content="https:{{ page_image | image_url: width: 1200 }}">
+{%- else -%}
+  <meta property="og:image" content="{{ og_fallback_url }}">
+  <meta property="og:image:secure_url" content="{{ og_fallback_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lotline — Daily supplements with a public ISO/IEC 17025 lab report on every bottle">
+  <meta name="twitter:image" content="{{ og_fallback_url }}">
+{%- endif -%}
+
+{%- comment -%} Rich JSON-LD Structured Data {%- endcomment -%}
+
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }},
+      "description": "Batch-verified daily supplements with a public ISO/IEC 17025 Certificate of Analysis on every bottle.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "{{ shop.url }}{{ routes.search_url }}?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+{%- endif -%}
+
+{%- if request.page_type == 'product' and product != blank -%}
+  {%- liquid
+    assign revs = product.metafields.lotline.reviews.value
+    assign rev_count = 0
+    assign rev_sum = 0
+    if revs != blank
+      for rev in revs
+        assign rev_count = rev_count | plus: 1
+        assign r_num = rev.rating.value | default: 5 | plus: 0
+        assign rev_sum = rev_sum | plus: r_num
+      endfor
+    endif
+    if rev_count > 0
+      assign avg10 = rev_sum | times: 10 | divided_by: rev_count
+      assign avg_w = avg10 | divided_by: 10
+      assign avg_d = avg10 | modulo: 10
+      assign avg_str = avg_w | append: '.' | append: avg_d
+    endif
+    assign faqs = product.metafields.lotline.faq.value
+    assign prod_img_url = ''
+    if product.featured_media != blank
+      assign prod_img_url = product.featured_media | image_url: width: 1200 | prepend: 'https:'
+    endif
+  -%}
+
+  {%- if rev_count > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": {{ shop.url | append: product.url | append: '#lotline-product' | json }},
+        "name": {{ product.title | json }},
+        "url": {{ shop.url | append: product.url | json }},
+        "description": {{ product.description | strip_html | strip_newlines | truncate: 500 | json }},
+        "sku": {{ product.selected_or_first_available_variant.sku | json }},
+        "brand": {
+          "@type": "Brand",
+          "name": {{ product.vendor | default: shop.name | json }}
+        },
+        {%- if prod_img_url != blank -%}
+          "image": [{{ prod_img_url | json }}],
+        {%- endif -%}
+        "offers": [
+          {%- for v in product.variants -%}
+            {
+              "@type": "Offer",
+              "sku": {{ v.sku | json }},
+              "priceCurrency": {{ cart.currency.iso_code | json }},
+              "price": {{ v.price | divided_by: 100.0 }},
+              "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
+              "url": {{ shop.url | append: v.url | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": {{ avg_str | json }},
+          "reviewCount": {{ rev_count }},
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "review": [
+          {%- for rev in revs -%}
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": {{ rev.author_name.value | json }}
+              },
+              "datePublished": {{ rev.reviewed_on.value | json }},
+              "name": {{ rev.title.value | json }},
+              "reviewBody": {{ rev.body.value | json }},
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": {{ rev.rating.value | default: 5 | plus: 0 }},
+                "bestRating": 5,
+                "worstRating": 1
+              }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+
+  {%- if faqs != blank and faqs.size > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for item in faqs -%}
+            {
+              "@type": "Question",
+              "name": {{ item.question.value | json }},
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ item.answer | metafield_tag | strip_html | strip_newlines | strip | json }}
+              }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ shop.url | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Formulas",
+          "item": {{ shop.url | append: routes.all_products_collection_url | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ product.title | json }},
+          "item": {{ shop.url | append: product.url | json }}
+        }
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{%- if request.page_type == 'collection' and collection != blank -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": {{ collection.title | json }},
+      "url": {{ shop.url | append: collection.url | json }},
+      "description": {{ fallback_desc | default: page_description | json }},
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ collection.products.size }},
+        "itemListElement": [
+          {%- for p in collection.products limit: 24 -%}
+            {
+              "@type": "ListItem",
+              "position": {{ forloop.index }},
+              "name": {{ p.title | json }},
+              "url": {{ shop.url | append: p.url | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ shop.url | append: collection.url | json }} }
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{%- if metaobject != blank and metaobject.type == 'batch' -%}
+  {%- assign b_code = metaobject.lot_code.value -%}
+  {%- assign b_prod = metaobject.product.value -%}
+  {%- assign b_pdf = metaobject.report_pdf.value.url -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "DigitalDocument",
+      "name": {{ 'Certificate of Analysis — Lot ' | append: b_code | json }},
+      "identifier": {{ b_code | json }},
+      "datePublished": {{ metaobject.tested_on.value | json }},
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ metaobject.lab_name.value | json }}
+      },
+      {%- if b_pdf != blank -%}
+        "url": {{ b_pdf | json }},
+        "encodingFormat": "application/pdf",
+      {%- endif -%}
+      {%- if b_prod != blank -%}
+        "about": {
+          "@type": "Product",
+          "name": {{ b_prod.title | json }},
+          "url": {{ shop.url | append: b_prod.url | json }}
+        },
+      {%- endif -%}
+      "description": {{ fallback_desc | json }}
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+        { "@type": "ListItem", "position": 2, "name": "Lab reports", "item": {{ shop.url | append: '/pages/lab-reports' | json }} },
+        { "@type": "ListItem", "position": 3, "name": {{ 'Lot ' | append: b_code | json }}, "item": {{ canonical_url | json }} }
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{%- if request.page_type == 'page' and page != blank -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | json }}, "item": {{ shop.url | append: page.url | json }} }
+      ]
+    }
+  </script>
+{%- endif -%}

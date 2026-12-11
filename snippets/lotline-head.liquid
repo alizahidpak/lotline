@@ -27,6 +27,7 @@
 {% endstyle %}
 
 {{ 'lotline-base.css' | asset_url | stylesheet_tag }}
+{%- render 'lotline-seo' -%}
 
 {% if settings.quick_add or settings.mobile_quick_add %}
   {% if template.name == 'collection' or template.name == 'index' or template.name == 'search' %}
