@@ -9,22 +9,46 @@
   assign serving_size = product_resource.metafields.lotline.serving_size.value
   assign servings = product_resource.metafields.lotline.servings_per_container.value
   assign active_lot = product_resource.selected_or_first_available_variant.metafields.lotline.current_batch.value.lot_code.value
+  assign reviews_list = product_resource.metafields.lotline.reviews.value
+  assign review_count = 0
+  assign rating_sum = 0
+  if reviews_list != blank
+    for rev in reviews_list
+      assign review_count = review_count | plus: 1
+      assign r = rev.rating.value | default: 5 | plus: 0
+      assign rating_sum = rating_sum | plus: r
+    endfor
+  endif
 %}
 
 {% if product_resource != blank %}
-  {% if serving_size != blank or servings != blank or active_lot != blank %}
+  {% if serving_size != blank or servings != blank or active_lot != blank or review_count > 0 %}
     <div class="lotline-card-meta" {{ block.shopify_attributes }}>
-      {% if serving_size != blank or servings != blank %}
-        <span class="lotline-card-meta__spec lotline-data">
-          {%- if serving_size != blank -%}{{ serving_size | escape }}{%- endif -%}
-          {% if serving_size != blank and servings != blank %} — {% endif %}
-          {%- if servings != blank -%}{{ 'lotline.card_meta.servings' | t: count: servings }}{%- endif -%}
-        </span>
-      {% endif %}
-      {% if block.settings.show_lot_code and active_lot != blank %}
-        <span class="lotline-card-meta__lot lotline-code">
-          {{- 'lotline.card_meta.lot_prefix' | t: code: active_lot -}}
-        </span>
+      <div class="lotline-card-meta__row">
+        {% if serving_size != blank or servings != blank %}
+          <span class="lotline-card-meta__spec lotline-data">
+            {%- if serving_size != blank -%}{{ serving_size | escape }}{%- endif -%}
+            {% if serving_size != blank and servings != blank %} — {% endif %}
+            {%- if servings != blank -%}{{ 'lotline.card_meta.servings' | t: count: servings }}{%- endif -%}
+          </span>
+        {% endif %}
+        {% if block.settings.show_lot_code and active_lot != blank %}
+          <span class="lotline-card-meta__lot lotline-code">
+            {{- 'lotline.card_meta.lot_prefix' | t: code: active_lot -}}
+          </span>
+        {% endif %}
+      </div>
+      {% if review_count > 0 %}
+        {% liquid
+          assign avg10 = rating_sum | times: 10 | divided_by: review_count
+          assign avg_w = avg10 | divided_by: 10
+          assign avg_d = avg10 | modulo: 10
+        %}
+        <div class="lotline-card-meta__rating lotline-data">
+          <span aria-hidden="true">★</span>
+          <strong>{{ avg_w }}.{{ avg_d }}</strong>
+          <span>({{ review_count }})</span>
+        </div>
       {% endif %}
     </div>
   {% endif %}
@@ -33,15 +57,21 @@
 {% stylesheet %}
   .lotline-card-meta {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.25rem 0.5rem;
+    flex-direction: column;
+    gap: 0.25rem;
     width: 100%;
-    padding-block-start: 0.25rem;
+    padding-block-start: 0.35rem;
     border-block-start: 1px solid var(--lotline-rule-subtle, #D2D9D7);
     font-size: 0.8125rem;
     line-height: 1.35;
+  }
+
+  .lotline-card-meta__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 0.5rem;
   }
 
   .lotline-card-meta__spec {
@@ -50,6 +80,18 @@
 
   .lotline-card-meta__lot {
     font-size: 0.75rem;
+  }
+
+  .lotline-card-meta__rating {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--lotline-ink, #1D2B2F);
+  }
+
+  .lotline-card-meta__rating span:last-child {
+    color: var(--lotline-ink-muted, #4C5D62);
   }
 {% endstylesheet %}
 

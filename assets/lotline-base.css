@@ -297,7 +297,7 @@ product-card:hover .card-gallery img {
 }
 
 /* Keep quick-add modals focused on pack picker, purchase options, and buy buttons */
-.quick-add-modal :is(lotline-lot-lookup, .lotline-facts, .lotline-faq, .lotline-trust-strip, lotline-sticky-buy) {
+.quick-add-modal :is(lotline-lot-lookup, .lotline-facts, .lotline-faq, .lotline-trust-strip, .lotline-reviews, lotline-sticky-buy) {
   display: none;
 }
 

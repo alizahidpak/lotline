@@ -190,6 +190,15 @@
               },
               "blocks": {}
             },
+            "landing_reviews": {
+              "type": "lotline-reviews",
+              "settings": {
+                "heading": "Verified batch reviews",
+                "padding_top": 12,
+                "padding_bottom": 4
+              },
+              "blocks": {}
+            },
             "landing_faq": {
               "type": "lotline-faq",
               "settings": {
@@ -208,6 +217,7 @@
             "landing_purchase_options",
             "landing_buy_buttons",
             "landing_trust_strip",
+            "landing_reviews",
             "landing_faq"
           ]
         }

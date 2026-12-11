@@ -287,6 +287,15 @@
               },
               "blocks": {}
             },
+            "lotline_reviews": {
+              "type": "lotline-reviews",
+              "settings": {
+                "heading": "Verified batch reviews",
+                "padding_top": 12,
+                "padding_bottom": 8
+              },
+              "blocks": {}
+            },
             "lotline_faq": {
               "type": "lotline-faq",
               "settings": {
@@ -316,6 +325,7 @@
             "text_aEtTtq",
             "lotline_facts_panel",
             "lotline_lot_lookup",
+            "lotline_reviews",
             "lotline_faq",
             "lotline_sticky_buy"
           ]

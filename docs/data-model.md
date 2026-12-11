@@ -17,6 +17,7 @@ This document defines every Shopify metafield, metaobject, product variant struc
 | `other_ingredients` | Other ingredients | `multi_line_text_field` | Inactive ingredients line printed below the facts panel | `Hypromellose (capsule), organic rice hull concentrate.` |
 | `how_to_use` | How to use | `rich_text_field` | Dosing and storage directions | `Take 2 capsules daily with water. Store in a cool, dry place.` |
 | `faq` | Product FAQ | `list.metaobject_reference` → `faq_item` | Ordered list of product-specific questions and answers | References to `faq_item` entries |
+| `reviews` | Verified batch reviews | `list.metaobject_reference` → `lotline_review` | Ordered list of batch-verified customer reviews | References to `lotline_review` entries |
 
 ### `lotline.facts` JSON schema
 
@@ -92,6 +93,24 @@ Represents one reusable question-and-answer pair for product pages.
 |---|---|---|---|
 | `question` | Question | `single_line_text_field` | Yes |
 | `answer` | Answer | `rich_text_field` | Yes |
+
+### 3.4 `lotline_review`
+
+Represents one customer review tied to a verified production batch.
+
+- **Type:** `lotline_review`
+- **Access:** Storefront API readable
+- **Display name key:** `title`
+
+| Key | Name | Shopify type | Required | Example |
+|---|---|---|---|---|
+| `author_name` | Author name | `single_line_text_field` | Yes | `Hannah K.` |
+| `rating` | Rating | `number_integer` | Yes | `5` |
+| `title` | Title | `single_line_text_field` | Yes | `Clear capsules, zero chalky smell` |
+| `body` | Body | `multi_line_text_field` | Yes | `Checked LL-24-0613 right on the product page...` |
+| `lot_code` | Lot code | `single_line_text_field` | Yes | `LL-24-0613` |
+| `reviewed_on` | Reviewed on | `date` | Yes | `2024-07-18` |
+| `verified` | Verified purchase | `boolean` | Yes | `true` |
 
 ---
 
