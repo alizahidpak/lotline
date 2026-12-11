@@ -43,7 +43,11 @@
         {% endif %}
 
         {% if section.settings.heading != blank %}
-          <h2 class="lotline-lab-banner__heading">{{ section.settings.heading | escape }}</h2>
+          {% if section.settings.heading_tag == 'h1' %}
+            <h1 class="lotline-lab-banner__heading">{{ section.settings.heading | escape }}</h1>
+          {% else %}
+            <h2 class="lotline-lab-banner__heading">{{ section.settings.heading | escape }}</h2>
+          {% endif %}
         {% endif %}
 
         {% if section.settings.body != blank %}
@@ -296,6 +300,16 @@
       "id": "heading",
       "label": "t:lotline.sections.lab_banner.settings.heading",
       "default": "Proof printed on every label, never hidden behind a request form"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:lotline.sections.editorial_grid.settings.heading_tag",
+      "options": [
+        { "value": "h1", "label": "H1 (page title)" },
+        { "value": "h2", "label": "H2 (section heading)" }
+      ],
+      "default": "h2"
     },
     {
       "type": "textarea",

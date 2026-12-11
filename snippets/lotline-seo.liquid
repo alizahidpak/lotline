@@ -28,7 +28,7 @@
       when '404'
         assign fallback_desc = 'Page not found on Lotline. Browse all batch-verified supplement formulas or look up a bottle lot code in our public lab archive.'
       else
-        if metaobject != blank and metaobject.type == 'batch'
+        if metaobject != blank and metaobject.system.type == 'batch'
           assign b_code = metaobject.lot_code.value
           assign b_prod = metaobject.product.value
           assign b_lab = metaobject.lab_name.value
@@ -261,7 +261,7 @@
   </script>
 {%- endif -%}
 
-{%- if metaobject != blank and metaobject.type == 'batch' -%}
+{%- if metaobject != blank and metaobject.system.type == 'batch' -%}
   {%- assign b_code = metaobject.lot_code.value -%}
   {%- assign b_prod = metaobject.product.value -%}
   {%- assign b_pdf = metaobject.report_pdf.value.url -%}

@@ -50,7 +50,11 @@
 
       <div class="lotline-hero__headline-block">
         {% if hero_heading != blank %}
-          <h1 class="lotline-hero__heading">{{ hero_heading | escape }}</h1>
+          {% if request.page_type == 'index' %}
+            <h2 class="lotline-hero__heading">{{ hero_heading | escape }}</h2>
+          {% else %}
+            <h1 class="lotline-hero__heading">{{ hero_heading | escape }}</h1>
+          {% endif %}
         {% endif %}
 
         {% if section.settings.subtitle != blank %}

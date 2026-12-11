@@ -5,6 +5,7 @@
       "settings": {
         "eyebrow": "Formulation & analytical standard",
         "heading": "Finished-lot verification on every bottle we release",
+        "heading_tag": "h1",
         "body": "Supplier certificates only describe raw bulk drums. Lotline tests sealed finished bottles from each packaged production run through ISO/IEC 17025 accredited laboratories.",
         "primary_label": "Browse all lab reports",
         "primary_url": "/pages/lab-reports",
